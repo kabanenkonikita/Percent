@@ -1,33 +1,24 @@
 {
-  "id": "./",
-  "name": "Проценты.ЛАБ — тренажёр для 6 класса",
-  "short_name": "Проценты.ЛАБ",
-  "description": "Изучение процентов: теория, схемы, 8 уровней, итоговая проверка.",
-  "start_url": "./",
+  "name": "МатИгры — математические игры и тренажёры",
+  "short_name": "МатИгры",
+  "start_url": "./index.html?v=91",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7fc",
-  "theme_color": "#f5f7ff",
-  "lang": "ru",
+  "background_color": "#101629",
+  "theme_color": "#101629",
   "orientation": "any",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
