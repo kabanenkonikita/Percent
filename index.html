@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Проценты.ЛАБ">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="description" content="Автономный интерактивный тренажёр по процентам для 6 класса: теория, схемы, 8 уровней по 10 вопросов и итоговое закрепление.">
+<title>Проценты — тренажёр для 6 класса · По эталонам Петерсон</title>
+<style>
+:root{--bg:#f5f7fc;--ink:#1f2948;--muted:#717c98;--blue:#4f61dc;--blue-dark:#3749bb;--sky:#dce5ff;--purple:#855bd9;--purple-lite:#f0eaff;--mint:#14a98e;--mint-lite:#e4f8f0;--red:#d85868;--red-lite:#fff0f1;--orange:#df8c36;--card:#fff;--border:#e5e9f5;--shadow:0 12px 36px rgba(33,49,110,.07);--radius:23px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a1b4ff;outline-offset:3px}button:disabled{cursor:default}b,strong{font-weight:770}.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}.aside{background:#fff;border-right:1px solid var(--border);padding:27px 17px 24px 22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:11px;margin:0 0 27px 8px}.brand-logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#566cde,#8c64df);color:white;font-size:25px;font-weight:900;box-shadow:0 7px 16px #5d69d335}.brand-name{font-size:19px;letter-spacing:-.5px;font-weight:850;line-height:1.05}.brand-sub{font-size:11px;color:var(--muted);margin-top:5px}.aside-title{font-size:11px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase;color:#97a0b6;margin:22px 11px 10px}.nav-btn{border:0;background:transparent;display:flex;align-items:center;gap:11px;width:100%;min-height:53px;text-align:left;border-radius:13px;padding:7px 10px;color:#52607f;transition:.15s;margin:2px 0}.nav-btn:hover{background:#f4f6ff}.nav-btn.active{background:#edf0ff;color:#3448bc;font-weight:780}.nav-btn .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#f0f3fb;color:#7483a6;font-size:12px;font-weight:850;flex:none}.nav-btn.active .n{background:#556add;color:#fff}.nav-btn.done .n{background:#e2f9f1;color:#17a183}.nav-copy{flex:1;line-height:1.25;font-size:13px;font-weight:700}.nav-copy small{display:block;font-size:11px;color:#99a2b6;margin-top:4px;font-weight:550}.nav-btn.active .nav-copy small{color:#6e7ed2}.aside-foot{margin:24px 5px 0;border-radius:16px;background:#f7f7ff;padding:15px;font-size:12px;color:var(--muted)}.foot-progress{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:750;color:#4a5680;margin-bottom:9px}.bar-sm{height:7px;background:#e6e9f7;border-radius:50px;overflow:hidden}.bar-sm span{height:100%;display:block;background:linear-gradient(90deg,#6578e9,#17bd9c);border-radius:50px;transition:width .2s}.main{width:100%;max-width:1200px;margin:0 auto;padding:29px clamp(18px,4vw,60px) 65px;min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.eyebrow{color:#7a87a4;letter-spacing:1.6px;text-transform:uppercase;font-size:11px;font-weight:850}.top-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--border);background:white;border-radius:999px;padding:7px 12px;color:#667393;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:6px}.pill.active{background:#e8f8f4;border-color:#d4f5ec;color:#168f79}.btn{border:1px solid transparent;border-radius:13px;padding:12px 17px;font-size:14px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .13s,box-shadow .13s,background .13s;line-height:1.3}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 8px 18px #4f61dc28}.btn-primary:hover{background:var(--blue-dark)}.btn-secondary{background:white;border-color:#dfe5f3;color:#4e5d7b}.btn-secondary:hover{background:#f7f9ff}.btn-soft{background:#edf0ff;color:#485dc6}.btn-green{background:var(--mint);color:#fff}.btn-small{padding:9px 13px;font-size:12px}.btn-link{background:none;border:0;color:#5869ce;font-weight:750;padding:7px 2px}.btn:disabled{opacity:.65}.btn-reset-level{background:#fff8f6;border-color:#f2d8d3;color:#a45045}.btn-reset-level:hover{background:#fff0eb}.restart-toolbar{display:flex;justify-content:flex-end;margin:10px 0 16px}.hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(27px,4vw,48px);background:linear-gradient(119deg,#4858cb 0%,#6671db 55%,#9471e0 100%);color:white;min-height:268px;box-shadow:0 18px 32px #5564cf23}.hero:before{content:"";position:absolute;right:-90px;top:-130px;width:360px;height:360px;border:70px solid #ffffff16;border-radius:100%}.hero:after{content:"%";position:absolute;right:7%;bottom:-66px;font-size:265px;line-height:1;color:#ffffff14;font-weight:900}.hero>div{position:relative;z-index:1;max-width:670px}.hero-label{display:inline-flex;align-items:center;gap:7px;background:#ffffff24;border:1px solid #ffffff24;border-radius:90px;padding:7px 12px;font-size:12px;font-weight:750;margin-bottom:18px}.hero h1{margin:0;font-size:clamp(29px,4.2vw,49px);letter-spacing:-1.7px;line-height:1.1}.hero p{color:#e7eaff;max-width:580px;font-size:15px;margin:16px 0 25px}.hero .btn{background:white;color:#4256c6}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:29px 0 17px}.section-head h2{font-size:22px;letter-spacing:-.6px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.topics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.topic-card,.white-card{background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}.topic-card{padding:20px 22px;display:block;text-align:left;cursor:pointer;transition:.15s;min-height:168px}.topic-card:hover{transform:translateY(-3px);border-color:#b5c1f5;box-shadow:0 14px 35px #384dc21a}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.step-icon{height:42px;width:42px;border-radius:13px;background:#eef1ff;color:#5064d4;display:grid;place-items:center;font-size:21px;font-weight:800}.step-icon.green{background:#e3f8ef;color:#08a37e}.topic-card h3{font-size:17px;letter-spacing:-.35px;margin:14px 0 6px}.topic-card p{color:var(--muted);font-size:12.5px;margin:0 0 15px}.card-bottom{display:flex;align-items:center;justify-content:space-between;color:#5365cc;font-size:12px;font-weight:800}.minibar{width:62px;height:6px;background:#edf0fa;border-radius:20px;overflow:hidden}.minibar span{height:100%;display:block;background:#16af94}.home-bottom{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:18px}.feature{padding:22px 24px;background:#fff;border:1px solid var(--border);border-radius:19px}.feature h3{font-size:17px;margin:8px 0}.feature p{font-size:13px;color:var(--muted);margin:0 0 18px}.label-purple{font-size:11px;letter-spacing:.8px;font-weight:850;color:#8254d3;text-transform:uppercase}.back{border:0;background:none;font-size:13px;color:#7782a0;font-weight:750;padding:0;display:inline-flex;gap:8px;align-items:center;margin-bottom:13px}.lesson-title{font-size:clamp(28px,3.8vw,40px);letter-spacing:-1.4px;margin:2px 0 8px;line-height:1.12}.lesson-lead{font-size:15px;color:#717e9a;margin:0 0 22px;max-width:760px}.lesson-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}.theory-block{padding:26px;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}.block-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.4px;margin-bottom:18px}.title-n{display:grid;place-items:center;border-radius:10px;width:32px;height:32px;background:#e9edff;color:#4f62d1;font-size:14px}.theory-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr);gap:18px;align-items:stretch}.theory-viz{background:#f7f9ff;border:1px solid #e6ebfc;border-radius:20px;padding:22px;min-height:270px}.theory-explain{display:flex;flex-direction:column;gap:11px}.tip-card{background:#f9faff;border:1px solid #e8edfc;border-radius:15px;padding:14px 16px}.tip-card .tip-label{font-size:11px;color:#7481b1;font-weight:850;text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px}.tip-card strong{font-size:14px;line-height:1.4}.tip-card p{margin:5px 0 0;font-size:12.5px;color:#687693}.tip-card.focus{background:#edf1ff;border-color:#dbe3ff}.tip-card.warn{background:#fff8ef;border-color:#ffebcd}.tip-card.warn .tip-label{color:#ba7c31}.formula{font-size:20px;font-weight:880;letter-spacing:-.4px;color:#384bc2;display:block;padding-top:2px;line-height:1.45}.fraction{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;justify-content:center;font-size:.8em;line-height:1.12;margin:0 .08em}.fraction span:first-child{border-bottom:1.7px solid currentColor;min-width:1.4em;text-align:center;padding:0 .16em .10em}.fraction span:last-child{padding:.10em .16em 0}.math-line{font-size:23px;font-weight:850;letter-spacing:-.5px;color:#2d3b77;line-height:1.4}.demo-label{font-size:12px;font-weight:750;color:#7b87aa;letter-spacing:.5px;text-transform:uppercase;margin:1px 0 15px}.caption-sm{font-size:12px;color:#7a87a3;margin-top:13px}.chip-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:16px}.chip{border:1px solid #dce3f8;background:white;padding:7px 11px;border-radius:9px;font-size:12px;color:#647398;font-weight:800}.chip.selected{background:#4f61dc;border-color:#4f61dc;color:white}.grid100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;width:min(310px,100%);aspect-ratio:1}.cell{background:white;border:1px solid #d6def4;border-radius:2px;transition:background .1s}.cell.filled{background:#6478e6;border-color:#6478e6}.grid100.small{width:140px;gap:2px}.grid100.small .cell{border-radius:1px}.grid-demo{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.big-answer{font-size:clamp(32px,5vw,47px);line-height:1.05;font-weight:900;color:#4055c9;letter-spacing:-1.2px}.big-answer small{display:block;font-size:12px;font-weight:700;color:#7382a0;letter-spacing:0;margin:0 0 8px}.math-arrow{color:#a1aadd;font-size:22px;font-weight:700}.equation-flow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 0}.eq-box{background:white;border:1px solid #dce4f9;padding:11px 15px;border-radius:13px;font-size:17px;font-weight:850;color:#4453a1}.eq-box.em{background:#dfe7ff;border-color:#c7d2ff;color:#3f51c2}.eq-arrow{font-weight:900;font-size:23px;color:#92a0d5}.viz-panel{padding:15px;background:#fff;border:1px solid #e2e8fa;border-radius:13px}.vbar{position:relative;height:38px;background:#e2e8f8;border-radius:10px;overflow:hidden;border:1px solid #d9e0f3}.vbar .fill{height:100%;background:linear-gradient(90deg,#526bd9,#8c96ec);display:flex;align-items:center;justify-content:center;color:white;font-weight:850;font-size:12px;min-width:0}.bar-legend{display:flex;justify-content:space-between;gap:6px;margin:8px 0 3px;color:#607195;font-size:12px;font-weight:700}.bar-legend.top{margin:0 0 7px}.fraction-squares{display:flex;gap:6px;margin:17px 0}.fraction-squares .slice{height:67px;flex:1;border-radius:7px;border:1px dashed #d0d9ef;background:#fff;display:grid;place-items:center;color:#8894b1;font-weight:850}.fraction-squares .slice.mark{border:1px solid #6277e2;background:#677be1;color:#fff}.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}.ex-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:21px}.ex-head{color:#8c97af;letter-spacing:1px;text-transform:uppercase;font-size:11px;font-weight:850}.ex-question{font-size:16px;font-weight:800;margin:9px 0 14px;line-height:1.45}.ex-steps{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#61718f}.ex-steps div{display:flex;gap:9px;align-items:flex-start}.ex-num{border-radius:50px;background:#edf0ff;color:#5367d7;width:22px;height:22px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:850}.ex-answer{display:inline-block;margin-top:16px;padding:9px 13px;border-radius:11px;background:#e8f8f2;color:#168d76;font-size:14px;font-weight:850}.lesson-cta{margin:17px 0 0;padding:23px 25px;background:#eff2ff;border:1px solid #dce3ff;border-radius:19px;display:flex;align-items:center;justify-content:space-between;gap:15px}.lesson-cta h3{font-size:18px;margin:0 0 5px}.lesson-cta p{font-size:13px;margin:0;color:#6a78a0}.lesson-cta .btn{white-space:nowrap}.three-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.type-box{background:white;border:1px solid #e3e9f9;border-radius:13px;padding:14px 10px;text-align:center}.type-box .type-index{color:#7280a4;font-weight:850;font-size:11px;letter-spacing:.5px}.type-box h4{font-size:12px;line-height:1.3;margin:6px 0 10px;min-height:35px}.type-box .type-numbers{font-size:20px;font-weight:880;color:#4357c7}.type-box small{display:block;font-size:11px;color:#7a87a5;margin-top:8px}.type-box.focused{background:#ecf0ff;border-color:#bccafa}.timeline{display:grid;gap:12px;margin:12px 0}.time-step{display:flex;align-items:center;gap:11px;min-width:0}.time-dot{height:32px;width:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e0e7fb;color:#5065c5;font-weight:800;font-size:12px}.time-dot.final{background:#4f61dc;color:white}.time-line{flex:1;min-width:0;background:#fff;border:1px solid #e0e7f9;border-radius:11px;padding:9px 11px;display:flex;align-items:center;gap:7px;justify-content:space-between}.time-line b{font-size:16px;color:#344ba8}.time-line small{font-size:11px;color:#7b89a8}.vis-key{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;font-size:11px;color:#697697;font-weight:650}.key-dot{display:inline-block;height:9px;width:9px;border-radius:2px;margin-right:5px;background:#667be2}.key-dot.gray{background:#e1e7f5}.divider-soft{height:1px;background:#e8edfa;margin:19px 0}.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.quiz-meta{font-size:12px;color:#7a87a6;font-weight:750}.quiz-meta b{font-size:16px;color:#3648af}.steps-progress{display:grid;gap:5px;grid-template-columns:repeat(var(--step-count),minmax(0,1fr));margin-bottom:21px}.step-seg{height:7px;background:#e4e9f6;border-radius:30px}.step-seg.current{background:#8b9af4}.step-seg.correct{background:#23b89b}.step-seg.wrong{background:#ec8290}.quiz-shell{background:#fff;border:1px solid var(--border);border-radius:26px;padding:clamp(21px,3vw,34px);box-shadow:var(--shadow)}.quiz-tag{display:inline-flex;font-size:11px;font-weight:850;border-radius:8px;padding:6px 10px;background:#eef0ff;color:#5163ca;letter-spacing:.4px}.quiz-tag.p{background:#e8f8f3;color:#148e73}.quiz-title{font-size:clamp(21px,2.9vw,30px);letter-spacing:-.7px;line-height:1.35;margin:16px 0 22px}.qvisual{margin:0 0 21px;background:#f7f9ff;border:1px solid #e8edfa;border-radius:18px;padding:15px 17px}.qvisual .vbar{height:32px;max-width:480px}.qmini-layout{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.qmini-text{font-size:12px;color:#617194;font-weight:700}.qmini-text b{color:#3a4ca8;font-size:16px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice{min-height:66px;text-align:left;background:white;border:1.7px solid #dde4f1;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:12px;color:#2c3859;font-size:16px;font-weight:800;transition:.12s;overflow-wrap:anywhere}.choice:hover:not(:disabled){border-color:#7484e7;background:#f6f7ff}.choice .letter{height:28px;width:28px;display:grid;place-items:center;background:#f0f3fa;border-radius:8px;flex:none;font-size:12px;font-weight:900;color:#8894b0}.choice.correct{border-color:#31b99c!important;background:#ebfaf4!important;color:#0e8b70}.choice.correct .letter{background:#c5f1df;color:#168f71}.choice.wrong{border-color:#e77e89!important;background:#fff1f2!important;color:#b94659}.choice.wrong .letter{background:#ffdee4;color:#c0525f}.choice.dim{opacity:.55}.mode-line{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 14px;flex-wrap:wrap}.smallnote{font-size:12px;color:#8190ab}.mode-switch{display:inline-flex;background:#ebeffa;border-radius:12px;padding:3px;gap:2px}.mode-switch button{border:0;background:transparent;padding:7px 11px;border-radius:9px;color:#68799d;font-size:12px;font-weight:800}.mode-switch button.selected{background:#fff;box-shadow:0 1px 5px #7180ac24;color:#4458c0}.answer-input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.answer-input{min-width:0;flex:1 1 240px;border:2px solid #dfe5f4;border-radius:13px;padding:13px 15px;font-size:24px;font-weight:850;color:#314bb6;outline:none}.answer-input:focus{border-color:#7587ea}.answer-input:disabled{background:#f7f9ff;color:#8290ac}.units{font-size:16px;font-weight:850;color:#7582a2}.input-notice{font-size:12px;color:#9b6c38;margin:9px 0 0;min-height:18px}.feedback{margin-top:19px;border-radius:17px;padding:19px 21px}.feedback.good{background:#e9f9f2;border:1px solid #ccefe0}.feedback.bad{background:#fff1f2;border:1px solid #f9dce0}.feedback h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px}.feedback.good h3{color:#128a6d}.feedback.bad h3{color:#c44e61}.feedback p{font-size:13px;color:#516079;margin:5px 0}.feedback strong{color:#273958}.solution{margin-top:14px;border-top:1px solid #d3e4de;padding-top:13px}.feedback.bad .solution{border-color:#f1d0d6}.solution-label{font-size:11px;color:#7583a1;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.solution-line{font-size:13.5px;color:#40506e;line-height:1.5;margin:4px 0}.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;margin-top:20px}.hint{padding:12px 15px;border-radius:13px;background:#fff8e9;color:#8a6933;font-size:13px;margin-top:13px;border:1px solid #ffe7be}.end-hero{background:linear-gradient(130deg,#e9f6f4,#eaf0ff);border:1px solid #d9ebe9;border-radius:24px;padding:29px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap}.result-score{font-size:57px;letter-spacing:-2px;font-weight:920;color:#4055c2;line-height:1}.result-score small{font-size:18px;color:#95a0bd}.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px 0 24px}.stat{background:#fff;border:1px solid var(--border);border-radius:15px;text-align:center;padding:16px}.stat b{display:block;font-size:24px;color:#4053b7}.stat small{font-size:12px;color:#8a95ae}.review-card{background:#fff;padding:18px 20px;border:1px solid var(--border);border-radius:15px;margin:10px 0}.review-card p{margin:7px 0;color:#52607b;font-size:13px}.review-card .top{font-weight:820;color:#24314d}.review-card .answer{font-size:13px;color:#11947c;font-weight:850}.final-lengths{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}.length{background:white;border:1px solid #dbe1f0;color:#6d7895;border-radius:9px;padding:7px 12px;font-weight:850;font-size:12px}.length.active{background:#e6ebff;border-color:#b8c4ff;color:#4156c2}.topic-help{display:flex;gap:8px;align-items:center;font-size:12px;color:#8290a9;margin-top:14px}.fade-in{animation:appear .18s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}.muted{color:var(--muted)}.hide{display:none!important}
+@media(max-width:1050px){.app{grid-template-columns:234px minmax(0,1fr)}.aside{padding-left:11px;padding-right:9px}.main{padding-left:25px;padding-right:25px}.theory-layout{grid-template-columns:1fr}.theory-explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tip-card{padding:12px}.tip-card p{font-size:11px}}
+@media(max-width:800px){.app{display:block}.aside{position:static;height:auto;padding:12px 15px 9px;border-right:0;border-bottom:1px solid var(--border)}.brand{margin:0}.brand-logo{width:34px;height:34px;font-size:21px;border-radius:10px}.brand-name{font-size:16px}.aside-title,.aside-foot{display:none}.nav-list{display:flex;overflow-x:auto;gap:5px;margin:12px -1px 0;padding-bottom:2px}.nav-btn{min-width:138px;width:auto;padding:7px;gap:7px;min-height:44px;flex:none}.nav-btn .n{width:24px;height:24px;border-radius:7px}.nav-copy{font-size:11px;min-width:0}.nav-copy small{display:none}.main{padding:22px 17px 55px}.theory-explain{grid-template-columns:1fr}.topics-grid{grid-template-columns:1fr 1fr}.hero{min-height:220px}}
+@media(max-width:620px){.topics-grid,.home-bottom,.example-grid,.choices,.results-grid{grid-template-columns:1fr}.topic-card{min-height:auto}.theory-block{padding:17px}.theory-viz{padding:16px;min-height:220px}.hero{padding:27px 23px}.hero:after{font-size:170px;right:0;bottom:-38px}.lesson-cta{display:block}.lesson-cta .btn{margin-top:18px;width:100%}.quiz-title{font-size:22px}.choice{min-height:55px}.end-hero{display:block}.result-score{margin-top:17px}.three-types{grid-template-columns:1fr 1fr}.type-box h4{min-height:auto}.topline .eyebrow{max-width:190px}.main{padding-left:13px;padding-right:13px}.grid-demo{gap:15px}.grid100{width:min(240px,100%)}.big-answer{font-size:36px}.feature{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Улучшения после проверки заданий шестиклассницей */
+.ratio-chart{max-width:740px;padding:13px 14px 16px;background:#fff;border-radius:14px;border:1px solid #e2e8f8}
+.ratio-chart-note{font-weight:850;color:#6b76a6;font-size:10px;letter-spacing:.06em;margin-bottom:12px}
+.ratio-chart-plot{position:relative;padding-top:30px}
+.ratio-chart-head{position:absolute;left:160px;right:0;top:0;height:30px;display:block;font-size:11px;color:#6b779d;font-weight:850}
+.ratio-mark-label{position:absolute;top:0;transform:translateX(-65%);white-space:nowrap;color:#293d91;background:#e3eaff;padding:2px 7px;border-radius:7px;font-size:11px}
+.ratio-chart-row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;margin:9px 0}
+.ratio-row-caption{font-size:11px;color:#53617c;line-height:1.4}
+.ratio-row-caption b{font-size:13px;display:inline-block;color:#26365f}
+.ratio-plot-bar{height:27px;position:relative;border:1px solid #dce3f5;background:repeating-linear-gradient(90deg,#f1f5ff,#f1f5ff 18px,#fff 18px,#fff 19px);border-radius:7px;overflow:hidden}
+.ratio-base-fill{height:100%;background:linear-gradient(90deg,#8e9abc,#6578b8);border-radius:5px;box-shadow:inset 0 -1px #ffffff30}
+.ratio-part-fill{height:100%;background:linear-gradient(90deg,#8a84ed,#4f61dc);border-radius:5px}
+.ratio-reference{position:absolute;left:calc(160px + (100% - 160px) * var(--bfrac));top:28px;bottom:0;border-left:3px dashed #e67758;pointer-events:none}
+.ratio-chart-foot{font-size:11px;line-height:1.55;color:#5d6b87;margin-top:13px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.ratio-percent{color:#374ec6;background:#edf0ff;border-radius:8px;padding:5px 9px;font-weight:850}
+.steps-legend{display:flex;gap:15px;flex-wrap:wrap;color:#8a94a8;font-size:11px;margin:7px 0 3px;align-items:center}
+.steps-progress button.step-seg{border:0;padding:0;cursor:pointer;min-width:4px}
+.steps-progress button.step-seg:hover{box-shadow:0 0 0 3px #9eacfa55}
+.steps-progress button.step-seg.viewing{box-shadow:0 0 0 3px #6174e4aa}
+.quiz-actions-left{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.victory-stage{text-align:center;padding:30px 24px 26px;margin:12px 0 24px;background:radial-gradient(circle at 50% 0,#ffffff82,transparent 57%),linear-gradient(137deg,#e6e8ff,#fcf1db 55%,#dff8f3);border:1px solid #cdd1fa;border-radius:26px;box-shadow:0 12px 35px #6170d022;position:relative;overflow:hidden}
+.victory-stage:before,.victory-stage:after{content:'✦';position:absolute;font-size:48px;color:#b7a1ed;opacity:.65;top:22px;left:16%}
+.victory-stage:after{content:'✧';left:auto;right:12%;top:67px;color:#f9a85f}
+.victory-trophy{font-size:70px;line-height:1.1;filter:drop-shadow(0 8px 6px #cba24b3a);animation:trophy-pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.victory-kicker{font-size:11px;font-weight:900;letter-spacing:.08em;color:#6c5bc4;margin-top:12px}
+.victory-stage h2{font-size:clamp(26px,4vw,39px);color:#343d8d;letter-spacing:-1px;margin:7px 0}
+.victory-stage p{font-size:14px;color:#596885;max-width:550px;margin:0 auto 16px}
+.victory-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.victory-badges span{background:#fffaf6;border:1px solid #efe7d7;border-radius:999px;padding:7px 12px;font-size:12px;color:#5d6180;font-weight:780}
+.victory-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-celebrate{background:#4e5fd1;color:white;box-shadow:0 5px 15px #3f4fba33}
+.btn-sound{background:#fff9fa;color:#647093;border-color:#e1e5f5}
+.sidebar-medal{background:#fff3cc;padding:8px 10px;border-radius:10px;font-size:11px;color:#8e6214;font-weight:850;margin-top:12px}
+.last-award{background:#f3f4ff;border:1px solid #e0e4fc;display:flex;flex-direction:column;gap:4px;margin-top:17px;padding:11px 14px;border-radius:12px;font-size:12px;color:#56649f}
+#celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.confetti-piece{position:absolute;top:-15px;left:var(--x);width:9px;height:16px;border-radius:2px;background:var(--c);opacity:0;animation:confetti-fall var(--dur) ease-in var(--delay) forwards}
+.firework{position:absolute;width:0;height:0;pointer-events:none}
+.firework span{position:absolute;left:0;top:0;width:4px;height:12px;border-radius:90px;background:#ffb44e;transform:rotate(var(--angle)) translateY(0);opacity:0;animation:firework-burst 1.2s ease-out var(--delay) 1 forwards}
+.firework:nth-child(2n) span{background:#6970f6}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}95%{opacity:1}100%{transform:translateY(115vh) rotate(var(--r));opacity:0}}
+@keyframes firework-burst{0%{transform:rotate(var(--angle)) translateY(0) scale(.3);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:rotate(var(--angle)) translateY(-100px) scale(.25);opacity:0}}
+@keyframes trophy-pop{from{opacity:0;transform:scale(.5) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:620px){.ratio-chart{padding:9px}.ratio-chart-head{left:105px}.ratio-chart-row{grid-template-columns:95px minmax(0,1fr);gap:10px}.ratio-reference{left:calc(105px + (100% - 105px) * var(--bfrac))}.ratio-mark-label{font-size:10px;transform:translateX(-75%)}.ratio-row-caption{font-size:10px}.ratio-row-caption b{font-size:11px}.steps-legend{font-size:10px;gap:8px}.victory-stage{padding:23px 15px}.victory-kicker{font-size:10px}}
+.ratio-bar-reference{position:absolute;top:0;bottom:0;border-left:2px dashed #ffbc66;transform:translateX(-1px)}
+
+
+/* ==== Смартфоны и iPad: навигация без горизонтального меню ==== */
+html {scroll-padding-top:85px;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+body {min-width:320px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button {touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active:not(:disabled){filter:brightness(.97)}
+input,textarea{font-size:16px}
+.main,.quiz-shell,.theory-block,.theory-viz,.white-card,.qvisual{min-width:0;max-width:100%}
+.main img,.theory-viz svg,.qvisual svg {max-width:100%;height:auto}
+.mobile-topbar,.mobile-bottom,.mobile-menu-layer{display:none}
+.resume-banner{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:17px 19px;margin-bottom:19px;border:1px solid #c3d1fc;background:#edf2ff;border-radius:18px;color:#2c438b;box-shadow:var(--shadow)}
+.resume-banner strong{display:block;font-size:15px}.resume-banner span{display:block;font-size:12px;opacity:.85;margin-top:3px}
+.resume-banner .btn{flex:none}
+@media (max-width:1080px){
+ .app{display:block;min-height:100vh;min-height:100dvh}
+ .aside{display:none!important}
+ .main{max-width:940px;margin:auto;padding:22px clamp(16px,3vw,32px) calc(105px + env(safe-area-inset-bottom,0px))}
+ .topline{display:none}
+ .mobile-topbar{position:sticky;top:0;z-index:70;display:flex;gap:12px;align-items:center;min-height:68px;padding:9px clamp(14px,3vw,24px);padding-top:calc(9px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 5px 20px rgba(15,24,69,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ .mobile-home{width:46px;height:46px;display:grid;place-items:center;flex:none;border:1px solid #e0e5f5;border-radius:15px;background:#eff2ff;color:#4659cb;font-size:25px;font-weight:800}
+ .mobile-title{flex:1;min-width:0;line-height:1.17}.mobile-title strong{display:block;font-size:17px;letter-spacing:-.35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mobile-title small{display:block;color:#707e9c;font-size:12px;font-weight:650;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .mobile-menu-btn{flex:none;min-width:88px;min-height:46px;border:1px solid #e0e5f5;border-radius:14px;background:#fff;color:#4053c2;font-size:15px;font-weight:800}
+ .mobile-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;z-index:65;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid #e2e7f5;padding:10px clamp(12px,4vw,36px) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(20,27,73,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .mobile-tab{border:0;background:transparent;min-width:0;min-height:51px;border-radius:14px;color:#62708f;font-size:13px;font-weight:800;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px}
+ .mobile-tab .tab-ico{font-size:23px;line-height:1.1}.mobile-tab.active{background:#ecf0ff;color:#4256c3}
+ .mobile-bottom.quiz-dock .mobile-tab{flex-direction:row;gap:5px;font-size:14px;border:1px solid #e5e9f5;background:#f7f9ff}
+ .mobile-bottom.quiz-dock .mobile-tab.dock-primary{background:var(--blue);border-color:var(--blue);color:white}
+ .mobile-bottom.quiz-dock .mobile-tab:disabled{opacity:.35}
+ .mobile-menu-layer.open{display:block;position:fixed;inset:0;z-index:100}
+ .drawer-scrim{position:absolute;inset:0;border:0;background:#14203e77;width:100%;height:100%;padding:0;touch-action:auto}
+ .mobile-drawer{position:absolute;right:0;top:0;bottom:0;display:flex;flex-direction:column;width:min(410px,91vw);background:#fff;box-shadow:-18px 0 40px #101a3b34;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-width:0}
+ .drawer-head{padding:19px 19px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border)}
+ .drawer-head strong{font-size:19px}.drawer-head small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+ .drawer-close{border:1px solid var(--border);border-radius:13px;width:47px;height:47px;background:#f5f7ff;color:#34446b;font-size:27px;flex:none}
+ .drawer-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 14px 25px;overscroll-behavior:contain;flex:1}
+ .drawer-scroll .nav-btn{min-height:57px;font-size:15px;width:100%;border-radius:14px}
+ .drawer-scroll .nav-copy{font-size:14px}.drawer-scroll .nav-copy small{display:block;font-size:11px}
+ .drawer-sep{margin:17px 7px 8px;text-transform:uppercase;letter-spacing:1px;color:#8490ab;font-size:11px;font-weight:900}
+ .drawer-tools{display:flex;flex-wrap:wrap;gap:8px;margin:19px 4px 7px}.drawer-tools .btn{font-size:12px}
+ .drawer-note{padding:7px 6px;color:#7a85a0;font-size:12px;line-height:1.45}
+ body.drawer-visible{overflow:hidden}
+ .theory-explain{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ .main{padding:20px 13px calc(108px + env(safe-area-inset-bottom,0px))}
+ .topics-grid,.home-bottom,.example-grid,.choices,.results-grid,.theory-layout,.theory-explain{grid-template-columns:minmax(0,1fr)}
+ .topic-card{min-height:0;padding:17px 18px}
+ .topic-card h3{font-size:16px}.topic-card p{font-size:13px}
+ .hero{padding:25px 22px;min-height:240px;border-radius:23px}.hero h1{font-size:clamp(27px,7.7vw,39px)}.hero p{font-size:14px}
+ .lesson-title{font-size:clamp(26px,7vw,37px)}.lesson-lead{font-size:14px}
+ .theory-block{padding:16px}.theory-viz{padding:15px}
+ .quiz-shell{padding:clamp(16px,4vw,23px);border-radius:21px}
+ .quiz-head{align-items:flex-start;flex-direction:column;gap:8px}.quiz-title{font-size:clamp(21px,5.7vw,28px);line-height:1.3;overflow-wrap:break-word}
+ .choice{min-height:60px;font-size:15px;padding:14px 13px;text-align:left;align-items:center}
+ .lesson-tools{gap:7px}.lesson-tools .pill{font-size:11px}
+ .mode-line{flex-direction:column;align-items:stretch;gap:9px}.mode-switch{align-self:flex-start}
+ .answer-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.answer-input-row .btn{grid-column:1/-1;min-height:50px}
+ .answer-input{width:100%;font-size:18px;min-width:0}
+ .quiz-actions{flex-wrap:wrap;gap:12px}.quiz-actions-left{display:flex;flex-wrap:wrap;gap:8px}
+ .quiz-actions>.btn{width:100%;min-height:50px}
+ .three-types{grid-template-columns:minmax(0,1fr)!important}
+ .grid100{width:min(260px,100%)}
+ .math-line{font-size:clamp(17px,4.8vw,23px)}.formula{font-size:clamp(16px,4.5vw,20px)}
+ .ratio-chart{overflow:hidden}.ratio-row-caption,.ratio-chart-head{overflow-wrap:anywhere}
+ .qvisual{overflow-x:auto;overscroll-behavior-inline:contain}
+ .resume-banner{display:flex;flex-direction:column;align-items:stretch;padding:15px}.resume-banner .btn{width:100%}
+ .section-head{align-items:start;flex-direction:column}
+ .restart-toolbar,.steps-legend,.topic-help{display:none}
+ .steps-progress{margin-top:10px;margin-bottom:15px}
+ .top-meta{display:none}
+}
+@media(max-width:370px){
+ .mobile-topbar{gap:8px;padding-left:10px;padding-right:10px}.mobile-home{height:42px;width:42px}.mobile-title strong{font-size:15px}.mobile-menu-btn{min-width:76px;font-size:13px;padding:8px}
+ .mobile-bottom{gap:4px;padding-left:8px;padding-right:8px}.mobile-tab{font-size:12px}
+ .quiz-title{font-size:20px}
+}
+@media (display-mode:standalone){.mobile-topbar{background:#fff}}
+@media (prefers-reduced-motion:reduce){.mobile-drawer{transition:none!important}}
+</style>
+</head>
+<body>
+<input type="file" id="import-progress-file" accept=".json,application/json" style="display:none" aria-label="Импорт файла прогресса"><div id="app" class="app"><main class="main"><h1>Проценты: тренажёр</h1><p>Загрузка интерактивного тренажёра…</p></main></div>
+<script>
+'use strict';
+/* Полностью автономный тренажёр: вычисления, теория, генерация и сохранение работают без сервера. */
+const TOPICS=[
+ {icon:'▦',title:'Что такое процент',short:'Сотая часть, 0%, 50%, 100%',subtitle:'Из ста равных частей — к пониманию целого.',origin:'Эталон 15'},
+ {icon:'↔',title:'Перевод процентов',short:'Проценты ↔ число',subtitle:'Делим на 100 или умножаем на 100.',origin:'Эталон 15'},
+ {icon:'◔',title:'Процент от числа',short:'Известны целое и процент',subtitle:'Находим часть от известного целого.',origin:'Эталон 16'},
+ {icon:'◉',title:'Число по проценту',short:'Известны часть и процент',subtitle:'Восстанавливаем целое по его части.',origin:'Эталон 17'},
+ {icon:'≋',title:'Процентное отношение',short:'Сколько процентов одно от другого',subtitle:'Сравниваем часть и целое в процентах.',origin:'Эталон 18'},
+ {icon:'△',title:'Три типа задач',short:'Универсальная формула',subtitle:'Учимся выбирать способ, а не угадывать формулу.',origin:'Эталон 19'},
+ {icon:'↗',title:'Простой процентный рост',short:'Рост и уменьшение от исходного',subtitle:'Каждый шаг считается от первоначального значения.',origin:'Эталон 20'},
+ {icon:'⤴',title:'Сложный процентный рост',short:'Рост и уменьшение от нового',subtitle:'Каждый следующий шаг — от предыдущего результата.',origin:'Эталон 21'}
+];
+const STORAGE_KEY='percent_peterson6_training_v3';
+const ACTIVE_KEY='percent_peterson6_active_v1';
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+const pick=a=>a[rand(0,a.length-1)];
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=rand(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const round=(n,d=4)=>Math.round((n+Number.EPSILON)*10**d)/10**d;
+const fmt=n=>{let v=round(Number(n),4);return Number.isFinite(v)?String(v).replace('.',','):'—';};
+const esc=x=>String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function unitWord(n,unit){
+ const words={'книг':['книга','книги','книг'],'страниц':['страница','страницы','страниц'],'деталей':['деталь','детали','деталей'],'клеток':['клетка','клетки','клеток']};
+ if(!words[unit])return unit;const x=Math.abs(n);if(!Number.isInteger(x))return words[unit][2];const last100=x%100,last10=x%10;
+ return words[unit][last100>=11&&last100<=14?2:last10===1?0:last10>=2&&last10<=4?1:2];
+}
+const sfx=(n,unit)=>`${fmt(n)}${unit==='%'?'%':unit?' '+unitWord(n,unit):''}`;
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+function load(){try{let x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return {levels:Array.from({length:8},(_,i)=>x.levels?.[i]||{attempts:0,best:0,last:0}),finals:x.finals||[],wrongTopics:Array.isArray(x.wrongTopics)?x.wrongTopics.slice(-100):[],totalQuestions:x.totalQuestions||0,soundOff:Boolean(x.soundOff)};}catch{return {levels:Array.from({length:8},()=>({attempts:0,best:0,last:0})),finals:[],wrongTopics:[],totalQuestions:0,soundOff:false};}}
+let saved=load();let view={screen:'home',level:0};let session=restoreActive();let answerMode='choice';let finalLength=24;let demo={grid:25,converter:25,part:40,whole:25,ratio:0,sign:1};
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));}catch(e){/* приватный режим: прогресс только до закрытия страницы */}}
+function makeChoice(topic,prompt,correct,wrong,solution,hint='',visual=null,kind='theory'){
+ const opts=shuffle([correct,...wrong]);return {topic,prompt,kind,numeric:false,correctText:String(correct),choices:opts,correctIndex:opts.indexOf(correct),solution:Array.isArray(solution)?solution:[solution],hint,visual};
+}
+function makeNum(topic,prompt,correct,wrong,solution,visual=null,unit='',hint=''){
+ correct=round(correct,4);let values=[correct];for(const v of wrong||[]){let n=round(Number(v),4);if(Number.isFinite(n)&&n>=0&&!values.some(z=>Math.abs(z-n)<1e-7))values.push(n);}
+ let step=correct===0?1:(Math.abs(correct)<1?.05:Math.abs(correct)<10?1:Math.abs(correct)<100?5:10);
+ let tries=0;while(values.length<4&&tries++<50){let v=round(correct+pick([-3,-2,-1,1,2,3,4])*step,4);if(v>=0&&!values.some(z=>Math.abs(z-v)<1e-7))values.push(v);step*=1.15;}
+ let ops=shuffle(values.slice(0,4));return {topic,prompt,kind:'practice',numeric:true,correctValue:correct,unit,correctText:sfx(correct,unit),choices:ops.map(v=>sfx(v,unit)),correctIndex:ops.indexOf(correct),solution:Array.isArray(solution)?solution:[solution],hint,visual};
+}
+const THEORY=[
+ [
+  ['Что означает запись «1%»?','Одна сотая часть целого',['Одна десятая часть','Одна тысячная часть','Одна целая часть'],['1% = 1 : 100 = 0,01.','Представь квадрат из 100 клеток: 1% — это ровно одна клетка.']],
+  ['Сколько процентов составляет вся величина?','100%',['1%','10%','1000%'],['Всё целое — это 100 из 100 равных частей, то есть 100%.']],
+  ['Сколько сотых частей составляют 25%?','25 сотых',['25 десятых','4 сотых','250 сотых'],['25% означает 25 частей из 100: 25 : 100 = 0,25.']],
+  ['Какую часть целого составляют 50%?','Половину',['Четверть','Десятую часть','Всё целое'],['50 из 100 частей — половина: 50% = 1/2.']],
+  ['Какая запись означает четверть целого?','25%',['4%','40%','75%'],['1/4 = 25/100 = 25%.']],
+  ['Что означает 0%?','Ни одной сотой части',['Всё целое','Половина целого','Десять сотых'],['0% — ноль из ста равных частей.']],
+  ['На сколько равных частей делят целое, чтобы представить проценты?','На 100',['На 10','На 1000','На 2'],['Слово «процент» означает сотую долю: целое разбивают на 100 равных частей.']]
+ ],
+ [
+  ['Чтобы перевести 17% в число, нужно…','Разделить 17 на 100',['Умножить 17 на 100','Прибавить к 17 число 100','Разделить 100 на 17'],['17% = 17 : 100 = 0,17.']],
+  ['Чтобы перевести число 0,4 в проценты, нужно…','Умножить 0,4 на 100',['Разделить 0,4 на 100','Прибавить 100','Разделить 100 на 0,4'],['0,4 × 100% = 40%.']],
+  ['Какое равенство верно?','1% = 0,01',['1% = 0,1','1% = 1','1% = 100'],['1 : 100 = 0,01.']],
+  ['Какое равенство верно?','125% = 1,25',['125% = 0,125','125% = 12,5','125% = 125'],['Процент может быть больше 100%.','125 : 100 = 1,25.']],
+  ['Где правильно перевели число в проценты?','0,075 = 7,5%',['0,075 = 0,75%','0,075 = 75%','0,075 = 750%'],['0,075 × 100 = 7,5.']],
+  ['Как превратить p% в обычное число?','p : 100',['p × 100','100 : p','p + 100'],['По эталону: p% = p/100 = 0,01p.']]
+ ],
+ [
+  ['Как найти p% от числа a?','a × p : 100',['a : p × 100','p : a × 100','a + p'],['Сначала узнаём одну сотую: a : 100.','Затем берём p таких частей: a : 100 × p.']],
+  ['В задаче «Найди 20% от 150» что известно?','Целое число и процент',['Только часть','Часть и процент','Только процент'],['150 — всё целое (100%), а 20% — доля, которую ищем.']],
+  ['Что составляет 100% в задаче «30% от 200»?','200',['30','60','100'],['За 100% всегда принимаем целое исходное число — 200.']],
+  ['Выбери верную запись для 15% от 80.','80 × 0,15',['80 : 0,15','15 : 80','80 × 15'],['15% = 0,15, поэтому 15% от 80 — это 80 × 0,15.']],
+  ['Какой вопрос относится к нахождению процента от числа?','Сколько рублей составляют 10% от 300 ₽?',['Сколько процентов 30 от 300?','30 — это 10% какого числа?','На сколько процентов 30 меньше 300?'],['Известно целое и известен процент. Нужно найти часть.']],
+  ['Если найти 100% от числа 48, получится…','48',['100','4,8','4800'],['100% — это всё число.']]
+ ],
+ [
+  ['Если 25% числа равны 40, как найти 100%?','40 : 0,25',['40 × 0,25','40 + 25','25 : 40'],['25% = 0,25; если четверть равна 40, целое равно 40 × 4 = 160.']],
+  ['Формула для нахождения целого a по его части b и проценту p:','a = b : (p : 100)',['a = b × p : 100','a = b : p × 100%','a = b + p'],['Из b = a × p/100 выражаем a: a = b : (p/100).']],
+  ['Что неизвестно в задаче «15 книг — это 30% всех книг на полке»?','Все книги на полке (100%)',['Часть (15 книг)','Процент (30%)','Количество процентов в 100'],['15 — известная часть; 30% — известная доля. Ищем всё целое.']],
+  ['Каким действием находят число по его p%?','Делят известную часть на p : 100',['Умножают часть на p : 100','Прибавляют к части p','Делят p на часть'],['a = b : (p/100).']],
+  ['Как проверить найденное целое?','Вычислить от него указанный процент',['Умножить его на 1000','Вычесть из него 100','Разделить на неизвестное'],['После решения найди p% от полученного числа: должна выйти известная часть.']],
+  ['Если 50% числа равно 18, то всё число…','В 2 раза больше 18',['В 2 раза меньше 18','Равно 50','Равно 18'],['Половина = 18, следовательно целое = 36.']]
+ ],
+ [
+  ['Чтобы узнать, сколько процентов b составляет от a, нужно…','b : a × 100',['a : b × 100','a × b : 100','b + a'],['Сначала делим первое указанное (часть) на второе (целое).','Затем умножаем на 100%.']],
+  ['В вопросе «Сколько процентов 20 составляет от 80?» за 100% берём…','80',['20','100','60'],['«От 80» указывает на основу сравнения: 80 = 100%.']],
+  ['Может ли процентное отношение быть больше 100%?','Да, если сравниваемое число больше основы',['Нет, никогда','Да, только для дробей','Да, только при вычитании'],['Например, 150 составляет 150% от 100.']],
+  ['Какую формулу нужно выбрать для p% = отношение b к a?','p = (b : a) × 100',['p = (a : b) × 100','p = a × b × 100','p = b + a'],['Важно: порядок деления имеет значение.']],
+  ['В задаче «Из 40 задач решили 30. Сколько процентов задач решено?» известны…','Часть и целое',['Процент и целое','Процент и часть','Только процент'],['30 — решено, 40 — всего, ищем долю в процентах.']],
+  ['Чему соответствует число a в записи p = b : a × 100%?','Целому, принятому за 100%',['Искомому проценту','Части целого','Числу 1'],['В знаменателе — база сравнения, то есть целое a.']]
+ ],
+ [
+  ['Какое уравнение объединяет три типа задач на проценты?','b = a × p : 100',['a = b × p × 100','p = a × b : 100','b = a + p'],['Зная любые две величины из a, b, p, можно вычислить третью.']],
+  ['В формуле b = a × p : 100 буква b — это…','Часть величины',['Всё целое','Количество процентов','Число 100'],['a — целое; p — процент; b — часть, составляющая p% от a.']],
+  ['Вопрос «30 — это 15% какого числа?» относится к типу…','Число по его проценту',['Процент от числа','Процентное отношение','Простой рост'],['Знаем b = 30 и p = 15, ищем целое a.']],
+  ['Вопрос «Сколько процентов 18 от 60?» относится к типу…','Процентное отношение',['Процент от числа','Число по его проценту','Сложный рост'],['Знаем часть b и основу a, ищем p.']],
+  ['Вопрос «Сколько составляют 15% от 200?» относится к типу…','Процент от числа',['Число по его проценту','Процентное отношение','Сложный рост'],['Знаем a и p, ищем b.']],
+  ['Что нужно сделать до подстановки в формулу?','Определить, что дано, а что требуется найти',['В любом случае сложить числа','Сразу умножить все числа на 100','Поменять проценты местами'],['По эталону: прочитать условие → выбрать тип задачи → формулу → подставить.']]
+ ],
+ [
+  ['При простом росте проценты каждый шаг считают…','От первоначального значения',['От результата прошлого шага','От числа процентов','От нуля'],['Каждый шаг прибавляют или вычитают одинаковую часть исходного значения.']],
+  ['Формула простого роста на p% за n шагов:','Sₙ = S × (1 + p × n : 100)',['Sₙ = S × (1 + p : 100)ⁿ','Sₙ = S + p + n','Sₙ = S × p × n'],['Прирост за один шаг: S × p/100. За n шагов — в n раз больше.']],
+  ['Как изменить формулу при простом уменьшении?','Поставить минус вместо плюса',['Возвести число процентов в квадрат','Разделить всё на n','Каждый раз брать процент от нового'],['Sₙ = S × (1 − p × n/100).']],
+  ['Если исходная сумма 1000, а простой рост 10%, сколько прибавляется каждый шаг?','100',['10','110','1000'],['10% от начальных 1000 = 100. Каждый шаг прибавляем 100.']],
+  ['Что важно помнить при простом процентном росте?','Каждый шаг прибавляют ту же долю от исходного числа',['Каждый раз берут процент от нового результата','Процент увеличивается с каждым шагом','После первого шага проценты не считают'],['В простом росте база для процента постоянна — это исходное число.']],
+  ['При простом росте 10% за 3 шага от начальной суммы прибавится…','30% исходной суммы',['33,1% исходной суммы','10% исходной суммы','3% исходной суммы'],['3 × 10% = 30% от исходной суммы.']]
+ ],
+ [
+  ['При сложном росте проценты каждый шаг считают…','От значения после предыдущего шага',['Всегда от первоначального значения','От количества шагов','Всегда от 100'],['После первого шага база меняется — поэтому и прибавка тоже.']],
+  ['Формула сложного роста на p% за n шагов:','Sₙ = S × (1 + p : 100)ⁿ',['Sₙ = S × (1 + p × n : 100)','Sₙ = S + p × n','Sₙ = pⁿ × 100'],['Каждый шаг умножаем на один и тот же коэффициент (1 + p/100).','За n шагов получаем его n-ю степень.']],
+  ['При сложном уменьшении на 20% каждый шаг умножают на…','0,8',['1,2','0,2','20'],['Остаётся 80% от предыдущего числа, а 80% = 0,8.']],
+  ['После первого роста на 10% сумма 1000 превратилась в 1100. При сложном росте второй раз 10% считают от…','1100',['1000','100','2000'],['Новая база — 1100, поэтому второй прирост составит 110.']],
+  ['При сложном росте на 10% за 2 шага общий рост равен…','21%',['20%','10%','100%'],['1,1 × 1,1 = 1,21, то есть 121% от исходного: прирост 21%.']],
+  ['В формуле Sₙ = S × (1 − p/100)ⁿ знак «минус» показывает…','Уменьшение на каждом шаге',['Отрицательную начальную сумму','Увеличение на каждом шаге','Отрицательное число шагов'],['Мы сохраняем (100 − p)% от предыдущего значения.']]
+ ]
+];
+function genTheory(topic,idx){let e=THEORY[topic][idx??rand(0,THEORY[topic].length-1)];return makeChoice(topic,e[0],e[1],e[2],e[3],'Вспомни схему и правило на странице темы.',null,'theory');}
+function generate(topic){
+ let mode=rand(0,5),p,a,b,c,r,n,sign,val,unit,seq,whole,part;
+ if(topic===0){
+  p=pick([1,2,5,10,15,20,25,30,40,50,60,75,80,90,100]);a=pick([100,200,300,400,500,1000]);
+  if(mode<3)return makeNum(topic,mode===0?`На поле, состоящем из 100 клеток, закрасили ${p}. Какой процент поля закрашен?`:mode===1?`Из каждых 100 равных частей выделили ${p}. Какой это процент целого?`:`В 100-клеточной сетке выделены ${p} клеток. Запиши долю в процентах.`,p,[p/10,p*10,100-p,p+10],[`Всего 100 клеток = 100%.`,`Одна клетка = 1%.`,`${p} клеток из 100 = ${p}%.`],{type:'grid',count:p},'%','Одна клетка в такой сетке соответствует одному проценту.');
+  if(mode===3)return makeNum(topic,`Сколько клеток надо закрасить на сетке из 100, чтобы показать ${p}%?`,p,[100-p,p/10,p*2,p+5],[`1% = 1 клетка из 100.`,`${p}% = ${p} клеток.`],{type:'gridEmpty'},'клеток','У сетки ровно сто клеток.');
+  if(mode===4)return makeNum(topic,`Найди 1% от числа ${a}.`,a/100,[a/10,a/1000,a-1,100/a],[`1% = 1/100.`,`${a} : 100 = ${fmt(a/100)}.`],{type:'findPart',a,p:1},'','Чтобы найти одну сотую, раздели на 100.');
+  return makeNum(topic,`Сколько процентов составляет половина целого?`,50,[25,10,100,75],[`Половина = 50/100 = 50%.`],{type:'fraction',p:50},'%','Подели 100 равных частей на две группы.');
+ }
+ if(topic===1){
+  p=pick([0.5,1,1.5,2,5,7.5,10,12.5,20,25,35,40,50,75,100,125,150,200]);
+  if(mode<3)return makeNum(topic,`Вырази ${fmt(p)}% обычным числом (без знака %).`,p/100,[p/10,p*100,p/1000,p/100+1],[`${fmt(p)}% = ${fmt(p)} : 100.`,`Ответ: ${fmt(p/100)}.`],{type:'convert',p},'','Чтобы убрать знак %, раздели число на 100.');
+  a=pick([.005,.01,.015,.025,.05,.075,.1,.125,.2,.25,.4,.5,.75,1,1.2,1.5,2]);
+  if(mode===3||mode===4)return makeNum(topic,`Вырази число ${fmt(a)} в процентах.`,a*100,[a*10,a/100,a*1000,a],[`${fmt(a)} × 100 = ${fmt(a*100)}.`,`Ответ: ${fmt(a*100)}%.`],{type:'convert',p:a*100},'%','При переходе к процентам умножай на 100.');
+  return makeNum(topic,`Сколько процентов составляет число ${fmt(a)} от единицы?`,a*100,[a*10,a*1000,a,a*50],[`Единица — это 100%.`,`${fmt(a)} × 100 = ${fmt(a*100)}%.`],{type:'convert',p:a*100},'%','1 соответствует 100%.');
+ }
+ if(topic===2){
+  a=pick([80,100,120,160,200,240,300,400,500,600,800,1000,1200,1600]);p=pick([1,2,5,10,12.5,15,20,25,30,40,50,60,75,80]);b=round(a*p/100);unit='';
+  if(!Number.isInteger(b)&&mode>=3){a=pick([200,400,800,1200,1600]);b=a*p/100;}
+  const prompts=[`Найди ${fmt(p)}% от числа ${a}.`,`Число ${a} принято за 100%. Чему равны ${fmt(p)}%?`,`Цена товара ${a} ₽. Скидка составляет ${fmt(p)}%. Сколько рублей скидка?`,`В библиотеке ${a} книг. ${fmt(p)}% книг — детские. Сколько это книг?`,`Длина маршрута ${a} км. Туристы прошли ${fmt(p)}% пути. Сколько километров прошли?`,`В задаче всё число равно ${a}. Вычисли его ${fmt(p)}%.`];
+  if((mode===3||mode===4)&&!Number.isInteger(b)){mode=0;}
+  unit=mode===2?'₽':mode===3?'книг':mode===4?'км':'';
+  return makeNum(topic,prompts[mode],b,[a/p,a*100/p,a-b,b*10,a*p/10],[`100% — это ${a}${unit==='₽'?' ₽':''}.`,`${fmt(p)}% = ${fmt(p/100)}.`,`${a} × ${fmt(p)} : 100 = ${fmt(b)}${unit==='₽'?' ₽':''}.`],{type:'findPart',a,p},unit,'Раздели целое на 100 и возьми столько частей, сколько указано процентов.');
+ }
+ if(topic===3){
+  a=pick([80,100,120,160,200,240,300,400,500,600,800,1000,1200]);p=pick([5,10,12.5,20,25,40,50,60,75,80]);b=round(a*p/100);if(!Number.isInteger(b)){a=pick([160,200,400,800,1200]);b=round(a*p/100);}
+  const prompts=[`${fmt(p)}% неизвестного числа равны ${fmt(b)}. Найди всё число.`,`Известно, что ${fmt(b)} — это ${fmt(p)}% числа. Чему равны 100%?`,`В книге прочитано ${fmt(b)} страниц, это ${fmt(p)}% всей книги. Сколько всего страниц?`,`Скидка ${fmt(p)}% составила ${fmt(b)} ₽. Сколько стоил товар до скидки?`,`В партии ${fmt(b)} деталей — это ${fmt(p)}% от всех деталей. Сколько деталей в партии?`,`Чему равно целое, если его ${fmt(p)}% составляют ${fmt(b)}?`];
+  unit=mode===2?'страниц':mode===3?'₽':mode===4?'деталей':'';
+  return makeNum(topic,prompts[mode],a,[b*p/100,b*100/p+20,b*100/p/10,a-b,b/p],[`${fmt(p)}% = ${fmt(p/100)}.`,`Если ${fmt(b)} — это ${fmt(p)}%, то 100% = ${fmt(b)} : ${fmt(p/100)}.`,`Получаем ${a}${unit?' '+unit:''}.`],{type:'findWhole',p,b},unit,'Не умножай часть на процент: для целого часть делят на p/100.');
+ }
+ if(topic===4){
+  mode=rand(0,7);
+  a=pick([40,50,60,80,100,120,150,160,200,240,300,400,500,600,800]);
+  r=pick([5,10,12.5,20,25,30,40,50,60,75,80,90,100,120,125,150]);
+  // Частей физически не может оказаться больше, чем всего объектов.
+  if([2,4,5,6].includes(mode) && r>100) r=pick([10,20,25,40,50,60,75,80,100]);
+  if(mode===5)a=pick([20,40,60,80,100]); // Длина маршрута в километрах.
+  b=round(a*r/100);
+  if(!Number.isInteger(b)){
+    // Задачи про книги, товары, задания и километры — целочисленные.
+    a=pick([80,160,200,400,800]);b=round(a*r/100);
+  }
+  const prompts=[
+    `Сколько процентов число ${fmt(b)} составляет от числа ${a}?`,
+    `Сравнивают ${fmt(b)} и ${a}. Число ${a} принимают за 100%. Сколько процентов составляет первое число?`,
+    `В школьной библиотеке ${a} книг, из них ${fmt(b)} — сказки. Сколько процентов книг составляют сказки?`,
+    `План мастерской — ${a} изделий. Изготовили ${fmt(b)}. Сколько процентов плана выполнено?`,
+    `В сборнике ${a} математических задач. Ученик решил ${fmt(b)} из них. Какой процент задач он решил?`,
+    `Маршрут экскурсии — ${a} км. Туристы прошли ${fmt(b)} км. Какую часть маршрута они прошли в процентах?`,
+    `В магазин привезли ${a} наборов карандашей. Продали ${fmt(b)} наборов. Какой процент привезённых наборов продали?`,
+    `Рюкзак стоил ${a} ₽, а теперь стоит ${fmt(b)} ₽. Сколько процентов от прежней цены составляет новая?`
+  ];
+  const q=makeNum(topic,prompts[mode],r,[a/b*100,100-r,b/a,a-b,round(r/10)],[`За 100% принимаем ${a}, а сравниваем с ним ${fmt(b)}.`,`Чтобы узнать процент, делим сравниваемое число на основу:`,`${fmt(b)} : ${a} × 100% = ${fmt(r)}%.`],{type:'ratio',a,b},'%','«Сколько процентов A от B?» — это A : B × 100. Порядок важен.');
+  q.scenario=mode;
+  return q;
+ }
+ if(topic===5){
+  const caseIndex=rand(0,5);a=pick([80,100,120,160,200,240,300,400,500,600,800,1000]);p=pick([5,10,20,25,40,50,75,80]);b=a*p/100;
+  if(caseIndex===0||caseIndex===3)return makeNum(topic,caseIndex===0?`В условии дано a = ${a}, p = ${p}%. Найди b из формулы b = a × p/100.`:`Всего ${a} страниц. Прочитано ${p}%. Сколько страниц прочитано?`,b,[a/p,a/b*100,a-b,b*10],[`Знаем целое a и процент p, ищем часть b.`,`b = ${a} × ${p} : 100 = ${fmt(b)}.`],{type:'findPart',a,p},'','Определи, что известно: здесь известны a и p.');
+  if(caseIndex===1||caseIndex===4)return makeNum(topic,caseIndex===1?`В формуле b = a × p/100 известно b = ${fmt(b)} и p = ${p}%. Найди a.`:`За день решили ${fmt(b)} задач — это ${p}% всего задания. Сколько задач было?`,a,[a-b,b*p/100,a/10,b*100/(p*10)],[`Известны часть b и процент p, нужно найти целое a.`,`a = ${fmt(b)} : (${p} : 100) = ${a}.`],{type:'findWhole',p,b},'','Искомое целое: дели b на долю p/100.');
+  return makeNum(topic,caseIndex===2?`В формуле b = a × p/100 известно a = ${a} и b = ${fmt(b)}. Найди p.`:`На складе ${a} коробок, ${fmt(b)} из них готовы к отгрузке. Сколько это процентов?`,p,[100-p,b/a,a/b*100,p/10],[`Известны часть b и целое a, ищем процент p.`,`p = ${fmt(b)} : ${a} × 100 = ${p}%.`],{type:'ratio',a,b},'%','Часть разделить на целое, затем умножить на 100.');
+ }
+ if(topic===6){
+  a=pick([200,300,400,500,600,800,1000,1200,1500,2000]);p=pick([2,5,10,12,15,20]);n=pick([2,3,4]);if(p*n>90){p=10;n=3;}sign=(mode%2===0)?1:-1;let increase=a*(1+sign*p*n/100);b=round(a*p/100);val=round(increase);seq=Array.from({length:n+1},(_,i)=>round(a+sign*b*i));
+  const verb=sign===1?'растёт':'уменьшается',verb2=sign===1?'прибавляют':'вычитают',op=sign===1?'+':'−';
+  if(mode===4){return makeNum(topic,`Исходное число ${a}. Простой рост на ${p}% каждый шаг. Сколько всего прибавится за ${n} шага?`,b*n,[b,b*(n+1),b*n/100,a+b*n],[`За один шаг: ${a} × ${p} : 100 = ${fmt(b)}.`,`За ${n} шага: ${fmt(b)} × ${n} = ${fmt(b*n)}.`],{type:'simple',a,p,n,sign:1},'','Прибавка считается от исходного числа и повторяется n раз.');}
+  const prompts=[`Сумма ${a} ₽ увеличивается каждый год на ${p}% от первоначальной суммы. Сколько рублей будет через ${n} года?`,`Начальная сумма ${a} ₽. Каждый год из неё вычитают ${p}% первоначальной суммы. Сколько рублей останется через ${n} года?`,`Простой процентный рост: старт ${a}, по +${p}% от начального числа, ${n} шага. Найди результат.`,`Простое процентное уменьшение: старт ${a}, по −${p}% от начального числа, ${n} шага. Найди результат.`,`Простой рост от ${a}: +${p}% исходного числа в течение ${n} шагов. Чему равно конечное число?`,`Простое уменьшение от ${a}: −${p}% исходного числа в течение ${n} шагов. Чему равно конечное число?`];
+  sign=mode===0||mode===2||mode===4?1:-1;val=round(a*(1+sign*p*n/100));b=round(a*p/100);
+  return makeNum(topic,prompts[mode],val,[a*(1+sign*p/100),a*Math.pow(1+sign*p/100,n),a+sign*p*n,a*(1-sign*p*n/100)],[`За один шаг: ${p}% от ${a} = ${fmt(b)}.`,`Каждый шаг ${sign===1?'прибавляем':'вычитаем'} те же ${fmt(b)}.`,`За ${n} шага: ${a} ${sign===1?'+':'−'} ${fmt(b)} × ${n} = ${fmt(val)}.`,`Формула: Sₙ = S × (1 ${sign===1?'+':'−'} p × n / 100).`],{type:'simple',a,p,n,sign},'','В простых процентах шаг всё время одинаковый: p% от начального значения.');
+ }
+ if(topic===7){
+  const sets=[{a:1000,p:10,n:2},{a:1000,p:10,n:3},{a:2000,p:10,n:2},{a:1000,p:20,n:2},{a:1000,p:20,n:3},{a:800,p:25,n:2},{a:1600,p:25,n:2},{a:400,p:50,n:2},{a:2000,p:20,n:2},{a:800,p:10,n:2},{a:4000,p:5,n:2},{a:1000,p:50,n:2}];let x=pick(sets);a=x.a;p=x.p;n=x.n;sign=(mode===1||mode===3)?-1:1;val=round(a*Math.pow(1+sign*p/100,n),2);
+  seq=Array.from({length:n+1},(_,i)=>round(a*Math.pow(1+sign*p/100,i),2));
+  if(mode===4){let simple=round(a*(1+p*n/100),2),compound=round(a*Math.pow(1+p/100,n),2);return makeNum(topic,`Начало: ${a}. Рост по ${p}% ${n} раза. На сколько результат СЛОЖНОГО роста больше ПРОСТОГО?`,compound-simple,[a*p/100,compound,simple,compound-simple+100],[`Простой рост: ${a} × (1 + ${p} × ${n}/100) = ${fmt(simple)}.`,`Сложный рост: ${a} × (1 + ${p}/100)^${n} = ${fmt(compound)}.`,`Разность: ${fmt(compound)} − ${fmt(simple)} = ${fmt(compound-simple)}.`],{type:'compound',a,p,n,sign:1},'','Сначала отдельно рассчитай простой и сложный результат.');}
+  if(mode===5){let first=round(a*(1+p/100),2),add=round(first*p/100,2);return makeNum(topic,`Сумма ${a} сначала выросла на ${p}%, затем снова на ${p}% от НОВОЙ суммы. Сколько прибавится именно на ВТОРОМ шаге?`,add,[a*p/100,a*p*2/100,round(first*p/10,2),first],[`После первого шага: ${a} × ${fmt(1+p/100)} = ${fmt(first)}.`,`На втором шаге ${p}% берём от ${fmt(first)}.`,`Вторая прибавка: ${fmt(first)} × ${p}/100 = ${fmt(add)}.`],{type:'compound',a,p,n:2,sign:1},'','На втором шаге база уже не первоначальная.');}
+  const prompts=[`Сложный рост: начальное число ${a}. На каждом из ${n} шагов его увеличивают на ${p}% от текущего значения. Каков итог?`,`Сложное уменьшение: начальное число ${a}. На каждом из ${n} шагов его уменьшают на ${p}% от текущего значения. Каков итог?`,`Начальная сумма ${a}. Выполнили ${n} шага роста на ${p}% каждый. Каждый процент считают от суммы на предыдущем шаге. Какова конечная сумма?`,`Начальное число ${a}. На каждом из ${n} шагов его уменьшают на ${p}% от результата предыдущего шага. Найди конечное значение.`];
+  sign=(mode===1||mode===3)?-1:1;val=round(a*Math.pow(1+sign*p/100,n),2);seq=Array.from({length:n+1},(_,i)=>round(a*Math.pow(1+sign*p/100,i),2));
+  return makeNum(topic,prompts[mode],val,[a*(1+sign*p*n/100),a*(1+sign*p/100),a*Math.pow(1-sign*p/100,n),a+sign*p*n],[`Каждый раз берём процент от результата предыдущего шага.`,`Цепочка: ${seq.map(fmt).join(' → ')}.`,`Sₙ = ${a} × (${fmt(1+sign*p/100)})^${n} = ${fmt(val)}.`],{type:'compound',a,p,n,sign},'','Умножай на коэффициент (1 ± p/100) столько раз, сколько шагов.');
+ }
+ throw new Error('Неизвестная тема: '+topic);
+}
+function questionKeys(q){
+  const keys=[`question:${q.topic}:${q.prompt}:${q.correctText}`];
+  if(q.visual?.type==='ratio' && q.correctValue!==undefined){
+    keys.push(`ratio-pair:${fmt(q.visual.a)}:${fmt(q.visual.b)}`);
+    if(q.topic===4)keys.push(`ratio-percent:${fmt(q.correctValue)}`);
+  }
+  return keys;
+}
+function newDistinctQuestion(topic,seen){
+  let q,keys;
+  for(let attempt=0;attempt<260;attempt++){
+    q=generate(topic);keys=questionKeys(q);
+    // В тренировке одна и та же ситуация не встречается несколько раз без необходимости.
+    const scenarioKey=q.topic===4?`ratio-scenario:${q.scenario}`:null;
+    const different=keys.every(key=>!seen.has(key));
+    const scenarioFresh=!scenarioKey||!seen.has(scenarioKey)||attempt>90;
+    if(different&&scenarioFresh){
+      keys.forEach(key=>seen.add(key));
+      if(scenarioKey)seen.add(scenarioKey);
+      return q;
+    }
+  }
+  // Уровень всегда можно завершить, даже если пул уникальных процентов оказался исчерпан.
+  keys.forEach(key=>seen.add(key));return q;
+}
+function makeLevelQuestions(level){
+ const pool=shuffle([...THEORY[level].keys()]);const qs=[],seen=new Set();
+ for(let i=0;i<10;i++){
+   if([0,3,6].includes(i))qs.push(genTheory(level,pool.pop()));
+   else qs.push(newDistinctQuestion(level,seen));
+ }
+ return qs;
+}
+function makeFinalQuestions(length){
+ let topics=[];const seen=new Set();
+ for(let cycle=0;cycle<Math.ceil(length/8);cycle++)topics.push(...shuffle([...TOPICS.keys()]));
+ topics=topics.slice(0,length);
+ for(let i=1;i<topics.length;i++){
+   if(topics[i]===topics[i-1]){
+     const j=topics.findIndex((t,k)=>k>i&&t!==topics[i-1]&&t!==topics[i+1]);
+     if(j>i)[topics[i],topics[j]]=[topics[j],topics[i]];
+   }
+ }
+ return topics.map(topic=>newDistinctQuestion(topic,seen));
+}
+
+/* Незавершённые задачи автоматически остаются на этом устройстве. */
+function restoreActive(){
+ try {
+  const s=JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null');
+  if(!s||s.finished||!['level','final','review'].includes(s.type)||!Array.isArray(s.questions)||s.questions.length<1||s.questions.length>40||!Array.isArray(s.answers)||!Number.isInteger(s.index)||s.index<0||s.index>=s.questions.length)return null;
+  if(s.type==='level'&&(!Number.isInteger(s.level)||s.level<0||s.level>7))return null;
+  return s;
+ }catch{return null;}
+}
+function saveActive(){
+ try {if(session&&!session.finished)localStorage.setItem(ACTIVE_KEY,JSON.stringify(session));}catch{}
+}
+function clearActive(){try{localStorage.removeItem(ACTIVE_KEY);}catch{}}
+function resumeSession(){if(!session||session.finished)return;view={screen:'quiz',level:session.level??0};render();window.scrollTo({top:0,behavior:'instant'});}
+function exportProgress(){
+ const payload={application:'procenty-lab',format:1,exportedAt:new Date().toISOString(),progress:saved};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='procenty-lab-progress.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importProgress(file){
+ if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{
+  try{
+   const payload=JSON.parse(reader.result);
+   if(payload.application!=='procenty-lab'||payload.format!==1||!payload.progress||!Array.isArray(payload.progress.levels)||payload.progress.levels.length!==8)throw new Error('format');
+   if(!confirm('Заменить сохранённые результаты на этом устройстве результатами из файла?'))return;
+   const p=payload.progress;
+   saved={levels:p.levels.map(x=>({attempts:clamp(Number(x.attempts)||0,0,1000000),best:clamp(Number(x.best)||0,0,10),last:clamp(Number(x.last)||0,0,10)})),finals:Array.isArray(p.finals)?p.finals.filter(x=>Number.isFinite(x.good)&&Number.isFinite(x.total)&&x.total>0).slice(0,30):[],wrongTopics:Array.isArray(p.wrongTopics)?p.wrongTopics.filter(x=>Number.isInteger(x)&&x>=0&&x<=7).slice(-100):[],totalQuestions:clamp(Number(p.totalQuestions)||0,0,100000000),soundOff:Boolean(p.soundOff)};
+   persist();clearActive();session=null;view={screen:'home',level:0};closeMenu();render();window.scrollTo(0,0);
+   alert('Прогресс успешно импортирован.');
+  }catch{alert('Не удалось прочитать файл. Выбери JSON, который экспортирован из Проценты.ЛАБ.');}
+ };reader.readAsText(file,'utf-8');
+}
+let menuFocusRestore=null;
+function openMenu(){
+ const layer=$('#mobile-menu-layer');if(!layer)return;menuFocusRestore=document.activeElement;layer.classList.add('open');layer.setAttribute('aria-hidden','false');document.body.classList.add('drawer-visible');layer.querySelector('.drawer-close')?.focus({preventScroll:true});
+}
+function closeMenu(){
+ const layer=$('#mobile-menu-layer');if(!layer)return;layer.classList.remove('open');layer.setAttribute('aria-hidden','true');document.body.classList.remove('drawer-visible');if(menuFocusRestore?.isConnected)menuFocusRestore.focus({preventScroll:true});menuFocusRestore=null;
+}
+function currentMobileLabel(){
+ if(view.screen==='lesson')return 'Уровень '+(view.level+1)+' из 8';
+ if(view.screen==='quiz'&&session)return 'Вопрос '+(session.index+1)+' из '+session.questions.length;
+ if(view.screen==='results')return 'Результаты тренировки';
+ if(view.screen==='final')return 'Итоговая сессия';
+ return 'Математика · 6 класс';
+}
+function renderMobileChrome(active){
+ const done=overall().done;
+ const drawerItems=TOPICS.map((t,i)=>`<button class="nav-btn ${active===i?'active':''} ${saved.levels[i].attempts?'done':''}" data-action="lesson" data-level="${i}"><span class="n">${saved.levels[i].attempts?'✓':i+1}</span><span class="nav-copy">${esc(t.title)}<small>${saved.levels[i].attempts?'Лучший: '+saved.levels[i].best+'/10':'Теория и практика'}</small></span></button>`).join('');
+ const quiz=view.screen==='quiz'&&session;
+ const answered=quiz&&session.answers[session.index];
+ return `<header class="mobile-topbar"><button type="button" class="mobile-home" data-action="home" aria-label="Вернуться к списку уровней" title="К уровням">⌂</button><div class="mobile-title"><strong>Проценты.ЛАБ</strong><small>${currentMobileLabel()}</small></div><button type="button" class="mobile-menu-btn" data-action="menu-open" aria-label="Открыть меню">☰ Меню</button></header>
+ <div class="mobile-menu-layer" id="mobile-menu-layer" aria-hidden="true"><button class="drawer-scrim" data-action="menu-close" aria-label="Закрыть меню"></button><div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Меню тренажёра"><div class="drawer-head"><div><strong>Меню тренажёра</strong><small>${done} из 8 уровней пройдено</small></div><button class="drawer-close" data-action="menu-close" aria-label="Закрыть меню">×</button></div><div class="drawer-scroll"><button class="nav-btn" data-action="home"><span class="n">⌂</span><span class="nav-copy">Все уровни<small>Главная и маршрут обучения</small></span></button>${session&&!session.finished?`<button class="nav-btn" data-action="resume"><span class="n">▶</span><span class="nav-copy">Продолжить тренировку<small>Вопрос ${session.index+1} из ${session.questions.length}</small></span></button>`:''}<div class="drawer-sep">Изучение</div>${drawerItems}${quiz&&session.type==='level'?`<button class="nav-btn" data-action="reset-level" data-level="${session.level}"><span class="n">↻</span><span class="nav-copy">Начать уровень заново<small>Сбросить результаты этого уровня</small></span></button>`:''}<div class="drawer-sep">Закрепление</div><button class="nav-btn" data-action="review"><span class="n">↻</span><span class="nav-copy">Работа над ошибками<small>Ещё одна тренировка</small></span></button><button class="nav-btn" data-action="final"><span class="n">★</span><span class="nav-copy">Итоговая сессия<small>Только задачи</small></span></button><div class="drawer-sep">Мой прогресс</div><div class="drawer-tools"><button class="btn btn-secondary" data-action="export">⇩ Экспорт</button><button class="btn btn-secondary" data-action="import">⇧ Импорт</button><button class="btn btn-reset-level" data-action="reset">Сбросить всё</button></div><p class="drawer-note">Результаты сохраняются в браузере на этом устройстве. Для переноса на другой телефон или планшет используй экспорт и импорт.</p></div></div></div>
+ <nav class="mobile-bottom ${quiz?'quiz-dock':''}" aria-label="${quiz?'Управление заданием':'Основные разделы'}">${quiz?`<button class="mobile-tab" type="button" data-action="previous" ${session.index===0?'disabled':''}><span class="tab-ico">‹</span>Назад</button><button class="mobile-tab" type="button" data-action="home"><span class="tab-ico">⌂</span>К темам</button>${answered?`<button class="mobile-tab dock-primary" type="button" data-action="next">${session.index===session.questions.length-1?'Итог':'Далее'} <span class="tab-ico">→</span></button>`:`<button class="mobile-tab" type="button" data-action="hint"><span class="tab-ico">💡</span>Подсказка</button>`}`:`<button class="mobile-tab ${view.screen==='home'||view.screen==='lesson'?'active':''}" type="button" data-action="home"><span class="tab-ico">▦</span>Уровни</button><button class="mobile-tab" type="button" data-action="review"><span class="tab-ico">↻</span>Ошибки</button><button class="mobile-tab ${view.screen==='final'?'active':''}" type="button" data-action="final"><span class="tab-ico">★</span>Итог</button>`}</nav>`;
+}
+
+function startSession(type,level=null,length=10){const questions=type==='level'?makeLevelQuestions(level):type==='final'?makeFinalQuestions(length):makeReviewQuestions();session={type,level,questions,index:0,answers:[],hintShown:false,hints:0,started:Date.now()};view={screen:'quiz',level:level??0};render();window.scrollTo({top:0,behavior:'instant'});}
+function makeReviewQuestions(){let topics=shuffle(saved.wrongTopics).slice(0,10);while(topics.length<10)topics.push(rand(0,7));const seen=new Set();return topics.map(i=>newDistinctQuestion(i,seen));}
+function exitQuiz(){if(view.screen==='quiz')saveActive();return true;}
+function navHome(){if(!exitQuiz())return;view={screen:'home',level:0};render();window.scrollTo({top:0,behavior:'instant'});}
+function navLesson(level){if(!exitQuiz())return;view={screen:'lesson',level};render();window.scrollTo({top:0,behavior:'instant'});}
+function navFinal(){if(!exitQuiz())return;view={screen:'final',level:0};render();window.scrollTo({top:0,behavior:'instant'});}
+function answerQuestion(index){if(!session||session.answers[session.index])return;let q=session.questions[session.index];let right=index===q.correctIndex;session.answers[session.index]={chosen:index,correct:right,hint:session.hintShown};render();}
+function answerInput(){if(!session||session.answers[session.index])return;let q=session.questions[session.index];if(!q.numeric)return;let el=$('#numeric-answer'),notice=$('#input-notice');if(!el)return;let x=el.value.trim().replace(/\s/g,'').replace(',','.').replace(/%|₽/g,'');let n=Number(x);if(x===''||!Number.isFinite(n)){notice.textContent='Введи число. Можно использовать запятую, например 12,5.';return;}
+ let right=Math.abs(n-q.correctValue)<=1e-5;session.answers[session.index]={chosen:x,correct:right,hint:session.hintShown,typed:true};render();}
+function goToQuestion(target){
+ if(!session||view.screen!=='quiz'||!Number.isInteger(target)||target<0||target>=session.questions.length)return;
+ // Открываем уже проверенные вопросы и ближайший непройденный; нельзя перескакивать вперёд.
+ if(target>session.answers.length)return;
+ session.index=target;session.hintShown=Boolean(session.answers[target]?.hint);
+ render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextQuestion(){if(!session||!session.answers[session.index])return;if(session.index<session.questions.length-1){session.index++;session.hintShown=Boolean(session.answers[session.index]?.hint);render();window.scrollTo({top:0,behavior:'smooth'});}else finishSession();}
+function finalAward(pct){
+ if(pct===100)return {symbol:'🏆',title:'Абсолютный чемпион!',desc:'Все задания решены правильно. Это настоящий уровень мастерства!',type:'gold'};
+ if(pct>=90)return {symbol:'🏆',title:'Мастер процентов',desc:'Отличная точность. Ты уверенно решаешь разные типы задач!',type:'gold'};
+ if(pct>=75)return {symbol:'🥇',title:'Уверенный знаток',desc:'Все темы позади, большинство решений верные. Классная работа!',type:'silver'};
+ if(pct>=50)return {symbol:'🎖️',title:'Исследователь процентов',desc:'Ты дошёл до финиша. Продолжай: разбор ошибок поможет усилить результат.',type:'bronze'};
+ return {symbol:'🌟',title:'Первый большой финиш',desc:'Все задачи пройдены — это уже достижение! Посмотри разбор и попробуй улучшить результат.',type:'bronze'};
+}
+function celebrate(result=true){
+ let layer=document.getElementById('celebration-layer');if(!layer){layer=document.createElement('div');layer.id='celebration-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);}
+ layer.replaceChildren();
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const shades=['#7369ea','#ffcd5a','#ff678d','#4bcab4','#67a8ff','#ff9b66'];
+   for(let i=0;i<70;i++){
+     const dot=document.createElement('i');dot.className='confetti-piece';
+     dot.style.setProperty('--x',`${Math.random()*100}vw`);
+     dot.style.setProperty('--r',`${(Math.random()-.5)*800}deg`);
+     dot.style.setProperty('--delay',`${Math.random()*0.9}s`);
+     dot.style.setProperty('--dur',`${2.8+Math.random()*2.3}s`);
+     dot.style.setProperty('--c',shades[i%shades.length]);
+     layer.appendChild(dot);
+   }
+   for(const [x,y] of [[22,26],[77,35],[49,18]]){
+     const fire=document.createElement('div');fire.className='firework';fire.style.left=`${x}%`;fire.style.top=`${y}%`;
+     fire.innerHTML=Array.from({length:12},(_,k)=>`<span style="--angle:${k*30}deg;--delay:${(x+y)%3/4}s"></span>`).join('');
+     layer.appendChild(fire);
+   }
+ }
+ setTimeout(()=>{if(layer)layer.replaceChildren();},7000);
+ if(result)playFanfare();
+}
+function playFanfare(){
+ if(saved.soundOff)return;
+ try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   const audio=new AC();if(audio.state==='suspended')audio.resume();
+   const now=audio.currentTime+.01;
+   const notes=[[523.25,0,.16],[659.25,.16,.16],[783.99,.32,.2],[1046.5,.57,.26],[783.99,.9,.13],[1046.5,1.05,.40]];
+   for(const [pitch,at,dur] of notes){
+      const osc=audio.createOscillator(),gain=audio.createGain();osc.type='triangle';osc.frequency.value=pitch;
+      gain.gain.setValueAtTime(.0001,now+at);gain.gain.exponentialRampToValueAtTime(.09,now+at+.018);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+at+dur);
+      osc.connect(gain);gain.connect(audio.destination);osc.start(now+at);osc.stop(now+at+dur+.02);
+   }
+   setTimeout(()=>audio.close().catch(()=>{}),3200);
+ }catch(e){/* звук факультативен и не влияет на решение задач */}
+}
+function finishSession(){if(!session)return;const good=session.answers.filter(x=>x.correct).length,bad=session.answers.length-good;
+ saved.totalQuestions+=session.answers.length;
+ if(session.type==='level'){let entry=saved.levels[session.level];entry.attempts++;entry.best=Math.max(entry.best,good);entry.last=good;}
+ if(session.type==='final'){saved.finals.unshift({good,total:session.questions.length,date:new Date().toISOString()});saved.finals=saved.finals.slice(0,30);}
+ session.questions.forEach((q,i)=>{if(!session.answers[i]?.correct)saved.wrongTopics.push(q.topic);});saved.wrongTopics=saved.wrongTopics.slice(-100);persist();session.finished=true;clearActive();view.screen='results';render();window.scrollTo({top:0,behavior:'smooth'});if(session.type==='final')celebrate(true);}
+function resetLevelProgress(level){
+ if(!Number.isInteger(level)||level<0||level>=saved.levels.length)return;
+ const previous=saved.levels[level].attempts>0;
+ const started=view.screen==='quiz'&&session?.type==='level'&&session.level===level&&session.answers.length>0;
+ const message=previous
+  ?`Сбросить прогресс уровня ${level+1} «${TOPICS[level].title}»? Лучший результат и число попыток этого уровня будут обнулены. Остальные уровни и итоговые сессии сохранятся. После сброса начнутся 10 новых вопросов.`
+  :`Начать уровень ${level+1} заново с 10 новыми вопросами?${started?' Ответы текущей незавершённой попытки будут потеряны.':''}`;
+ if((previous||started)&&!confirm(message))return;
+ saved.levels[level]={attempts:0,best:0,last:0};
+ persist();
+ startSession('level',level,10);
+}
+function resetProgress(){if(confirm('Удалить все результаты и ошибки этого тренажёра на этом устройстве?')){localStorage.removeItem(STORAGE_KEY);clearActive();saved=load();session=null;view={screen:'home',level:0};render();}}
+function overall(){let done=saved.levels.filter(x=>x.attempts).length;return {done,pct:Math.round(done/8*100),solved:saved.totalQuestions};}
+function render(){const progress=overall(),active=view.screen==='lesson'?view.level:view.screen==='quiz'&&session?.type==='level'?session.level:-1;
+ $('#app').innerHTML=`${renderMobileChrome(active)}<aside class="aside" aria-label="Навигация по тренажёру">
+  <div class="brand"><div class="brand-logo">%</div><div><div class="brand-name">Проценты.ЛАБ</div><div class="brand-sub">Математика · 6 класс</div></div></div>
+  <div class="aside-title">Обучение</div><nav class="nav-list">
+  <button class="nav-btn ${view.screen==='home'?'active':''}" data-action="home"><span class="n">⌂</span><span class="nav-copy">Главная<small>Маршрут обучения</small></span></button>
+  ${TOPICS.map((t,i)=>`<button class="nav-btn ${active===i?'active':''} ${saved.levels[i].attempts?'done':''}" data-action="lesson" data-level="${i}" ${active===i?'aria-current="page"':''}><span class="n">${saved.levels[i].attempts?'✓':i+1}</span><span class="nav-copy">${esc(t.title)}<small>${saved.levels[i].attempts?'Лучший: '+saved.levels[i].best+'/10':'Теория · 10 вопросов'}</small></span></button>`).join('')}
+  <button class="nav-btn ${view.screen==='final'?'active':''}" data-action="final"><span class="n">★</span><span class="nav-copy">Итоговая сессия<small>Задачи из всех тем</small></span></button>
+  <button class="nav-btn" data-action="review"><span class="n">↻</span><span class="nav-copy">Работа над ошибками<small>Новые похожие задания</small></span></button>
+  </nav><div class="aside-foot"><div class="foot-progress"><span>Пройдено уровней</span><span>${progress.done}/8</span></div><div class="bar-sm"><span style="width:${progress.pct}%"></span></div>${saved.finals.length?`<div class="sidebar-medal">🏅 ${finalAward(Math.round(saved.finals[0].good/saved.finals[0].total*100)).title}</div>`:''}<div style="margin-top:10px">Прогресс сохраняется в этом браузере.<div style="margin-top:9px"><button class="btn-link" data-action="reset" style="font-size:11px;color:#8f99ad">Сбросить результаты</button></div></div></div>
+  </aside><main class="main fade-in"><div class="topline"><span class="eyebrow">По эталонам Петерсон · §§ 2–4</span><span class="top-meta"><span class="pill">8 уровней</span><span class="pill active">${progress.done}/8 изучено</span></span></div>${view.screen==='home'?renderHome():view.screen==='lesson'?renderLesson(view.level):view.screen==='final'?renderFinalLanding():view.screen==='quiz'?renderQuiz():renderResults()}</main>`;
+ if(view.screen==='quiz')saveActive();document.body.classList.remove('drawer-visible');if(window.innerWidth>1080&&view.screen==='quiz'&&!session.answers[session.index]&&answerMode==='input'&&session.questions[session.index].numeric){let inp=$('#numeric-answer');if(inp)inp.focus({preventScroll:true});}
+}
+function renderHome(){let pr=overall();return `${session&&!session.finished?`<div class="resume-banner"><div><strong>Незавершённая тренировка сохранена</strong><span>Вопрос ${session.index+1} из ${session.questions.length}. Можно продолжить с того же места.</span></div><button class="btn btn-primary" data-action="resume">▶ Продолжить</button></div>`:''}<div class="hero"><div><div class="hero-label">✦ Наглядно → практика → уверенный результат</div><h1>Проценты можно<br>понять, а не зубрить.</h1><p>Все эталоны по порядку: понятные схемы, разобранные примеры, вопросы по теории и вычисления. Числа в задачах генерируются заново.</p><button class="btn" data-action="lesson" data-level="${Math.min(saved.levels.findIndex(x=>!x.attempts)<0?7:saved.levels.findIndex(x=>!x.attempts),7)}">${pr.done===0?'Начать с первого уровня':'Продолжить обучение'}　→</button></div></div>
+  <div class="section-head"><div><h2>Маршрут из 8 уровней</h2><p>В каждом — визуальная теория, 2 разобранных примера и 10 вопросов.</p></div><span class="pill">Всего решено: ${pr.solved}</span></div>
+  <div class="topics-grid">${TOPICS.map((t,i)=>`<button class="topic-card" data-action="lesson" data-level="${i}"><div class="card-top"><span class="step-icon ${saved.levels[i].attempts?'green':''}">${saved.levels[i].attempts?'✓':esc(t.icon)}</span><span class="pill">${esc(t.origin)}</span></div><h3>${i+1}. ${esc(t.title)}</h3><p>${esc(t.short)}</p><div class="card-bottom"><span>${saved.levels[i].attempts?`Лучший результат: ${saved.levels[i].best}/10`:'Изучить тему →'}</span><span class="minibar"><span style="width:${saved.levels[i].best*10}%"></span></span></div></button>`).join('')}</div>
+  <div class="home-bottom"><div class="feature"><div class="label-purple">★ Проверка знаний</div><h3>Итоговая сессия</h3><p>Все темы вперемешку, только практические задачи. Проверка ответа сразу, а после — разбор и результат.</p><button class="btn btn-primary" data-action="final">Перейти к итоговой сессии →</button></div><div class="feature"><div class="label-purple">↻ На закрепление</div><h3>Разобрать ошибки</h3><p>Новые задачи по темам, где встречались ошибки. Можно тренироваться сколько угодно.</p><button class="btn btn-secondary" data-action="review">Тренировать слабые места</button></div></div>
+  <div class="topic-help">◉ Работает без интернета. Нет регистрации, рекламы и ограничений на повторение.</div>`;}
+const THEORY_CARDS=[
+ [{title:'Главное правило',formula:'1% = 1/100 = 0,01',desc:'Вся величина — 100%. Одна клетка из ста — 1%.'},{title:'Привычные доли',formula:'50% = 1/2',desc:'25% = 1/4; 10% = 1/10; 0% — ничего.'}],
+ [{title:'Проценты → число',formula:'p% = p : 100',desc:'Сдвинь запятую на два знака влево.'},{title:'Число → проценты',formula:'число × 100%',desc:'Сдвинь запятую на два знака вправо.'}],
+ [{title:'Дано: целое a и p%',formula:'b = a × p / 100',desc:'Делим целое на 100 и умножаем на p.'},{title:'Проверь смысл',formula:'p = 50 → b = a/2',desc:'При 50% результат должен быть половиной.'}],
+ [{title:'Дано: часть b и p%',formula:'a = b : (p / 100)',desc:'Ищем число, составляющее 100%.'},{title:'Проверь смысл',formula:'25% = четверть',desc:'Если четверть равна 60, целое в 4 раза больше.'}],
+ [{title:'Дано: часть b и целое a',formula:'p = b : a × 100%',desc:'Первая величина — сравниваемая, вторая — основа.'},{title:'Внимание: порядок',formula:'30 : 120 = 0,25',desc:'30 — это 25% от 120, а не наоборот.'}],
+ [{title:'Единая запись',formula:'b = a × p / 100',desc:'a — целое, b — часть, p — количество процентов.'},{title:'Определи неизвестное',formula:'a, b или p?',desc:'Что из трёх дано? Что требуется найти?'}],
+ [{title:'Простой рост',formula:'Sₙ = S × (1 + pn/100)',desc:'Процент каждый раз считают от исходного S.'},{title:'Простое уменьшение',formula:'Sₙ = S × (1 − pn/100)',desc:'За каждый шаг вычитаем одинаковую долю S.'}],
+ [{title:'Сложный рост',formula:'Sₙ = S × (1 + p/100)ⁿ',desc:'Новый шаг — процент от прошлого результата.'},{title:'Сложное уменьшение',formula:'Sₙ = S × (1 − p/100)ⁿ',desc:'Оставшуюся часть умножаем на коэффициент n раз.'}]
+];
+const ERRORS=[
+ 'Процент — это доля от целого, а не просто число со значком %.',
+ 'При переходе из процентов в число делим на 100, а обратно — умножаем.',
+ 'Ищешь часть? Умножь целое на p/100. Не дели на процент.',
+ 'Ищешь 100%? Делить надо на p/100, а не умножать.',
+ 'Порядок деления важен: «b от a» означает b : a.',
+ 'Сначала определи неизвестную величину, затем выбирай формулу.',
+ 'При простом росте прибавка всегда от начального числа.',
+ 'При сложном росте каждый следующий процент берётся от нового значения.'
+];
+const EXAMPLES=[
+ [{q:'Сколько процентов закрашено, если из 100 клеток закрасили 25?',steps:['Целое — 100 клеток.','25 клеток из 100 = 25 сотых.'],answer:'25%'},{q:'Какую часть составляет 50%?',steps:['50% — это 50/100.','Сокращаем дробь на 50.'],answer:'1/2 (половина)'}],
+ [{q:'Вырази 35% обычным числом.',steps:['Убираем знак %: делим на 100.','35 : 100 = 0,35.'],answer:'0,35'},{q:'Вырази 0,125 в процентах.',steps:['Умножаем число на 100.','0,125 × 100 = 12,5.'],answer:'12,5%'}],
+ [{q:'Найди 20% от 150.',steps:['1% от 150 = 150 : 100 = 1,5.','20% = 1,5 × 20 = 30.'],answer:'30'},{q:'Цена 240 ₽. Скидка 25%. Сколько рублей скидка?',steps:['25% = 0,25 = четверть.','240 × 0,25 = 60.'],answer:'60 ₽'}],
+ [{q:'30% некоторого числа равны 60. Найди число.',steps:['30% = 0,3.','60 : 0,3 = 200.'],answer:'200'},{q:'15 страниц — 25% книги. Сколько страниц всего?',steps:['25% = 1/4 целого.','15 × 4 = 60.'],answer:'60 страниц'}],
+ [{q:'Сколько процентов 30 составляет от 120?',steps:['120 — это 100%, а 30 — часть.','30 : 120 × 100 = 25.'],answer:'25%'},{q:'Было 100, стало 125. Сколько процентов новое число от старого?',steps:['Принимаем 100 за 100%.','125 : 100 × 100 = 125.'],answer:'125%'}],
+ [{q:'Всё число 400, ищем 15%. Что неизвестно?',steps:['a = 400; p = 15. Ищем часть b.','b = 400 × 15/100 = 60.'],answer:'b = 60'},{q:'20 деталей — это 10% партии. Что неизвестно?',steps:['b = 20; p = 10. Ищем целое a.','a = 20 : 0,1 = 200.'],answer:'a = 200'}],
+ [{q:'1000 растёт на 10% от исходного 3 раза.',steps:['Одна прибавка: 10% от 1000 = 100.','Через 3 шага: 1000 + 3 × 100 = 1300.'],answer:'1300'},{q:'500 уменьшается на 5% от исходного 4 раза.',steps:['Один вычет: 5% от 500 = 25.','Через 4 шага: 500 − 4 × 25 = 400.'],answer:'400'}],
+ [{q:'1000 увеличивается на 10% два раза подряд.',steps:['Первый шаг: 1000 × 1,1 = 1100.','Второй шаг: 1100 × 1,1 = 1210.'],answer:'1210'},{q:'1000 уменьшается на 10% два раза подряд.',steps:['Первый шаг: 1000 × 0,9 = 900.','Второй шаг: 900 × 0,9 = 810.'],answer:'810'}]
+];
+function renderLesson(i){let t=TOPICS[i],cards=THEORY_CARDS[i];return `<button class="back" data-action="home">← Все уровни</button><div class="eyebrow">Уровень ${i+1} из 8 · ${esc(t.origin)}</div><h1 class="lesson-title">${esc(t.title)}</h1><p class="lesson-lead">${esc(t.subtitle)} Сначала разберись на схеме, потом проверь понимание.</p><div class="lesson-tools"><span class="pill active">✓ Теория и задачи</span><span class="pill">10 вопросов: 3 по правилам + 7 примеров</span>${saved.levels[i].attempts?`<span class="pill">Лучший: ${saved.levels[i].best}/10</span><button class="btn btn-small btn-reset-level" data-action="reset-level" data-level="${i}" title="Обнулить попытки и лучший результат только этого уровня">↻ Сбросить прогресс уровня</button>`:''}</div>
+ <section class="theory-block"><div class="block-title"><span class="title-n">1</span>Разберись на картинке</div><div class="theory-layout"><div id="lesson-viz" class="theory-viz">${lessonVisual(i)}</div><div class="theory-explain">${cards.map((c,ix)=>`<div class="tip-card ${ix===0?'focus':''}"><div class="tip-label">${esc(c.title)}</div><strong class="formula">${esc(c.formula)}</strong><p>${esc(c.desc)}</p></div>`).join('')}<div class="tip-card warn"><div class="tip-label">⚡ Частая ошибка</div><p>${esc(ERRORS[i])}</p></div></div></div></section>
+ <div class="section-head"><div><h2>Два примера с разбором</h2><p>Проследи каждый шаг — затем попробуй самостоятельно.</p></div></div><div class="example-grid">${EXAMPLES[i].map((ex,j)=>`<div class="ex-card"><div class="ex-head">Пример ${j+1}</div><div class="ex-question">${esc(ex.q)}</div><div class="ex-steps">${ex.steps.map((s,k)=>`<div><span class="ex-num">${k+1}</span><span>${esc(s)}</span></div>`).join('')}</div><div class="ex-answer">Ответ: ${esc(ex.answer)}</div></div>`).join('')}</div>
+ <div class="lesson-cta"><div><h3>2. Теперь потренируемся</h3><p>10 новых вопросов: правила + вычисления. Ошибки разбираются сразу. Можно повторять сколько угодно.</p></div><button class="btn btn-primary" data-action="start-level" data-level="${i}">${saved.levels[i].attempts?'Ещё 10 вопросов':'Начать 10 вопросов'} →</button></div>`;}
+function gridCells(count,small=false){return `<div class="grid100 ${small?'small':''}" aria-label="Сетка из 100 клеток, выделено ${count}">${Array.from({length:100},(_,i)=>`<span class="cell ${i<count?'filled':''}" ${small?'':'data-cell="'+i+'"'}></span>`).join('')}</div>`;}
+function bar(p,label='?',text='100%'){return `<div class="bar-legend top"><span>${esc(label)}</span><span>${esc(text)}</span></div><div class="vbar"><div class="fill" style="width:${clamp(p,0,100)}%">${p>14?esc(label):''}</div></div>`;}
+function selector(attr,values,current,labels){return `<div class="chip-row">${values.map((x,i)=>`<button class="chip ${current===x?'selected':''}" data-demo="${attr}" data-value="${x}">${esc(labels?labels[i]:String(x))}</button>`).join('')}</div>`;}
+function ratioDiagram(a,b,reveal=false){
+  // Обе полосы в одном масштабе. 100% фиксировано величиной a, поэтому b может выйти за границу.
+  const p=b/a*100,max=Math.max(120,Math.ceil(p/25)*25+15);
+  const bound=round(100/max*100,4),part=round(p/max*100,4);
+  const label=reveal?`${fmt(p)}%`:'? %';
+  return `<div class="ratio-chart" role="img" aria-label="Одна шкала: основа ${fmt(a)} равна 100 процентам. Сравниваем ${fmt(b)}. ${p>100?'Сравниваемое число выходит за отметку 100 процентов.':''}">
+    <div class="ratio-chart-note">ОДИНАКОВЫЙ МАСШТАБ ДЛЯ ОБЕИХ ПОЛОС</div>
+    <div class="ratio-chart-plot" >
+      <div class="ratio-chart-head"><span>0%</span><span class="ratio-mark-label" style="left:${bound}%">▼ 100% от <b>a</b></span></div>
+      <div class="ratio-chart-row"><div class="ratio-row-caption">Основа <b>a = ${fmt(a)}</b></div><div class="ratio-plot-bar"><div class="ratio-base-fill" style="width:${bound}%"></div><span class="ratio-bar-reference" style="left:${bound}%"></span></div></div>
+      <div class="ratio-chart-row"><div class="ratio-row-caption">Сравниваем <b>b = ${fmt(b)}</b></div><div class="ratio-plot-bar"><div class="ratio-part-fill" style="width:${part}%"></div><span class="ratio-bar-reference" style="left:${bound}%"></span></div></div>
+      
+    </div>
+    <div class="ratio-chart-foot">${p>100?'Цветная полоска вышла за отметку 100%: сравниваемое число больше основы.':'100% измерены по серой полоске — она принята за целое.'}<span class="ratio-percent">b — это ${label} от a</span></div>
+  </div>`;
+}
+function lessonVisual(i){let p=demo.grid,a,b,ratio,steps,sign=demo.sign;
+ if(i===0)return `<div class="demo-label">100 клеток = 100%</div><div class="grid-demo">${gridCells(p)}<div><div class="big-answer"><small>Закрашено</small><span id="gridValue">${p}</span>%</div><div class="caption-sm" style="max-width:140px"><span id="gridFraction">${p}</span> клеток из 100 — это ${p} сотых.</div><div class="vis-key"><span><i class="key-dot"></i> Выбрано</span><span><i class="key-dot gray"></i> Остальное</span></div></div></div><div style="margin-top:16px"><label for="percentSlider" class="smallnote">Передвигай ползунок и наблюдай проценты</label><input id="percentSlider" type="range" min="0" max="100" step="1" value="${p}" style="display:block;width:100%;accent-color:#596ee1;margin-top:8px"></div>`;
+ if(i===1){p=demo.converter;return `<div class="demo-label">Два направления перевода</div><div class="equation-flow"><div class="eq-box em">${fmt(p)}%</div><span class="eq-arrow">→</span><div class="eq-box">÷ 100</div><span class="eq-arrow">→</span><div class="eq-box em">${fmt(p/100)}</div></div><div class="equation-flow"><div class="eq-box em">${fmt(p/100)}</div><span class="eq-arrow">→</span><div class="eq-box">× 100</div><span class="eq-arrow">→</span><div class="eq-box em">${fmt(p)}%</div></div><div class="divider-soft"></div><div class="math-line">${fmt(p)}% = ${fmt(p/100)}</div><div class="caption-sm">Нажми другую величину и проследи оба превращения.</div>${selector('converter',[1,5,12.5,25,75,100,150],p,['1%','5%','12,5%','25%','75%','100%','150%'])}`;}
+ if(i===2){p=demo.part;a=200;b=a*p/100;return `<div class="demo-label">Что известно? Всё число и процент.</div><div class="viz-panel">${bar(p,`${p}% = ?`,'100% = 200')}<div class="bar-legend"><span>Часть b — ?</span><span>Всё a = 200</span></div></div><div class="equation-flow"><div class="eq-box">200</div><span class="eq-arrow">×</span><div class="eq-box">${fmt(p)}/100</div><span class="eq-arrow">=</span><div class="eq-box em">${fmt(b)}</div></div><div class="caption-sm">Выбери другой процент — увидишь, как меняется часть.</div>${selector('part',[10,25,40,60],p,['10%','25%','40%','60%'])}`;}
+ if(i===3){p=demo.whole;a=240;b=a*p/100;return `<div class="demo-label">Знаем только часть и её процент</div><div class="viz-panel">${bar(p,`${p}% = ${fmt(b)}`,'100% = ?')}<div class="bar-legend"><span>Часть b = ${fmt(b)}</span><span>Целое a = ?</span></div></div><div class="equation-flow"><div class="eq-box">${fmt(b)}</div><span class="eq-arrow">÷</span><div class="eq-box">${fmt(p/100)}</div><span class="eq-arrow">=</span><div class="eq-box em">240</div></div><div class="caption-sm">Представь, что ${p}% — это только кусочек от 240.</div>${selector('whole',[10,20,25,50],p,['10%','20%','25%','50%'])}`;}
+ if(i===4){let pairs=[[120,30],[80,40],[200,150],[100,125]];[a,b]=pairs[demo.ratio];p=b/a*100;return `<div class="demo-label">Сравниваем число с основой, принятой за 100%</div><div class="viz-panel">${ratioDiagram(a,b,true)}</div><div class="equation-flow"><div class="eq-box">${b}</div><span class="eq-arrow">÷</span><div class="eq-box">${a}</div><span class="eq-arrow">×100 =</span><div class="eq-box em">${fmt(p)}%</div></div><div class="caption-sm">Если сравниваемое число больше основы, процентное отношение превышает 100%.</div>${selector('ratio',[0,1,2,3],demo.ratio,['30 от 120','40 от 80','150 от 200','125 от 100'])}`;}
+ if(i===5)return `<div class="demo-label">Три вопроса — одна связь b = a × p/100</div><div class="three-types"><div class="type-box"><div class="type-index">ТИП 1</div><h4>Найти часть b</h4><div class="type-numbers">b = ?</div><small>a и p известны</small></div><div class="type-box"><div class="type-index">ТИП 2</div><h4>Найти целое a</h4><div class="type-numbers">a = ?</div><small>b и p известны</small></div><div class="type-box"><div class="type-index">ТИП 3</div><h4>Найти процент p</h4><div class="type-numbers">p = ?</div><small>a и b известны</small></div></div><div class="divider-soft"></div><div class="math-line" style="text-align:center">b = a × p / 100</div><div class="caption-sm" style="text-align:center;margin:10px 0">Прочитай → найди 100% → выбери неизвестное → формула → вычисли → проверь</div><div class="equation-flow" style="justify-content:center"><div class="eq-box">200 — целое</div><span class="eq-arrow">→</span><div class="eq-box">25%</div><span class="eq-arrow">→</span><div class="eq-box em">50 — часть</div></div><div class="caption-sm">Сначала спроси: «Где всё (100%)? Где часть? Где процент?»</div>`;
+ if(i===6){a=1000;p=10;sign=demo.sign;steps=Array.from({length:4},(_,k)=>a+sign*100*k);return `<div class="demo-label">Простые проценты: каждая прибавка одна и та же</div><div class="timeline">${steps.map((v,k)=>`<div class="time-step"><span class="time-dot ${k===3?'final':''}">${k}</span><div class="time-line"><b>${fmt(v)}</b><small>${k===0?'Начало':(sign>0?'+':'−')+'100 от исходных 1000'}</small></div></div>`).join('')}</div><div class="math-line">1000 ${sign>0?'+':'−'} (100 × 3) = ${fmt(steps[3])}</div>${selector('sign',[1,-1],sign,['+10% за шаг','−10% за шаг'])}<div class="caption-sm">Сравни: второй и третий шаг тоже равны 100, хотя текущее число меняется.</div>`;}
+ if(i===7){a=1000;p=10;sign=demo.sign;steps=Array.from({length:4},(_,k)=>round(a*Math.pow(1+sign*.1,k),3));return `<div class="demo-label">Сложные проценты: база меняется на каждом шаге</div><div class="timeline">${steps.map((v,k)=>`<div class="time-step"><span class="time-dot ${k===3?'final':''}">${k}</span><div class="time-line"><b>${fmt(v)}</b><small>${k===0?'Начало':(sign>0?'+':'−')+fmt(Math.abs(round(v-steps[k-1],3)))+' от прошлого шага'}</small></div></div>`).join('')}</div><div class="math-line">1000 × ${sign>0?'1,1':'0,9'}³ = ${fmt(steps[3])}</div>${selector('sign',[1,-1],sign,['+10% за шаг','−10% за шаг'])}<div class="caption-sm">Заметь: процент тот же, а величина прибавки (или убавки) уже другая.</div>`;}
+ return '';
+}
+function renderFinalLanding(){let f=saved.finals[0];return `<button class="back" data-action="home">← На главную</button><div class="eyebrow">Финальное закрепление</div><h1 class="lesson-title">Всё вперемешку. Только задачи.</h1><p class="lesson-lead">В этой сессии не будет вопросов на знание формулировок: нужно самостоятельно понять тип задачи и решить её. Числа и ситуации обновляются каждый запуск.</p><div class="hero" style="min-height:225px;padding:30px"><div><div class="hero-label">★ Контроль понимания</div><h1 style="font-size:clamp(25px,4vw,37px)">Выбирай, как решать.</h1><p style="margin-bottom:0">Все 8 тем в случайном порядке. После каждого ответа — немедленная проверка и решение по шагам.</p></div></div><div class="white-card" style="padding:25px;margin-top:18px"><h2 style="margin:0 0 9px;font-size:20px">Сколько задач решить?</h2><p class="muted" style="font-size:13px;margin-top:0">Для уверенного закрепления рекомендуем 24 задачи — по три из каждой темы.</p><div class="final-lengths">${[16,24,40].map(n=>`<button class="length ${finalLength===n?'active':''}" data-action="length" data-value="${n}">${n} задач</button>`).join('')}</div><button class="btn btn-primary" data-action="start-final">Начать: ${finalLength} задач →</button>${f?`<div class="last-award"><span>🏅 Твоя награда: <b>${finalAward(Math.round(f.good/f.total*100)).title}</b></span><span>Последний результат: ${f.good} из ${f.total} (${Math.round(f.good/f.total*100)}%)</span></div>`:''}</div><div class="home-bottom"><div class="feature"><div class="label-purple">1 · Ответ</div><h3>Реши самостоятельно</h3><p>Можно выбрать один из четырёх ответов или включить ввод числа без вариантов.</p></div><div class="feature"><div class="label-purple">2 · Проверка</div><h3>Сразу видишь решение</h3><p>После ответа тренажёр покажет объяснение — и предложит следующую задачу.</p></div></div>`;}
+function renderMiniVisual(q){let v=q.visual;if(!v)return '';let a=v.a,b=v.b,p=v.p;
+ if(v.type==='grid')return `<div class="qmini-layout">${gridCells(v.count,true)}<div class="qmini-text">Всего <b>100</b> клеток.<br>Выделенную часть вырази в процентах.</div></div>`;
+ if(v.type==='gridEmpty')return `<div class="qmini-layout">${gridCells(0,true)}<div class="qmini-text">На рисунке <b>100</b> клеток.<br>Каждая клетка — 1%.</div></div>`;
+ if(v.type==='fraction')return `<div style="max-width:440px"><div class="bar-legend top"><span>Половина целого</span><span>Целое = 100%</span></div><div class="vbar"><div class="fill" style="width:50%">половина</div></div></div>`;
+ if(v.type==='convert')return `<div class="qmini-text">Переход через число <b>100</b><div class="equation-flow" style="margin:0;padding:5px 0"><span class="eq-box" style="font-size:13px">Проценты</span><span class="eq-arrow">↔</span><span class="eq-box" style="font-size:13px">Обычное число</span></div></div>`;
+ if(v.type==='findPart')return `<div style="max-width:500px"><div class="bar-legend top"><span>${fmt(p)}% = ?</span><span>100% = ${fmt(a)}</span></div><div class="vbar"><span class="fill" style="display:block;width:${clamp(p,0,100)}%"></span></div><div class="bar-legend"><span>Найти часть</span><span>Целое известно</span></div></div>`;
+ if(v.type==='findWhole')return `<div style="max-width:500px"><div class="bar-legend top"><span>${fmt(p)}% = ${fmt(b)}</span><span>100% = ?</span></div><div class="vbar"><span class="fill" style="display:block;width:${clamp(p,0,100)}%"></span></div><div class="bar-legend"><span>Часть известна</span><span>Найти целое</span></div></div>`;
+ if(v.type==='ratio')return ratioDiagram(a,b,false);
+ if(v.type==='simple'||v.type==='compound')return `<div class="qmini-layout"><div class="qmini-text"><b>${v.type==='simple'?'ПРОСТЫЕ':'СЛОЖНЫЕ'} проценты</b><br>Старт: ${fmt(a)}<br>${v.sign>0?'+':'−'}${fmt(p)}% за шаг<br>Число шагов: ${v.n}</div><div class="qmini-text" style="background:white;border:1px solid #e1e7fa;border-radius:11px;padding:10px 13px">${v.type==='simple'?'От исходного значения → от исходного → от исходного':'От текущего → от нового → от нового'}</div></div>`;
+ return '';
+}
+function renderQuiz(){if(!session)return '';let q=session.questions[session.index],ans=session.answers[session.index],total=session.questions.length,answered=session.answers.length,correctCount=session.answers.filter(x=>x.correct).length,showInput=answerMode==='input'&&q.numeric;
+ return `<button class="back" data-action="${session.type==='level'?'lesson':session.type==='final'?'final':'home'}" ${session.type==='level'?`data-level="${session.level}"`:''}>← Вернуться ${session.type==='level'?'к теме':session.type==='final'?'к итоговой сессии':'на главную'}</button><div class="quiz-head"><div><div class="eyebrow">${session.type==='level'?'Уровень '+(session.level+1)+' · '+esc(TOPICS[session.level].title):session.type==='final'?'Итоговая сессия · Все темы':'Работа над ошибками'}</div><div class="quiz-meta" style="margin-top:6px">Вопрос <b>${session.index+1}</b> из ${total} · правильных ответов: ${correctCount}</div></div><span class="pill">${Math.round(answered/total*100)}% завершено</span></div>
+ <div class="steps-progress" style="--step-count:${total}" aria-label="Пройдено ${answered} из ${total}">${session.questions.map((_,i)=>session.answers[i]?`<button type="button" class="step-seg ${session.answers[i].correct?'correct':'wrong'} ${i===session.index?'viewing':''}" data-action="jump" data-index="${i}" title="Посмотреть вопрос ${i+1}" aria-label="Перейти к вопросу ${i+1}"></button>`:`<span class="step-seg ${i===session.index?'current':''}"></span>`).join('')}</div>
+ <div class="steps-legend"><span>🟢 Верно</span><span>🔴 Ошибка</span><span>Нажми на пройденный шаг, чтобы вернуться</span></div>
+ ${session.type==='level'?`<div class="restart-toolbar"><button class="btn btn-small btn-reset-level" data-action="reset-level" data-level="${session.level}">↻ Сбросить уровень и начать заново</button></div>`:''}
+ <section class="quiz-shell"><div class="quiz-tag ${q.kind==='practice'?'p':''}">${q.kind==='theory'?'ТЕОРИЯ · ПРОВЕРЬ ПРАВИЛО':'ПРАКТИКА · РЕШИ ЗАДАЧУ'}</div><h1 class="quiz-title">${esc(q.prompt)}</h1>${q.visual?`<div class="qvisual">${renderMiniVisual(q)}</div>`:''}<div class="mode-line"><span class="smallnote">${ans?'Ответ проверен':q.kind==='theory'?'Выбери верную формулировку.':'Выбери верный ответ или введи его самостоятельно.'}</span>${q.numeric?`<span class="mode-switch" aria-label="Режим ответа"><button class="${answerMode==='choice'?'selected':''}" data-action="mode" data-value="choice" ${ans?'disabled':''}>Варианты</button><button class="${answerMode==='input'?'selected':''}" data-action="mode" data-value="input" ${ans?'disabled':''}>Ввод числа</button></span>`:''}</div>
+ ${showInput&&!ans?`<div class="answer-input-row"><input class="answer-input" id="numeric-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Твой ответ" aria-label="Введи числовой ответ"><span class="units">${esc(q.unit||'')}</span><button class="btn btn-primary" data-action="check-input">Проверить</button></div><p class="input-notice" id="input-notice" aria-live="polite"></p>`:showInput&&ans?`<div class="answer-input-row"><input class="answer-input" type="text" disabled value="${esc(ans.typed?ans.chosen:'')}" aria-label="Твой ответ"><span class="units">${esc(q.unit||'')}</span></div>`:`<div class="choices" aria-label="Варианты ответа">${q.choices.map((c,i)=>`<button class="choice ${ans?(i===q.correctIndex?'correct':i===ans.chosen&&!ans.correct?'wrong':'dim'):''}" ${ans?'disabled':''} data-action="answer" data-index="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(c)}</span></button>`).join('')}</div>`}
+ ${ans?`<div class="feedback ${ans.correct?'good':'bad'}" aria-live="polite"><h3>${ans.correct?'✓ Верно! Отличная работа.':'✕ Пока неверно — разберём.'}</h3><p>${ans.correct?'Правильный ответ:':'Правильный ответ:'} <strong>${esc(q.correctText)}</strong></p><div class="solution"><div class="solution-label">Разбор по шагам</div>${q.solution.map((s,i)=>`<div class="solution-line">${i+1}. ${esc(s)}</div>`).join('')}</div></div>`:session.hintShown?`<div class="hint">💡 ${esc(q.hint||'Посмотри, какая величина принята за 100%.')}</div>`:''}
+ <div class="quiz-actions"><div class="quiz-actions-left">${session.index>0?`<button class="btn btn-secondary btn-small" data-action="previous">← Предыдущий вопрос</button>`:''}${!ans?`<button class="btn-link" data-action="hint">💡 ${session.hintShown?'Подсказка показана':'Нужна подсказка?'}</button>`:`<span class="smallnote">${ans.correct?'Можешь двигаться дальше.':'Неудачный ответ — это подсказка, что повторить.'}</span>`}</div>${ans?`<button class="btn btn-primary" data-action="next">${session.index===total-1?'Показать результат':'Следующий вопрос'} →</button>`:`<span class="smallnote">${session.type==='final'?'В итоговой сессии — только задачи.':'Можно открыть предыдущие вопросы и посмотреть разбор.'}</span>`}</div></section><div class="topic-help">⌨ 1–4 — выбрать ответ; Enter — продолжить; Alt + ← — вернуться к предыдущему вопросу.</div>`;}
+function renderResults(){if(!session)return '';let count=session.questions.length,good=session.answers.filter(a=>a.correct).length,pct=Math.round(good/count*100),bad=count-good,wrong=session.questions.map((q,i)=>({q,a:session.answers[i]})).filter(x=>!x.a.correct);let stars=pct>=90?'★★★':pct>=70?'★★☆':pct>=50?'★☆☆':'☆☆☆';return `<button class="back" data-action="home">← На главную</button><div class="eyebrow">Сессия завершена</div><h1 class="lesson-title">${pct>=90?'Отличное закрепление!':pct>=70?'Хороший результат!':pct>=50?'Уже многое получается.':'Разберём сложные места.'}</h1><p class="lesson-lead">${session.type==='level'?`Уровень ${session.level+1}: ${esc(TOPICS[session.level].title)}`:session.type==='final'?'Итоговая сессия по всем темам':'Тренировка по ошибкам'}. Результат сохранён на этом устройстве.</p>${session.type==='final'?`<section class="victory-stage" aria-label="Награда за итоговую сессию"><div class="victory-trophy" aria-hidden="true">${finalAward(pct).symbol}</div><div class="victory-kicker">🎉 ИТОГОВАЯ СЕССИЯ ПРОЙДЕНА • ДОСТИЖЕНИЕ ОТКРЫТО</div><h2>${finalAward(pct).title}</h2><p>${finalAward(pct).desc}</p><div class="victory-badges"><span>✓ ${count} заданий завершено</span><span>🎯 ${good} правильных ответов</span><span>🏅 ${pct}% точность</span></div><div class="victory-controls"><button class="btn btn-small btn-celebrate" data-action="celebrate">🎆 Ещё фейерверк и фанфары</button><button class="btn btn-small btn-sound" data-action="toggle-sound" aria-pressed="${!saved.soundOff}">${saved.soundOff?'🔇 Включить звук':'🔊 Звук включён'}</button></div></section>`:''}<div class="end-hero"><div><div class="eyebrow">Правильных ответов</div><div class="result-score">${good}<small> / ${count}</small></div><div style="font-size:23px;color:#7a68d8;margin-top:10px">${stars}</div></div><div style="max-width:450px"><h3 style="font-size:21px;margin:0 0 7px">${pct>=80?'Можно двигаться дальше.':'Есть темы, которые стоит повторить.'}</h3><p class="muted" style="margin:0">${pct===100?'Ни одной ошибки! Проверь себя новым набором чисел.':`Верных ответов ${pct}%. Ниже можно разобрать ${bad} ${bad===1?'ошибку':'ошибок'} и пройти новый вариант.`}</p></div></div><div class="results-grid"><div class="stat"><b>${pct}%</b><small>Точность</small></div><div class="stat"><b>${session.questions.filter(q=>q.kind==='theory').length}</b><small>Вопросов по теории</small></div><div class="stat"><b>${session.questions.filter(q=>q.kind==='practice').length}</b><small>Практических задач</small></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" data-action="again">Ещё один новый вариант ↻</button>${session.type==='level'?`<button class="btn btn-secondary" data-action="lesson" data-level="${session.level}">Повторить теорию</button><button class="btn btn-reset-level" data-action="reset-level" data-level="${session.level}">↻ Сбросить результат уровня</button><button class="btn btn-secondary" data-action="lesson" data-level="${Math.min(session.level+1,7)}">${session.level<7?'Следующая тема →':'К сложным процентам'}</button>`:''}<button class="btn btn-secondary" data-action="final">Итоговая сессия</button></div>${wrong.length?`<div class="section-head"><div><h2>Разбор ошибок</h2><p>Ниже только вопросы, в которых возникло затруднение.</p></div></div>${wrong.map(({q,a})=>`<div class="review-card"><div class="top">${esc(q.prompt)}</div><p>Тема: ${esc(TOPICS[q.topic].title)}</p><div class="answer">Правильно: ${esc(q.correctText)}</div>${q.solution.map(s=>`<p>• ${esc(s)}</p>`).join('')}</div>`).join('')}<button class="btn btn-soft" data-action="review">Решить новые задачи по ошибкам ↻</button>`:''}`;}
+function handleDemo(name,value){if(name==='converter'||name==='part'||name==='whole'||name==='ratio'||name==='sign'){demo[name]=Number(value);let el=$('#lesson-viz');if(el)el.innerHTML=lessonVisual(view.level);}}
+document.addEventListener('click',e=>{let t=e.target.closest('[data-action],[data-demo]');if(!t)return;if(t.dataset.demo){handleDemo(t.dataset.demo,t.dataset.value);return;}
+ const action=t.dataset.action;let level=Number(t.dataset.level);
+ if(action==='menu-open')openMenu();else if(action==='menu-close')closeMenu();else if(action==='resume')resumeSession();else if(action==='export')exportProgress();else if(action==='import'){$('#import-progress-file')?.click();}else if(action==='home')navHome();else if(action==='lesson')navLesson(level);else if(action==='final')navFinal();else if(action==='review'){if(!exitQuiz())return;startSession('review',null,10);}else if(action==='start-level')startSession('level',level,10);else if(action==='start-final')startSession('final',null,finalLength);else if(action==='length'){finalLength=Number(t.dataset.value);render();}else if(action==='answer')answerQuestion(Number(t.dataset.index));else if(action==='check-input')answerInput();else if(action==='next')nextQuestion();else if(action==='previous')goToQuestion(session.index-1);else if(action==='jump')goToQuestion(Number(t.dataset.index));else if(action==='hint'){if(!session.hintShown){session.hintShown=true;session.hints++;render();}}else if(action==='mode'){answerMode=t.dataset.value;render();}else if(action==='again'){if(!session)return;startSession(session.type,session.level,session.type==='final'?session.questions.length:10);}else if(action==='reset-level')resetLevelProgress(level);else if(action==='celebrate')celebrate(true);else if(action==='toggle-sound'){saved.soundOff=!saved.soundOff;persist();render();}else if(action==='reset')resetProgress();
+});
+document.getElementById('import-progress-file').addEventListener('change',e=>{importProgress(e.target.files?.[0]);e.target.value='';});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveActive();});
+window.addEventListener('pagehide',saveActive);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-visible')){e.preventDefault();closeMenu();}});
+document.addEventListener('input',e=>{if(e.target.id==='percentSlider'){demo.grid=Number(e.target.value);const cells=$$('#lesson-viz .cell');cells.forEach((cell,i)=>cell.classList.toggle('filled',i<demo.grid));$('#gridValue').textContent=demo.grid;$('#gridFraction').textContent=demo.grid;let label=$('#gridFraction')?.parentElement;if(label)label.innerHTML=`<span id="gridFraction">${demo.grid}</span> клеток из 100 — это ${demo.grid} сотых.`;}});
+document.addEventListener('keydown',e=>{if(view.screen!=='quiz'||!session)return;let q=session.questions[session.index],ans=session.answers[session.index];if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();goToQuestion(session.index-1);}else if(e.key==='Enter'){if(ans){e.preventDefault();nextQuestion();}else if(answerMode==='input'&&q.numeric){e.preventDefault();answerInput();}}else if(!ans&&!e.repeat&&['1','2','3','4'].includes(e.key)&&!(document.activeElement&&['INPUT','TEXTAREA'].includes(document.activeElement.tagName))&&!(q.numeric&&answerMode==='input')){e.preventDefault();answerQuestion(Number(e.key)-1);}});
+render();
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
