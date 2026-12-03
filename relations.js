@@ -89,7 +89,14 @@
  .group-intro .topics-grid{margin-top:8px}
  .group-intro .topic-card{box-shadow:none}
  .group-intro .topic-card:hover{box-shadow:0 8px 25px #3d62b51b}
- .rel-note{border-left:4px solid #11a888;padding:10px 13px;background:#edfaf7;border-radius:0 10px 10px 0;font-size:13px;color:#3c665f}
+ .rel-illustration{border:1px solid #dce8f4;border-radius:15px;padding:13px;background:#fff}
+ .rel-illustration svg{max-width:450px;width:100%;display:block;margin:auto;height:auto}
+ .rel-unit-row{display:flex;gap:4px;margin:8px 0}
+ .rel-unit-row span{flex:1 1 0;padding:12px 4px;text-align:center;background:#dce6ff;border:1px solid #c2d1f5;font-size:11px;border-radius:7px;font-weight:800;color:#3851a7}
+ .rel-unit-row.four span{background:#bdeee0;border-color:#94dccc;color:#176e62}
+ .rel-unit-row.single{max-width:25%}
+ .rel-illustration p{margin:9px 0 2px;font-size:12px;color:#687798}
+  .rel-note{border-left:4px solid #11a888;padding:10px 13px;background:#edfaf7;border-radius:0 10px 10px 0;font-size:13px;color:#3c665f}
  .aside .nav-separator{padding:10px 12px 3px;font-size:10px;font-weight:950;letter-spacing:1.3px;color:#7688aa}
  @media(max-width:620px){.group-intro{padding:17px 13px}.rel-barline{grid-template-columns:92px minmax(0,1fr);font-size:11px}.rel-step-grid{grid-template-columns:1fr}.rel-scope button{flex:1 1 125px}.group-stats{font-size:11px}}
  `;
@@ -180,7 +187,14 @@
    {label:'Разные единицы',headline:'180 км : 3 ч = 60 км/ч',steps:['Даны путь 180 км и время 3 ч','180 : 3 = 60','Единица новой величины — км/ч'],why:'Отношение величин разного наименования может образовать новую величину, например скорость.'}
   ];
   const idx=demo.propertyTab||0,e=examples[idx];
-  return `<div class="rel-viz"><div class="demo-label">Четыре способа использовать отношения</div><div class="rel-tabs">${examples.map((z,j)=>`<button class="rel-tab" type="button" data-property-tab="${j}" aria-pressed="${j===idx}">${z.label}</button>`).join('')}</div><div class="rel-formula">${e.headline}</div><div class="rel-step-grid">${e.steps.map((v,i)=>`<div class="rel-step"><b>${i+1}</b>${v}</div>`).join('')}</div><div class="rel-explain">${e.why}</div></div>`;
+  const illustration=idx===0
+   ?'<div class="rel-illustration"><div class="rel-unit-row four"><span>3</span><span>3</span><span>3</span><span>3</span></div><div class="rel-unit-row four"><span>4</span><span>4</span><span>4</span><span>4</span></div><p>Видно четыре одинаковые группы: 18 : 24 = 3 : 4. Обе величины уменьшаются в 6 раз.</p></div>'
+   :idx===1
+   ?'<div class="rel-illustration"><svg viewBox="0 0 440 145" role="img" aria-label="Перекрёстное правило: 3 умножить на 8 равно 4 умножить на 6"><text x="35" y="60" font-size="25" font-weight="800" fill="#364eab">3</text><text x="35" y="125" font-size="25" font-weight="800" fill="#364eab">4</text><line x1="28" y1="80" x2="60" y2="80" stroke="#4458a3" stroke-width="2"/><text x="365" y="60" font-size="25" font-weight="800" fill="#364eab">6</text><text x="365" y="125" font-size="25" font-weight="800" fill="#364eab">8</text><line x1="358" y1="80" x2="392" y2="80" stroke="#4458a3" stroke-width="2"/><path d="M80 46 L340 114" stroke="#13a892" stroke-width="6" stroke-linecap="round"/><path d="M80 114 L340 46" stroke="#5d70da" stroke-width="6" stroke-linecap="round"/><text x="220" y="18" text-anchor="middle" font-size="15" font-weight="850" fill="#3d547d">3 × 8 = 4 × 6 = 24</text></svg><p>Линии пересекаются: умножаем 3 на 8 и 4 на 6. Равные произведения означают равные отношения.</p></div>'
+   :idx===2
+   ?'<div class="rel-illustration"><b>2 метра = 200 сантиметров</b><div class="rel-unit-row four"><span>50 см</span><span>50 см</span><span>50 см</span><span>50 см</span></div><b>50 сантиметров</b><div class="rel-unit-row single"><span>50 см</span></div><p>Длина 200 см в четыре раза больше длины 50 см. После деления одинаковые единицы сокращаются.</p></div>'
+   :'<div class="rel-illustration"><b>180 км за 3 часа</b><div class="rel-unit-row four"><span>1 ч · 60 км</span><span>1 ч · 60 км</span><span>1 ч · 60 км</span></div><p>В каждой из трёх равных частей пути — 60 километров за час. Получаем величину 60 км/ч.</p></div>';
+  return `<div class="rel-viz"><div class="demo-label">Четыре способа использовать отношения</div><div class="rel-tabs">${examples.map((z,j)=>`<button class="rel-tab" type="button" data-property-tab="${j}" aria-pressed="${j===idx}">${z.label}</button>`).join('')}</div><div class="rel-formula">${e.headline}</div>${illustration}<div class="rel-step-grid">${e.steps.map((v,i)=>`<div class="rel-step"><b>${i+1}</b>${v}</div>`).join('')}</div><div class="rel-explain">${e.why}</div></div>`;
  };
  const prevMini=renderMiniVisual;
  renderMiniVisual=function(q){
