@@ -295,6 +295,20 @@
    const el=document.getElementById('lesson-viz');if(el)el.innerHTML=lessonVisual(9);
   }
  });
+ const previousFinalAward=finalAward;
+ finalAward=function(pct){
+  const original=previousFinalAward(pct);
+  const currentScope=session?.type==='final'?session.scope:(saved.finals[0]?.scope||'percents');
+  if(currentScope==='relations'){
+   if(pct>=90)return {...original,title:'Мастер отношений',desc:'Ты отлично освоил отношения, преобразования и задачи с величинами.'};
+   if(pct>=50)return {...original,title:'Исследователь отношений',desc:'Новые эталоны пройдены. Разбор ошибок поможет закрепить результат.'};
+  }
+  if(currentScope==='all'){
+   if(pct>=90)return {...original,title:'Мастер эталонов',desc:'Проценты и отношения — уверенно! Ты освоил оба раздела.'};
+   if(pct>=50)return {...original,title:'Исследователь математики',desc:'Ты прошёл сводный тест двух разделов. Продолжай закрепление.'};
+  }
+  return original;
+ };
  const oldResult=renderResults;
  renderResults=function(){
   let html=oldResult();
