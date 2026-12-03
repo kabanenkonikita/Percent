@@ -1,0 +1,292 @@
+(function installRelations(){
+ 'use strict';
+ // Блок «Отношения» встроен в существующий тренажёр, без изменения расчётов процентов.
+ const GROUP_START=8;
+ TOPICS.push(
+  {icon:'⇄',title:'Отношения',short:'Во сколько раз? Какую часть? Обратные отношения',subtitle:'Деление двух чисел, порядок сравнения и связь с процентами.',origin:'Петерсон · 6 (2), § 3, п. 1'},
+  {icon:'⚖',title:'Преобразование отношений',short:'Равные отношения, перекрёстное правило, величины',subtitle:'Упрощаем, находим неизвестное, приводим единицы измерения.',origin:'Петерсон · 6 (2), § 3, п. 1'}
+ );
+ THEORY.push(
+  [
+   ['Что называют отношением чисел a и b (b ≠ 0)?','Частное a : b',['Сумму a + b','Разность a − b','Произведение a × b'],['Отношение — результат деления первого числа на второе.']],
+   ['Какое число нельзя ставить вторым в отношении a : b?','Ноль',['Единицу','Два','Десять'],['На ноль делить нельзя.']],
+   ['Если a больше b, что показывает a : b?','Во сколько раз a больше b',['На сколько a больше b','На сколько процентов a меньше b','Сумму этих чисел'],['При a > b отношение больше единицы и показывает кратность.']],
+   ['Если a меньше b, что показывает a : b?','Какую часть a составляет от b',['Во сколько раз a больше b','На сколько a меньше b','Сколько всего единиц'],['При a < b частное меньше единицы: это доля второго числа.']],
+   ['Какое отношение обратно отношению 3 : 7?','7 : 3',['3 : 7','3 : 10','10 : 7'],['У взаимно обратных отношений числитель и знаменатель меняются местами.']],
+   ['Как связаны отношения 2 : 5 и 5 : 2?','Они взаимно обратные',['Они равны','Их сумма равна 1','Они оба равны 5'],['2/5 × 5/2 = 1.']],
+   ['Как получить процентное отношение чисел a и b?','Вычислить a : b и умножить на 100%',['Сложить a и b','Вычесть b из a','Умножить a на b'],['Процентное отношение — то же частное, выраженное в процентах.']]
+  ],
+  [
+   ['Когда отношение не изменится?','Если оба числа умножить на одно и то же ненулевое число',['Если прибавить к обоим числам единицу','Если изменить только первое число','Если поменять числа местами'],['(a × c) : (b × c) = a : b при c ≠ 0.']],
+   ['Как проверяют равенство a : b = c : d?','Проверяют равенство a × d = b × c',['Проверяют a + d = b + c','Проверяют a × b = c × d','Проверяют a − b = c − d'],['Перекрёстное правило: произведения накрест должны совпадать.']],
+   ['Перед сравнением 2 м и 50 см делением нужно…','Выразить обе длины в одинаковых единицах',['Сложить 2 и 50','Умножить 2 на 50','Сравнить 2 и 50 без перевода'],['2 м = 200 см, значит 200 см : 50 см = 4.']],
+   ['Чему равняется отношение 6 : 9 после сокращения на 3?','2 : 3',['3 : 2','6 : 3','9 : 6'],['Делим оба члена на одно ненулевое число: 6 : 3 = 2, 9 : 3 = 3.']],
+   ['Что может получиться при делении пути на время?','Скорость',['Длина без единиц','Масса','Площадь'],['Отношение величин с разными единицами создаёт новую величину, например км/ч.']],
+   ['Что означает равенство 3 : 4 = 9 : 12?','Отношения равны, так как 3 × 12 = 4 × 9',['Отношения различны, так как числа разные','Равны лишь вторые числа','Отношения всегда должны быть меньше 1'],['36 = 36: перекрёстное правило выполнено.']],
+   ['Какая величина получится из 180 ₽ : 3 шт.?','Цена одной штуки в рублях',['Скорость в км/ч','Длина в метрах','Площадь в м²'],['180 рублей : 3 штуки = 60 рублей за штуку.']]
+  ]
+ );
+ THEORY_CARDS.push(
+  [
+   {title:'Определение',formula:'a : b = a/b',desc:'Отношение — частное. Второе число b не должно равняться нулю.'},
+   {title:'Первое больше второго',formula:'12 : 4 = 3',desc:'Число 12 в 3 раза больше числа 4.'},
+   {title:'Первое меньше второго',formula:'3 : 12 = 1/4',desc:'Число 3 составляет четверть от 12.'},
+   {title:'Обратное отношение',formula:'a/b ↔ b/a',desc:'Отношения 3/4 и 4/3 взаимно обратные. Порядок важен.'}
+  ],
+  [
+   {title:'Основное свойство',formula:'a : b = (a × c) : (b × c)',desc:'Можно умножить или разделить оба члена на одно ненулевое число.'},
+   {title:'Перекрёстное правило',formula:'a/b = c/d ⇔ a·d = b·c',desc:'Проверяем равенство произведений накрест.'},
+   {title:'Одинаковые величины',formula:'2 м : 50 см = 200 : 50 = 4',desc:'Сначала переведи длины в одинаковые единицы. Результат — число.'},
+   {title:'Разные величины',formula:'180 км : 3 ч = 60 км/ч',desc:'Путь : время = скорость. Единицы измерения сохраняются в новой величине.'}
+  ]
+ );
+ ERRORS.push(
+  'Не путай «во сколько раз больше» и «на сколько больше». Первое — деление, второе — вычитание. Всегда проверяй порядок чисел.',
+  'Нельзя умножить только один член отношения. Перед делением одноимённых величин приведи их к одинаковым единицам.'
+ );
+ EXAMPLES.push(
+  [
+   {q:'Сравни 18 и 6: во сколько раз первое больше второго?',steps:['Отношение 18 : 6 означает деление 18 на 6.','18 : 6 = 3.'],answer:'В 3 раза'},
+   {q:'Какую часть от 20 составляет 5?',steps:['Запиши отношение в заданном порядке: 5 : 20.','Сократи дробь 5/20 = 1/4.'],answer:'1/4'},
+   {q:'Найди отношение, обратное 4 : 9.',steps:['Поменяй числитель и знаменатель местами.','Получится 9 : 4.'],answer:'9 : 4'},
+   {q:'Сколько процентов число 9 составляет от 12?',steps:['Отношение 9 : 12 = 3/4 = 0,75.','Переведи в проценты: 0,75 × 100% = 75%.'],answer:'75%'}
+  ],
+  [
+   {q:'Сократи отношение 18 : 24.',steps:['Раздели оба члена на общий делитель 6.','18 : 6 = 3; 24 : 6 = 4.'],answer:'3 : 4'},
+   {q:'Реши равенство 3 : 5 = x : 20.',steps:['По перекрёстному правилу 3 × 20 = 5 × x.','60 = 5x, значит x = 12.'],answer:'12'},
+   {q:'Найди отношение 2 м к 50 см.',steps:['Приведи к сантиметрам: 2 м = 200 см.','200 : 50 = 4.'],answer:'4'},
+   {q:'Автобус проехал 180 км за 3 ч. Найди скорость.',steps:['Путь и время — разные величины.','180 км : 3 ч = 60 км/ч.'],answer:'60 км/ч'}
+  ]
+ );
+ // Сохранённый прогресс процентов не изменяем; добавляем только новые уровни.
+ while(saved.levels.length<TOPICS.length)saved.levels.push({attempts:0,best:0,last:0});
+ const relCss=`
+ .group-intro{background:#fff;border:1px solid #e0e6f8;border-radius:24px;padding:22px 23px;margin-top:24px}
+ .group-intro.rel{background:linear-gradient(135deg,#f1fbf9,#f7f8ff);border-color:#cdece5}
+ .group-head{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+ .group-head h2{margin:0;font-size:clamp(20px,3vw,27px);letter-spacing:-.5px}
+ .group-head p{font-size:13px;color:#71809a;margin:5px 0 0}
+ .group-tag{font-size:11px;font-weight:850;background:#e9edff;color:#475abf;border-radius:9px;padding:6px 10px}
+ .group-intro.rel .group-tag{background:#d9f7ee;color:#117c70}
+ .group-stats{color:#607393;font-size:12px;font-weight:800;background:#f6f8fc;padding:8px 11px;border-radius:12px}
+ .rel-viz{display:grid;gap:15px}
+ .rel-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+ .rel-tab{border:1px solid #dce3f3;background:#fff;border-radius:10px;padding:9px 13px;color:#596782;font-weight:750;min-height:44px}
+ .rel-tab[aria-pressed="true"]{background:#4762c7;color:white;border-color:#4762c7}
+ .rel-bars{display:grid;gap:11px;padding:15px;background:#fff;border-radius:15px;border:1px solid #e4eafa}
+ .rel-barline{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:9px;font-size:13px;font-weight:800;color:#465673}
+ .rel-track{height:31px;border-radius:8px;overflow:hidden;background:#e9edf7;border:1px solid #dfe5f1;position:relative}
+ .rel-fill{height:100%;background:#5e75de;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;min-width:18px}
+ .rel-barline:nth-child(2) .rel-fill{background:#14a991}
+ .rel-formula{font-size:clamp(23px,4vw,33px);font-weight:900;color:#364eab;letter-spacing:-.8px;margin:8px 0}
+ .rel-explain{font-size:13px;line-height:1.55;color:#596783;background:#f4f7ff;padding:12px 15px;border-radius:12px}
+ .rel-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .rel-step{background:white;border:1px solid #e4e9f5;border-radius:12px;padding:12px 10px;font-size:12px;color:#52617d;text-align:center;line-height:1.4}
+ .rel-step b{display:block;font-size:19px;color:#3d54b4;margin-bottom:4px}
+ .rel-scope{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 20px}
+ .rel-scope button{background:#fff;border:1.5px solid #d8e1f3;color:#506280;border-radius:12px;padding:12px 15px;font-weight:850;min-height:48px}
+ .rel-scope button[aria-pressed="true"]{background:#4861cc;color:#fff;border-color:#4861cc}
+ .group-intro .topics-grid{margin-top:8px}
+ .group-intro .topic-card{box-shadow:none}
+ .group-intro .topic-card:hover{box-shadow:0 8px 25px #3d62b51b}
+ .rel-note{border-left:4px solid #11a888;padding:10px 13px;background:#edfaf7;border-radius:0 10px 10px 0;font-size:13px;color:#3c665f}
+ .aside .nav-separator{padding:10px 12px 3px;font-size:10px;font-weight:950;letter-spacing:1.3px;color:#7688aa}
+ @media(max-width:620px){.group-intro{padding:17px 13px}.rel-barline{grid-template-columns:92px minmax(0,1fr);font-size:11px}.rel-step-grid{grid-template-columns:1fr}.rel-scope button{flex:1 1 125px}.group-stats{font-size:11px}}
+ `;
+ const st=document.createElement('style');st.textContent=relCss;document.head.appendChild(st);
+ const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return Math.abs(a)};
+ const ratioText=(a,b)=>{const g=gcd(a,b);return `${a/g}:${b/g}`};
+ const practiceChoice=(topic,prompt,right,wrong,steps,hint,visual)=>{
+  const alternatives=[...new Set(wrong.map(String).filter(x=>x!==String(right)))];
+  while(alternatives.length<3)alternatives.push(`Не подходит (${alternatives.length+1})`);
+  const q=makeChoice(topic,prompt,String(right),alternatives.slice(0,3),steps,hint,visual,'practice');
+  q.kind='practice';return q;
+ };
+ const oldGenerate=generate;
+ generate=function(topic){
+  if(topic<GROUP_START)return oldGenerate(topic);
+  if(topic===8){
+   const mode=rand(0,7);
+   let a,b,k,x,y,p;
+   if(mode===0||mode===2||mode===7){
+    b=rand(2,18);k=rand(2,15);a=b*k;
+    const phrase=mode===0?`Во сколько раз число ${a} больше числа ${b}?`:mode===2?`На складе ${a} тетрадей и ${b} блокнотов. Во сколько раз тетрадей больше, чем блокнотов?`:`Отрезок A имеет длину ${a} см, отрезок B — ${b} см. Во сколько раз A длиннее B?`;
+    return makeNum(topic,phrase,k,[a-b,k+1,b/a,k*10],[`Записываем отношение в указанном порядке: ${a} : ${b}.`,`${a} : ${b} = ${k}.`,`Это означает, что первое число в ${k} раз больше второго.`],{type:'relation',a,b},'','Чтобы узнать, во сколько раз одно число больше, раздели большее на меньшее.');
+   }
+   if(mode===1||mode===6){
+    const pairs=[[1,2],[1,3],[1,4],[2,3],[2,5],[3,4],[3,5],[4,5],[5,6],[3,8]];
+    [x,y]=pick(pairs);k=rand(2,12);a=x*k;b=y*k;
+    const correct=`${x}/${y}`;
+    const wrong=shuffle(['1/2','1/3','1/4','2/3','2/5','3/4','3/5','4/5','5/6','3/8',`${y}/${x}`].filter(v=>v!==correct));
+    return practiceChoice(topic,mode===1?`Какую часть числа ${b} составляет число ${a}?`:`В наборе ${b} фишек, из них ${a} зелёных. Какую часть всех фишек составляют зелёные?`,correct,wrong,[`Отношение части к целому: ${a} : ${b} = ${a}/${b}.`,`Сократим на ${k}: получаем ${x}/${y}.`],'Сначала раздели часть на целое, потом сократи дробь.',{type:'relation',a,b});
+   }
+   if(mode===3){
+    [x,y]=pick([[2,3],[3,4],[4,5],[3,7],[5,8],[7,9],[4,9],[2,7],[5,6]]);
+    const right=`${y}:${x}`;
+    return practiceChoice(topic,`Какое отношение обратно отношению ${x}:${y}?`,right,[`${x}:${y}`,`${x}:${x+y}`,`${y}:${x+y}`],[`Меняем члены местами: ${x}:${y} → ${y}:${x}.`,`Их произведение: (${x}/${y}) × (${y}/${x}) = 1.`],'У взаимно обратных отношений первое и второе числа меняются местами.',{type:'relation',a:x,b:y});
+   }
+   if(mode===4){
+    b=pick([20,30,40,50,60,80,100,120,150,200]);p=pick([10,20,25,40,50,60,75,80,90,120,125,150]);a=b*p/100;
+    return makeNum(topic,`Какой процент от числа ${b} составляет число ${fmt(a)}?`,p,[100-p,p/10,b/a*100,a/b],[`Отношение ${fmt(a)} : ${b} = ${fmt(a/b)}.`,`Умножаем частное на 100%: ${fmt(p)}%.`],{type:'relation',a,b},'%','Процентное отношение — обычное отношение, умноженное на 100%.');
+   }
+   // Выбор самого отношения из контекста: порядок чисел важен.
+   x=rand(2,14);y=rand(2,14);if(x===y)y++;
+   const right=`${x}:${y}`;
+   return practiceChoice(topic,`У Ани ${x} красных карандашей и ${y} синих. Запиши отношение количества красных карандашей к количеству синих.`,right,[`${y}:${x}`,`${x+y}:${y}`,`${x}:${x+y}`],[`Сначала записываем число красных карандашей: ${x}.`,`Вторым — синих: ${y}.`,`Искомое отношение: ${x}:${y}.`],'Слова «к ...» подсказывают, что второе число ставится в знаменатель.',{type:'relation',a:x,b:y});
+  }
+  const mode=rand(0,8);
+  const a0=rand(2,11),b0=rand(2,12),k=rand(2,9),a=a0*k,b=b0*k;
+  if(mode===0||mode===1||mode===8){
+   const x=ratioText(a,b);
+   const wrong=shuffle([`${b0}:${a0}`,`${a0}:${b0+1}`,`${a0+1}:${b0}`,`${a}:${b0}`]);
+   return practiceChoice(topic,mode===0?`Сократи отношение ${a}:${b}.`:mode===1?`На листе указано отношение ${a}:${b}. Как записать равное ему отношение с меньшими числами?`:`В рецепте используют ${a} г одного ингредиента и ${b} г другого. Сократи отношение их масс.`,x,wrong,[`Оба члена делятся на ${k}.`,`Делим первый и второй на один и тот же делитель.`,`Получаем ${ratioText(a,b)}.`],'Раздели оба члена на общий делитель.',{type:'relation',a,b});
+  }
+  if(mode===2){
+   const x=a0*k,y=b0*k;
+   return makeNum(topic,`Найди x из равенства ${a0}:${b0} = x:${y}.`,x,[y,x+b0,x-b0,b0*k*k],[`По перекрёстному правилу ${a0} × ${y} = ${b0} × x.`,`x = ${a0} × ${y} : ${b0} = ${x}.`],{type:'cross',a:a0,b:b0,c:x,d:y},'','У равных отношений произведения накрест равны.');
+  }
+  if(mode===3){
+   const c=a0*k,y=b0*k;
+   return makeNum(topic,`Найди x из равенства ${a0}:${b0} = ${c}:x.`,y,[c,y+a0,b0,round(y/2)],[`Применяем перекрёстное правило: ${a0} × x = ${b0} × ${c}.`,`x = ${b0} × ${c} : ${a0} = ${y}.`],{type:'cross',a:a0,b:b0,c,d:y},'','Перемножь числа крест-накрест, затем найди неизвестное.');
+  }
+  if(mode===4){
+   const meters=rand(2,9),cms=pick([20,25,40,50,80,100]);const answer=meters*100/cms;
+   return makeNum(topic,`Найди отношение ${meters} м к ${cms} см. Ответ запиши числом.`,answer,[meters/cms,meters*cms,meters*100,cms/(meters*100)],[`${meters} м = ${meters*100} см.`,`Обе величины теперь в сантиметрах.`,`${meters*100} : ${cms} = ${fmt(answer)}.`],{type:'units',a:meters*100,b:cms},'','Приведи обе длины к сантиметрам. В ответе единиц не будет.');
+  }
+  if(mode===5){
+   const hours=rand(2,7),v=pick([30,35,40,45,50,60,70,80,90]);const dist=hours*v;
+   return makeNum(topic,`Автобус проехал ${dist} км за ${hours} ч. Какова его средняя скорость?`,v,[dist,hours*v*2,round(v/2),v+hours],[`Отношение пути ко времени даёт скорость.`,`${dist} км : ${hours} ч = ${v} км/ч.`],{type:'unitRatio',a:dist,b:hours,label:'км/ч'},'км/ч','Раздели пройденный путь на время.');
+  }
+  if(mode===6){
+   const count=rand(2,10),price=pick([15,20,25,30,40,45,50,60,75]);const total=count*price;
+   return makeNum(topic,`За ${count} одинаковых тетрадей заплатили ${total} ₽. Сколько рублей стоит одна тетрадь?`,price,[total,count,price+count,price*2],[`Цена за штуку — отношение суммы к количеству.`,`${total} ₽ : ${count} шт. = ${price} ₽ за штуку.`],{type:'unitRatio',a:total,b:count,label:'₽/шт.'},'₽','Раздели общую стоимость на количество тетрадей.');
+  }
+  const x=a0*k,y=b0*k,right=`${x}:${y}`;
+  return practiceChoice(topic,`Выбери отношение, равное ${a0}:${b0}.`,right,[`${x}:${y+1}`,`${y}:${x}`,`${x+1}:${y}`],[`Умножаем оба члена на ${k}.`,`${a0} × ${k} = ${x}, ${b0} × ${k} = ${y}.`,`Получилось ${right}.`],'Оба числа исходного отношения нужно умножить на одинаковое число.',{type:'cross',a:a0,b:b0,c:x,d:y});
+ };
+ const prevVisual=lessonVisual;
+ lessonVisual=function(i){
+  if(i<8)return prevVisual(i);
+  if(i===8){
+   const pairs=[[12,4],[3,12],[15,10],[8,8]];const [a,b]=pairs[demo.relationPair||0];
+   const cap=Math.max(a,b),wf=n=>Math.max(7,Math.round(n/cap*100));
+   const meaning=a>b?`Первое число больше: ${a} : ${b} = ${fmt(a/b)}. Оно больше второго в ${fmt(a/b)} раза.`:a<b?`Первое меньше: ${a}/${b} показывает, какую часть от ${b} составляет ${a}.`:'Числа равны: отношение равно единице.';
+   return `<div class="rel-viz"><div class="demo-label">Выбери пример и сравни одинаковые полосы</div><div class="rel-tabs">${pairs.map(([x,y],j)=>`<button class="rel-tab" type="button" data-relation-pair="${j}" aria-pressed="${j===(demo.relationPair||0)}">${x} : ${y}</button>`).join('')}</div><div class="rel-bars"><div class="rel-barline"><span>Первое a = ${a}</span><div class="rel-track"><div class="rel-fill" style="width:${wf(a)}%">${a}</div></div></div><div class="rel-barline"><span>Второе b = ${b}</span><div class="rel-track"><div class="rel-fill" style="width:${wf(b)}%">${b}</div></div></div></div><div class="rel-formula">${a} : ${b} = ${fmt(a/b)}${a<b?` = ${ratioText(a,b).replace(':','/')}`:''}</div><div class="rel-explain">${meaning}</div><div class="rel-step-grid"><div class="rel-step"><b>a : b</b>Порядок нельзя менять</div><div class="rel-step"><b>b ≠ 0</b>На ноль не делим</div><div class="rel-step"><b>${b} : ${a}</b>Обратное отношение</div></div></div>`;
+  }
+  const examples=[
+   {label:'Сокращение',headline:'18 : 24 = 3 : 4',steps:['Исходное отношение: 18 : 24','Оба числа делим на 6','Получаем равное отношение 3 : 4'],why:'Когда делим или умножаем оба члена на одно ненулевое число, значение отношения не меняется.'},
+   {label:'Перекрёстное правило',headline:'3 : 4 = 6 : 8',steps:['Запишем 3/4 = 6/8','Проверяем накрест: 3 × 8 = 24','И 4 × 6 = 24 → равенство верно'],why:'В равных отношениях произведения накрест равны. Для поиска x поступаем так же.'},
+   {label:'Одинаковые единицы',headline:'2 м : 50 см = 4',steps:['2 м = 200 см','200 см : 50 см = 4','Единицы сократились, результат — число'],why:'Нельзя делить 2 на 50, пока обе длины не записаны в одинаковых единицах.'},
+   {label:'Разные единицы',headline:'180 км : 3 ч = 60 км/ч',steps:['Даны путь 180 км и время 3 ч','180 : 3 = 60','Единица новой величины — км/ч'],why:'Отношение величин разного наименования может образовать новую величину, например скорость.'}
+  ];
+  const idx=demo.propertyTab||0,e=examples[idx];
+  return `<div class="rel-viz"><div class="demo-label">Четыре способа использовать отношения</div><div class="rel-tabs">${examples.map((z,j)=>`<button class="rel-tab" type="button" data-property-tab="${j}" aria-pressed="${j===idx}">${z.label}</button>`).join('')}</div><div class="rel-formula">${e.headline}</div><div class="rel-step-grid">${e.steps.map((v,i)=>`<div class="rel-step"><b>${i+1}</b>${v}</div>`).join('')}</div><div class="rel-explain">${e.why}</div></div>`;
+ };
+ const prevMini=renderMiniVisual;
+ renderMiniVisual=function(q){
+  if(!q.visual||!['relation','cross','units','unitRatio'].includes(q.visual.type))return prevMini(q);
+  const v=q.visual;
+  if(v.type==='relation'){
+   const total=Math.max(v.a,v.b);
+   return `<div class="rel-bars"><div class="rel-barline"><span>Первое: ${fmt(v.a)}</span><div class="rel-track"><div class="rel-fill" style="width:${Math.round(v.a/total*100)}%"></div></div></div><div class="rel-barline"><span>Второе: ${fmt(v.b)}</span><div class="rel-track"><div class="rel-fill" style="width:${Math.round(v.b/total*100)}%"></div></div></div></div>`;
+  }
+  if(v.type==='cross')return `<div class="rel-note">Отношения можно сравнивать по произведениям накрест. Сначала запиши пары в нужном порядке.</div>`;
+  if(v.type==='units')return `<div class="rel-note">Первый шаг: вырази обе длины в сантиметрах.</div>`;
+  return `<div class="rel-note">Отношение разных величин: ${v.label||'новая единица измерения'}. Числитель — ${fmt(v.a)}, знаменатель — ${fmt(v.b)}.</div>`;
+ };
+ const oldMakeFinalQuestions=makeFinalQuestions;
+ let finalScope=localStorage.getItem('percent_lab_scope')||'all';
+ makeFinalQuestions=function(length){
+  const groups=finalScope==='percents'?[...Array(8).keys()]:finalScope==='relations'?[8,9]:[...TOPICS.keys()];
+  const groupsOrder=[];let previous=null;
+  while(groupsOrder.length<length){
+   let cycle=shuffle(groups);
+   if(previous!==null&&cycle[0]===previous&&cycle.length>1){
+    const swap=cycle.findIndex(x=>x!==previous);
+    [cycle[0],cycle[swap]]=[cycle[swap],cycle[0]];
+   }
+   groupsOrder.push(...cycle);previous=cycle.at(-1);
+  }
+  const seen=new Set();
+  return groupsOrder.slice(0,length).map(t=>newDistinctQuestion(t,seen));
+ };
+ const oldReview=makeReviewQuestions;
+ makeReviewQuestions=function(){
+  const topics=shuffle(saved.wrongTopics).slice(0,10);
+  while(topics.length<10)topics.push(rand(0,TOPICS.length-1));
+  const seen=new Set();return topics.map(i=>newDistinctQuestion(i,seen));
+ };
+ const oldStart=startSession;
+ startSession=function(type,level=null,length=10){
+  oldStart(type,level,length);
+  if(type==='final'&&session){session.scope=finalScope;saveActive();}
+ };
+ const oldFinish=finishSession;
+ finishSession=function(){
+  const scope=session?.scope;
+  oldFinish();
+  if(scope&&saved.finals.length){saved.finals[0].scope=scope;persist();}
+ };
+ const oldOverall=overall;
+ overall=function(){
+  const done=saved.levels.filter(x=>x.attempts).length;
+  return {done,pct:Math.round(done/TOPICS.length*100),solved:saved.totalQuestions};
+ };
+ const oldRender=render;
+ render=function(){
+  oldRender();
+  // В навигации разделы выделены отдельно.
+  for(const nav of document.querySelectorAll('.aside .nav-list,.mobile-drawer .drawer-scroll')){
+   const el=nav.querySelector('[data-action="lesson"][data-level="8"]');
+   if(el)el.insertAdjacentHTML('beforebegin','<div class="nav-separator">РАЗДЕЛ 2 · ОТНОШЕНИЯ</div>');
+   const first=nav.querySelector('[data-action="lesson"][data-level="0"]');
+   if(first)first.insertAdjacentHTML('beforebegin','<div class="nav-separator">РАЗДЕЛ 1 · ПРОЦЕНТЫ</div>');
+  }
+ };
+ function levelTile(t,i){
+  const done=saved.levels[i].attempts>0;
+  return `<button class="topic-card" data-action="lesson" data-level="${i}"><div class="card-top"><span class="step-icon ${done?'green':''}">${done?'✓':esc(t.icon)}</span><span class="pill">${i<8?'§ 2':'§ 3'}</span></div><h3>${i<8?i+1:i-7}. ${esc(t.title)}</h3><p>${esc(t.short)}</p><div class="card-bottom"><span>${done?`Лучший: ${saved.levels[i].best}/10`:'Схема · теория · 10 вопросов →'}</span><span class="minibar"><span style="width:${saved.levels[i].best*10}%"></span></span></div></button>`;
+ }
+ renderHome=function(){
+  const pr=overall();const groupDone=(min,max)=>saved.levels.slice(min,max).filter(x=>x.attempts).length;
+  return `${session&&!session.finished?`<div class="resume-banner"><div><strong>Можно продолжить тренировку</strong><span>Вопрос ${session.index+1} из ${session.questions.length}. Предыдущие ответы сохранены.</span></div><button class="btn btn-primary" data-action="resume">Продолжить →</button></div>`:''}
+  <div class="hero"><div><div class="hero-label">✦ Учимся по эталонам Петерсон · 6 класс</div><h1>Математика понятна,<br>когда видно почему.</h1><p>Два раздела: проценты и отношения. Сначала интерактивные схемы, потом разбор примеров, 10 вопросов и итоговое закрепление.</p><button class="btn" data-action="lesson" data-level="${Math.max(0,saved.levels.findIndex(x=>!x.attempts))}">Продолжить обучение →</button></div></div>
+  <section class="group-intro"><div class="group-head"><div><span class="group-tag">РАЗДЕЛ 1 · ПРОЦЕНТЫ</span><h2>Проценты</h2><p>От одной сотой до сложного процентного роста. 8 уровней.</p></div><span class="group-stats">${groupDone(0,8)} из 8 изучено</span></div><div class="topics-grid">${TOPICS.slice(0,8).map(levelTile).join('')}</div><div style="margin-top:16px"><button class="btn btn-secondary" type="button" data-action="open-scope" data-scope="percents">★ Итоговый тест по процентам</button></div></section>
+  <section class="group-intro rel"><div class="group-head"><div><span class="group-tag">РАЗДЕЛ 2 · ОТНОШЕНИЯ</span><h2>Отношения</h2><p>Частное двух чисел, взаимно обратные отношения, преобразования и сравнение величин.</p></div><span class="group-stats">${groupDone(8,10)} из 2 изучено</span></div><div class="topics-grid">${TOPICS.slice(8,10).map((t,i)=>levelTile(t,i+8)).join('')}</div><div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="open-scope" data-scope="relations">★ Итоговый тест по отношениям</button></div></section>
+  <div class="home-bottom"><div class="feature"><div class="label-purple">🏆 Общая контрольная</div><h3>Сводный тест по всем эталонам</h3><p>Вопросы из двух разделов вперемешку. В итоговых тестах только задачи, без теоретических вопросов.</p><button class="btn btn-primary" data-action="open-scope" data-scope="all">Проверить все темы →</button></div><div class="feature"><div class="label-purple">↻ Работа над ошибками</div><h3>Повторить то, что не получилось</h3><p>Ошибки показывают темы для повторения. На новую попытку формируются другие задачи.</p><button class="btn btn-secondary" data-action="review">Потренироваться →</button></div></div>`;
+ };
+ renderFinalLanding=function(){
+  const scopes=[{key:'percents',title:'Проценты',detail:'8 эталонов · § 2'},{key:'relations',title:'Отношения',detail:'2 новых эталона · § 3'},{key:'all',title:'Оба раздела',detail:'10 эталонов · общая контрольная'}];
+  const f=saved.finals.find(z=>z.scope===finalScope||(!z.scope&&finalScope==='percents'));
+  return `<button class="back" data-action="home">← К разделам</button><div class="eyebrow">Итоговое закрепление</div><h1 class="lesson-title">Проверка знаний</h1><p class="lesson-lead">Выбери раздел. В каждой сессии только практические задачи, новые числа и ситуации. Ответы проверяются сразу.</p><div class="white-card" style="padding:23px"><h2 style="margin:0">Что проверяем?</h2><div class="rel-scope">${scopes.map(z=>`<button type="button" data-action="open-scope" data-scope="${z.key}" aria-pressed="${z.key===finalScope}">${z.title}<small style="display:block;font-size:11px;font-weight:550;margin-top:4px">${z.detail}</small></button>`).join('')}</div><h2 style="font-size:18px">Сколько задач решить?</h2><div class="final-lengths">${[16,24,40].map(n=>`<button class="length ${finalLength===n?'active':''}" data-action="length" data-value="${n}">${n} задач</button>`).join('')}</div><button class="btn btn-primary" data-action="start-final">Начать тест: ${finalLength} задач →</button>${f?`<p class="muted" style="margin-top:15px">Последний результат раздела: ${f.good} из ${f.total} (${Math.round(f.good/f.total*100)}%).</p>`:''}</div><p class="rel-note" style="margin-top:15px">В ходе теста можно вернуться к предыдущим вопросам. После завершения — награда и разбор ошибок.</p>`;
+ };
+ // Результаты переносятся со старой версии без потерь.
+ document.addEventListener('click',event=>{
+  const scopeBtn=event.target.closest('[data-action="open-scope"]');
+  if(scopeBtn){
+   finalScope=scopeBtn.dataset.scope;
+   localStorage.setItem('percent_lab_scope',finalScope);
+   navFinal();
+   return;
+  }
+  const rp=event.target.closest('[data-relation-pair]');
+  if(rp){
+   demo.relationPair=Number(rp.dataset.relationPair);
+   const el=document.getElementById('lesson-viz');if(el)el.innerHTML=lessonVisual(8);
+   return;
+  }
+  const pt=event.target.closest('[data-property-tab]');
+  if(pt){
+   demo.propertyTab=Number(pt.dataset.propertyTab);
+   const el=document.getElementById('lesson-viz');if(el)el.innerHTML=lessonVisual(9);
+  }
+ });
+ const oldResult=renderResults;
+ renderResults=function(){
+  let html=oldResult();
+  if(session?.type==='level'&&session.level===9)html=html.replace('К сложным процентам','Ещё раз тему');
+  return html;
+ };
+ document.title='Математика.ЛАБ · проценты и отношения · 6 класс';
+ render();
+})();
