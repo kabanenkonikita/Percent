@@ -208,6 +208,25 @@
   if(v.type==='units')return `<div class="rel-note">Первый шаг: вырази обе длины в сантиметрах.</div>`;
   return `<div class="rel-note">Отношение разных величин: ${v.label||'новая единица измерения'}. Числитель — ${fmt(v.a)}, знаменатель — ${fmt(v.b)}.</div>`;
  };
+ const previousQuestionKeys=questionKeys;
+ questionKeys=function(q){
+  const keys=previousQuestionKeys(q);
+  if(q.topic>=8&&q.kind==='practice'){
+   const v=q.visual||{};
+   if(v.type==='relation'&&v.a!==undefined&&v.b!==undefined)
+    keys.push('relation-pair:'+v.a+':'+v.b);
+   if(q.topic===8&&!q.numeric&&q.correctText.includes('/'))
+    keys.push('fraction-result:'+q.correctText);
+   if(q.topic===9&&!q.numeric&&q.prompt.startsWith('Сократи отношение'))
+    keys.push('simplified-ratio:'+q.correctText);
+  }
+  return keys;
+ };
+ rememberPractice=function(questions){
+  const fresh=questions.filter(q=>q.kind==='practice').map(questionDataKey);
+  saved.recentPractice=[...(saved.recentPractice||[]),...fresh].slice(-240);
+  persist();
+ };
  const oldMakeFinalQuestions=makeFinalQuestions;
  let finalScope=localStorage.getItem('percent_lab_scope')||'all';
  makeFinalQuestions=function(length){
