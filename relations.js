@@ -89,6 +89,34 @@
  .group-intro .topics-grid{margin-top:8px}
  .group-intro .topic-card{box-shadow:none}
  .group-intro .topic-card:hover{box-shadow:0 8px 25px #3d62b51b}
+
+ .rel-guide{background:linear-gradient(155deg,#eff9f6 0%,#f6f8ff 85%);border:1px solid #d5e9e6;border-radius:22px;padding:clamp(18px,3vw,28px);margin:0 0 23px}
+ .rel-guide h2{font-size:clamp(21px,3vw,27px);margin:0 0 8px;letter-spacing:-.5px;color:#283b6d}
+ .rel-guide .rel-lead{margin:4px 0 16px;color:#50617c;font-size:15px;line-height:1.55}
+ .rel-story{background:white;border-radius:17px;border:1px solid #e0e9f3;padding:17px;margin:14px 0}
+ .rel-story-title{font-size:15px;font-weight:900;color:#354a9b;margin:0 0 10px}
+ .rel-counters{display:flex;gap:13px;flex-wrap:wrap}
+ .rel-counter{flex:1 1 150px;background:#f8faff;border:1px solid #e4e9f5;border-radius:13px;padding:13px}
+ .rel-counter strong{font-size:14px;display:block;margin-bottom:9px}
+ .rel-dots{display:grid;grid-template-columns:repeat(6,23px);gap:6px}
+ .rel-dot{width:23px;height:23px;border-radius:50%;background:#d75668;box-shadow:inset 0 -3px #00000017}
+ .rel-dot.blue{background:#4b74dc}
+ .rel-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .rel-card{background:#fff;border:1px solid #dce7f4;border-radius:15px;padding:15px}
+ .rel-card h3{margin:0 0 6px;font-size:14px;color:#3d5077}
+ .rel-card .rel-result{font-weight:900;font-size:clamp(20px,2.7vw,27px);color:#3855b4;line-height:1.3;margin-bottom:8px}
+ .rel-card p{margin:0;font-size:13px;color:#596783;line-height:1.45}
+ .rel-compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:15px;border-radius:15px;border:1px solid #d1def7;background:#fff;margin-top:13px}
+ .rel-compare .side{text-align:center;min-width:0}
+ .rel-compare .side b{display:block;font-size:clamp(18px,3vw,27px);color:#3b57bb}
+ .rel-compare .side span{font-size:12px;color:#6a7691}
+ .rel-switch{font-size:22px;color:#d46e74;font-weight:900}
+ .rel-connection{background:#ecf3ff;border:1px solid #d9e5fa;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:#485a82;margin-top:13px}
+ .rel-connection b{color:#2449b4}
+ .rel-howto{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}
+ .rel-howto span{background:white;border:1px solid #dde5f4;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:800;color:#53637f}
+ .rel-guide .rel-card-key{display:inline-block;background:#d9f2e9;color:#178a6e;font-weight:900;padding:5px 10px;border-radius:8px;margin-bottom:10px;font-size:12px}
+ @media(max-width:670px){.rel-cards{grid-template-columns:1fr}.rel-card{padding:13px 15px}.rel-dots{grid-template-columns:repeat(6,20px);gap:5px}.rel-dot{width:20px;height:20px}.rel-compare{gap:5px}.rel-switch{font-size:18px}.rel-guide{border-radius:18px}.rel-counter{flex:1 1 128px}}
  .rel-illustration{border:1px solid #dce8f4;border-radius:15px;padding:13px;background:#fff}
  .rel-illustration svg{max-width:450px;width:100%;display:block;margin:auto;height:auto}
  .rel-unit-row{display:flex;gap:4px;margin:8px 0}
@@ -178,7 +206,7 @@
    const pairs=[[12,4],[4,12],[6,8],[8,4]];const [a,b]=pairs[demo.relationPair||0];
    const cap=Math.max(a,b),wf=n=>Math.max(7,Math.round(n/cap*100));
    const meaning=a>b?`Первое число ${a} больше второго ${b}. Делим ${a} : ${b} = ${fmt(a/b)} — первое в ${fmt(a/b)} раза больше второго.`:`Первое число ${a} меньше второго ${b}. Отношение ${a}/${b} показывает, какую часть от ${b} составляет ${a}.`;
-   return `<div class="rel-viz"><div class="demo-label">Выбери сравнение: числа меняют местами — ответ становится обратным</div><div class="rel-tabs">${pairs.map(([x,y],j)=>`<button class="rel-tab" type="button" data-relation-pair="${j}" aria-pressed="${j===(demo.relationPair||0)}">${x} : ${y}</button>`).join('')}</div><div class="rel-bars"><div class="rel-barline"><span>Первое a = ${a}</span><div class="rel-track"><div class="rel-fill" style="width:${wf(a)}%">${a}</div></div></div><div class="rel-barline"><span>Второе b = ${b}<small style="display:block;font-size:10px">БАЗА = 100%</small></span><div class="rel-track"><div class="rel-fill" style="width:${wf(b)}%">${b}</div></div></div></div><div class="rel-formula">${a} : ${b} = ${fmt(a/b)}${a<b?` = ${ratioText(a,b).replace(':','/')}`:''}</div><div class="rel-explain">${meaning}</div><div class="rel-step-grid"><div class="rel-step"><b>${a} : ${b} = ${fmt(a/b)}</b>Первое сравниваем со вторым</div><div class="rel-step"><b>${b} : ${a} = ${fmt(b/a)}</b>Обратное: меняем вопрос и числа местами</div><div class="rel-step"><b>${fmt(a/b)} × ${fmt(b/a)} = 1</b>У обратных отношений произведение равно единице</div></div></div>`;
+   return `<div class="rel-viz"><div class="demo-label">Выбери сравнение: числа меняют местами — ответ становится обратным</div><div class="rel-tabs">${pairs.map(([x,y],j)=>`<button class="rel-tab" type="button" data-relation-pair="${j}" aria-pressed="${j===(demo.relationPair||0)}">${x} : ${y}</button>`).join('')}</div><div class="rel-bars"><div class="rel-barline"><span>Первое a = ${a}</span><div class="rel-track"><div class="rel-fill" style="width:${wf(a)}%">${a}</div></div></div><div class="rel-barline"><span>Второе b = ${b}<small style="display:block;font-size:10px">БАЗА = 100%</small></span><div class="rel-track"><div class="rel-fill" style="width:${wf(b)}%">${b}</div></div></div></div><div class="rel-formula">${a} : ${b} = ${fmt(a/b)}${a<b?` = ${ratioText(a,b).replace(':','/')}`:''}</div><div class="rel-explain">${meaning}</div><div class="rel-step-grid"><div class="rel-step"><b>${a} : ${b} = ${fmt(a/b)}</b>Первое сравниваем со вторым</div><div class="rel-step"><b>${b} : ${a} = ${fmt(b/a)}</b>Обратное: меняем вопрос и числа местами</div><div class="rel-step"><b>(${a}/${b}) × (${b}/${a}) = 1</b>У обратных отношений произведение равно единице</div></div></div>`;
   }
   const examples=[
    {label:'Сокращение',headline:'18 : 24 = 3 : 4',steps:['Исходное отношение: 18 : 24','Оба числа делим на 6','Получаем равное отношение 3 : 4'],why:'Когда делим или умножаем оба члена на одно ненулевое число, значение отношения не меняется.'},
@@ -327,6 +355,55 @@
    if(pct>=50)return {...original,title:'Исследователь математики',desc:'Ты прошёл сводный тест двух разделов. Продолжай закрепление.'};
   }
   return original;
+ };
+
+ // Мотивация каждого нового эталона: смысл до формулы, пример до теста.
+ function relationGuide(i){
+  if(i===8){
+   const dot=(n,color)=>Array.from({length:n},()=>'<i class="rel-dot '+(color==='blue'?'blue':'')+'"></i>').join('');
+   return `<section class="rel-guide" aria-label="Зачем нужны отношения">
+    <span class="rel-card-key">НОВОЕ ПОНЯТИЕ · СНАЧАЛА СМЫСЛ</span>
+    <h2>Отношение — способ сравнить два количества</h2>
+    <p class="rel-lead">Ты уже знаешь проценты. Мы раньше спрашивали: «Какая часть целого?» Теперь научимся сравнивать <b>любые два числа</b>, а затем выражать сравнение в процентах.</p>
+    <div class="rel-story"><div class="rel-story-title">На столе 12 красных и 4 синих фишки. Всего 16.</div>
+     <div class="rel-counters">
+      <div class="rel-counter"><strong>Красные — 12</strong><div class="rel-dots" aria-label="12 красных фишек">${dot(12,'red')}</div></div>
+      <div class="rel-counter"><strong>Синие — 4</strong><div class="rel-dots" aria-label="4 синие фишки">${dot(4,'blue')}</div></div>
+     </div></div>
+    <div class="rel-cards">
+      <div class="rel-card"><h3>1 · Во сколько раз больше красных?</h3><div class="rel-result">12 : 4 = 3</div><p>Красных в <b>3 раза больше</b>, чем синих. Первым ставим то, что сравниваем.</p></div>
+      <div class="rel-card"><h3>2 · Какую часть красных составляют синие?</h3><div class="rel-result">4 : 12 = 1/3</div><p>Синих <b>треть</b> от числа красных. Если поменять числа местами, ответ станет обратным.</p></div>
+      <div class="rel-card"><h3>3 · Сколько процентов фишек — синие?</h3><div class="rel-result">4 : 16 = 25%</div><p>Здесь сравниваем с <b>общим количеством</b> (16), а не только с красными (12). 4/16 = 0,25 = 25%.</p></div>
+    </div>
+    <div class="rel-compare" aria-label="Прямое и обратное отношения">
+     <div class="side"><b>12 : 4 = 3</b><span>красных к синим</span></div><div class="rel-switch">⇄</div>
+     <div class="side"><b>4 : 12 = 1/3</b><span>синих к красным</span></div>
+    </div>
+    <div class="rel-connection"><b>Что такое обратное отношение?</b> Меняем числа местами: 12/4 и 4/12. Их произведение равно 1. При равных числах, например 8 : 8 = 1, отношение совпадает со своим обратным — поэтому для первого знакомства лучше брать <b>разные числа</b>.</div>
+    <div class="rel-howto"><span>1. Выбери, что с чем сравниваем</span><span>2. Поставь числа по порядку</span><span>3. Раздели первое на второе</span><span>4. Для процентов умножь на 100%</span></div>
+   </section>`;
+  }
+  return `<section class="rel-guide" aria-label="Зачем преобразовывать отношения">
+   <span class="rel-card-key">ПРЕОБРАЗОВАНИЕ · ЗАЧЕМ ЭТО НУЖНО</span>
+   <h2>Отношения помогают считать проще и искать неизвестное</h2>
+   <p class="rel-lead">Мы уже умеем сравнивать два числа делением. А теперь научимся записывать <b>то же сравнение более удобными числами</b> и проверять, равны ли два отношения.</p>
+   <div class="rel-cards">
+    <div class="rel-card"><h3>1 · Зачем сокращать?</h3><div class="rel-result">12 : 8 = 3 : 2</div><p>12 красных и 8 синих фишек дают ту же пропорцию цветов, что 3 красных и 2 синих. <b>Смысл сравнения не изменился.</b></p></div>
+    <div class="rel-card"><h3>2 · Зачем умножать накрест?</h3><div class="rel-result">3/2 = 12/8</div><p>Проверяем: 3 × 8 = 2 × 12 = 24. Правило нужно, чтобы <b>проверять равенство</b> и находить неизвестное число.</p></div>
+    <div class="rel-card"><h3>3 · Зачем переводить единицы?</h3><div class="rel-result">2 м : 50 см = 4</div><p>Сначала 2 м = 200 см. А 180 км : 3 ч = <b>60 км/ч</b> — новая величина, скорость. Это тоже отношение.</p></div>
+   </div>
+   <div class="rel-connection"><b>Пример с неизвестным:</b> 3 : 2 = x : 8. Если отношение такое же, число 3 умножаем на 4 (так как 2 × 4 = 8). Получаем <b>x = 12</b>. Проверка: 3 × 8 = 2 × 12.</div>
+   <div class="rel-howto"><span>1. Убедись, что сравниваешь нужные величины</span><span>2. Если единицы одинаковые — приведи их к одной</span><span>3. Сократи или проверь накрест</span><span>4. Проверь ответ делением</span></div>
+  </section>`;
+ }
+ const previousRenderLesson=renderLesson;
+ renderLesson=function(level){
+  const html=previousRenderLesson(level);
+  if(level<8)return html;
+  const marker='<section class="theory-block">';
+  const position=html.indexOf(marker);
+  if(position<0)return html;
+  return html.slice(0,position)+relationGuide(level)+html.slice(position);
  };
  const oldResult=renderResults;
  renderResults=function(){
