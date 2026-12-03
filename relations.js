@@ -356,6 +356,180 @@
   saved.recentPractice=[...(saved.recentPractice||[]),...fresh].slice(-240);
   persist();
  };
+
+ function detailedPracticeSolution(q){
+ if(!q||q.kind!=='practice')return q?.solution||[];
+ const v=q.visual||{},a=v.a,b=v.b,p=v.p,n=v.n,r=q.correctValue;
+ const pctText=p===undefined?'':fmt(p);
+ const answer=q.correctText;
+ const res=(...steps)=>steps;
+ const mk=(x)=>fmt(round(x,4));
+ if(v.type==='grid'){
+  return res(`Целое — 100 клеток, то есть 100%.`,
+    `Закрашено ${v.count} из 100: это дробь ${v.count}/100.`,
+    `Один процент — одна сотая: 1% = 1/100.`,
+    `${v.count}/100 — это ${v.count} сотых = ${fmt(v.count/100)}, то есть ${v.count}%.`,
+    `Проверка: у нас ровно ${v.count} выделенных клеток из ста. Ответ: ${answer}.`);
+ }
+ if(v.type==='gridEmpty'){
+  return res(`Вся сетка содержит 100 клеток, поэтому 100% — все 100 клеток.`,
+    `На один процент приходится одна клетка: 100 : 100 = 1.`,
+    `Для ${fmt(r)}% нужны ${fmt(r)} таких сотых — ${fmt(r)} клеток.`,
+    `Проверка: ${fmt(r)} закрашенных клеток из 100 равны ${fmt(r)}%.`);
+ }
+ if(v.type==='fraction'){
+  return res(`Целое принято за 100%.`, `Половина — одна из двух одинаковых частей: 1/2.`,
+    `Чтобы получить дробь со знаменателем 100, умножаем числитель и знаменатель на 50: 1/2 = 50/100.`,
+    `50/100 — это 50 сотых, или 0,5; значит, половина — 50%.`);
+ }
+ if(v.type==='convert'){
+  if(q.unit==='%'){
+   const original=round(r/100,4);
+   return res(`Целая единица — 100%. А 1% — 1/100 = 0,01.`,
+    `Нужно узнать, сколько сотых содержится в числе ${fmt(original)}.`,
+    `Умножаем на 100: ${fmt(original)} × 100 = ${fmt(r)}.`,
+    `Число ${fmt(r)} показывает количество процентов. Записываем ${fmt(r)}%.`,
+    `Проверка обратным действием: ${fmt(r)}% = ${fmt(r)} : 100 = ${fmt(original)}.`);
+  }
+  return res(`Знак % означает «из ста»: 1% = 1/100.`,
+    `${pctText}% = ${pctText}/100.`,
+    `Делим ${pctText} на 100 (запятую сдвигаем на две позиции влево).`,
+    `${pctText} : 100 = ${fmt(r)}. Получили обычное число без знака %.`,
+    `Проверка: ${fmt(r)} × 100 = ${pctText}%.`);
+ }
+ if(v.type==='findPart'){
+  const one=round(a/100,4),part=round(a*p/100,4);
+  return res(`За 100% принимаем известное целое — ${fmt(a)}.`,
+    `Один процент — сотая часть целого: ${fmt(a)} : 100 = ${fmt(one)}.`,
+    `Нужно ${pctText}% — ${pctText} таких сотых.`,
+    `Умножаем: ${fmt(one)} × ${pctText} = ${fmt(part)}.`,
+    `Другой способ: ${pctText}% = ${fmt(p/100)}; тогда ${fmt(a)} × ${fmt(p/100)} = ${fmt(part)}.`,
+    `Ответ: ${answer}.`);
+ }
+ if(v.type==='findWhole'){
+  const whole=round(b/(p/100),4);
+  return res(`Известна только часть: ${fmt(b)}. Она составляет ${pctText}% целого.`,
+    `Процент переводим в обычное число: ${pctText}% = ${pctText}/100 = ${fmt(p/100)}.`,
+    `Искомое целое — это 100%. Чтобы его найти, делим известную часть на её долю.`,
+    `${fmt(b)} : ${fmt(p/100)} = ${fmt(whole)}.`,
+    `Проверка: ${fmt(whole)} × ${pctText} : 100 = ${fmt(b)}. Ответ: ${answer}.`);
+ }
+ if(v.type==='ratio'){
+  const value=round(b/a,4);
+  return res(`Вопрос спрашивает, какой процент от ${fmt(a)} составляет ${fmt(b)}. За 100% берём ${fmt(a)}.`,
+   `Составляем отношение в нужном порядке: ${fmt(b)} : ${fmt(a)} = ${fmt(b)}/${fmt(a)}.`,
+   `Процент — это сотая часть. Чтобы представить отношение в процентах, умножаем частное на 100%.`,
+   `${fmt(b)} : ${fmt(a)} × 100% = ${fmt(r)}%.`,
+   `Проверка: ${fmt(a)} × ${fmt(r)} : 100 = ${fmt(b)}. Ответ: ${answer}.`);
+ }
+ if(v.type==='simple'){
+  const change=round(a*p/100,4);
+  const totalChange=round(change*n,4);
+  const isIncrease=q.prompt.includes('Сколько всего прибавится');
+  return res(`Это простые проценты: в каждом из ${n} шагов за 100% принимаем первоначальное число ${fmt(a)}.`,
+   `${pctText}% = ${pctText}/100 = ${fmt(p/100)}.`,
+   `За один шаг изменение равно ${fmt(a)} × ${fmt(pctText)} : 100 = ${fmt(change)}.`,
+   `За ${n} шагов изменение одинаковое: ${fmt(change)} × ${n} = ${fmt(totalChange)}.`,
+   isIncrease?`Здесь спрашивают именно общую прибавку, поэтому ответ — ${fmt(totalChange)} (не конечное число).`:
+      `Конечное число: ${fmt(a)} ${v.sign>0?'+':'−'} ${fmt(totalChange)} = ${fmt(r)}.`,
+   `При простых процентах не пересчитываем процент от нового значения. Ответ: ${answer}.`);
+ }
+ if(v.type==='compound'){
+  const factor=1+(v.sign>0?1:-1)*p/100;
+  const specialDifference=q.prompt.includes('На сколько результат СЛОЖНОГО роста больше ПРОСТОГО');
+  const secondAmount=q.prompt.includes('именно на ВТОРОМ шаге');
+  const x=[a];for(let j=1;j<=n;j++)x.push(round(a*Math.pow(factor,j),2));
+  if(specialDifference){
+   const s=round(a*(1+p*n/100),2);
+   const c=round(a*Math.pow(1+p/100,n),2);
+   return res(`Сравниваем два способа изменения: простой (каждый шаг от исходного) и сложный (каждый шаг от текущего).`,
+     `Одна простая прибавка: ${fmt(a)} × ${pctText} : 100 = ${fmt(round(a*p/100,4))}.`,
+     `За ${n} шагов простой рост даёт ${fmt(a)} × (1 + ${pctText} × ${n}/100) = ${fmt(s)}.`,
+     `При сложном росте каждый раз умножаем текущую сумму на ${fmt(1+p/100)}.`,
+     `Сложный итог: ${x.map(fmt).join(' → ')} = ${fmt(c)}.`,
+     `Разность: ${fmt(c)} − ${fmt(s)} = ${fmt(r)}. Ответ: ${answer}.`);
+  }
+  if(secondAmount){
+   const first=round(a*(1+p/100),2);
+   const add=round(first*p/100,2);
+   return res(`Вначале 100% — это ${fmt(a)}. Начисляем ${pctText}% от этой суммы.`,
+     `Первая прибавка: ${fmt(a)} × ${pctText} : 100 = ${fmt(round(a*p/100,4))}.`,
+     `После первого шага получилось ${fmt(a)} + ${fmt(round(a*p/100,4))} = ${fmt(first)}.`,
+     `На втором шаге 100% — уже ${fmt(first)}, поэтому берём ${pctText}% именно от него.`,
+     `${fmt(first)} × ${pctText} : 100 = ${fmt(add)}. Спрашивали прибавку второго шага, а не окончательную сумму.`);
+  }
+  return res(`Это сложные проценты: в каждом шаге процент берём от текущего значения, а не от первого.`,
+   `Записываем ${pctText}% как ${pctText}/100 = ${fmt(p/100)}.`,
+   `Коэффициент одного шага: 1 ${v.sign>0?'+':'−'} ${fmt(p/100)} = ${fmt(factor)}.`,
+   `Меняем значение последовательно: ${x.map(fmt).join(' → ')}.`,
+   `То же можно посчитать так: ${fmt(a)} × ${fmt(factor)}^${n} = ${fmt(r)}.`,
+   `Проверка смыслом: при ${v.sign>0?'росте результат больше исходного':'уменьшении результат меньше исходного'}. Ответ: ${answer}.`);
+ }
+ if(v.type==='relation'){
+  const first=fmt(a),second=fmt(b);
+  const gg=gcd(a,b),sn=round(a/gg,4),sd=round(b/gg,4);
+  if(q.unit==='%'){
+    return res(`Определяем основу сравнения: в этой задаче за 100% принято число ${second}.`,
+     `Первое число ${first} сравниваем со вторым ${second}: ${first}/${second}.`,
+     `Делим оба числа на общий делитель ${gg}: получаем дробь ${fmt(sn)}/${fmt(sd)}.`,
+     `Умножаем частное на 100%: (${first} : ${second}) × 100% = ${answer}.`,
+     `Ответ обозначает процентное отношение первого числа ко второму.`);
+  }
+  if(q.prompt.includes('обратно')){
+   return res(`Исходное отношение обозначает деление первого числа на второе.`,
+      `Чтобы получить обратное отношение, меняем числа местами: ${first} : ${second} → ${second} : ${first}.`,
+      `В дробях это выглядит так: ${first}/${second} → ${second}/${first}.`,
+      `Проверка: (${first}/${second}) × (${second}/${first}) = 1.`,
+      `Ответ: ${answer}.`);
+  }
+  if(q.correctText.includes('/')||q.prompt.includes('часть')){
+   return res(`Сначала определяем, что считаем частью, а что целым.`,
+     `Делим сравниваемое число на основу: ${first} : ${second} = ${first}/${second}.`,
+     `Сокращаем числитель и знаменатель на ${gg}: ${fmt(sn)}/${fmt(sd)}.`,
+     `Доля показывает часть целого. Если перевести её в проценты, получим ${fmt(round(a/b*100,4))}%.`,
+     `Ответ на вопрос в виде доли: ${answer}.`);
+  }
+  return res(`Отношение чисел — это результат деления первого числа на второе.`,
+    `Записываем числа в порядке вопроса: ${first} : ${second}.`,
+    `Вычисляем деление и получаем ${answer}.`,
+    `Если поменять местами числа, получится обратное отношение ${second} : ${first}.`,
+    `Проверка: первое число восстанавливается умножением второго на полученный результат (если речь о кратности).`);
+ }
+ if(v.type==='cross'){
+   const l=a*v.d,rr=b*v.c;
+   return res(`Равенство отношений означает a/b = c/d (знаменатели не равны нулю).`,
+      `По перекрёстному правилу должно выполняться a × d = b × c.`,
+      `Подставляем числа: ${fmt(a)} × ${fmt(v.d)} = ${fmt(b)} × ${fmt(v.c)}.`,
+      `Считаем произведения: ${fmt(l)} = ${fmt(rr)}.`,
+      `Значит, пропорция проверена. Искомое число в условии — ${answer}.`);
+ }
+ if(v.type==='units'){
+  return res(`Сравниваются две длины. Их нужно выразить в одной единице измерения.`,
+    `В задаче первая длина ${fmt(a)} см, вторая ${fmt(b)} см.`,
+    `Записываем отношение первой ко второй: ${fmt(a)} : ${fmt(b)}.`,
+    `Делим числа: ${fmt(a)} : ${fmt(b)} = ${answer}.`,
+    `Единицы см сокращаются, в ответе остаётся число, показывающее кратность.`);
+ }
+ if(v.type==='unitRatio'){
+  return res(`Здесь сравниваются разные величины, и их отношение даёт величину с новой единицей измерения.`,
+    `В числителе ${fmt(a)} (${v.label==='км/ч'?'километров':'рублей'}), в знаменателе ${fmt(b)} (${v.label==='км/ч'?'часов':'штук'}).`,
+    `Вычисляем частное: ${fmt(a)} : ${fmt(b)} = ${fmt(r)}.`,
+    `Сохраняем единицу новой величины: ${answer}.`,
+    `Проверка: ${fmt(r)} × ${fmt(b)} = ${fmt(a)}.`);
+ }
+ return q.solution?.length>=4?q.solution:[...(q.solution||[]),"Определи, что именно принято за 100% или за основу сравнения.","Проверь ответ обратным действием."];
+}
+ const oldDistinctQuestion=newDistinctQuestion;
+ newDistinctQuestion=function(topic,seen){
+  const q=oldDistinctQuestion(topic,seen);
+  if(q.kind==='practice')q.solution=detailedPracticeSolution(q);
+  return q;
+ };
+ // Если до обновления пользователь начал тест, делаем его объяснения столь же подробными.
+ if(session&&Array.isArray(session.questions)){
+  session.questions.forEach(q=>{if(q.kind==='practice')q.solution=detailedPracticeSolution(q);});
+  saveActive();
+ }
  const oldMakeFinalQuestions=makeFinalQuestions;
  let finalScope=localStorage.getItem('percent_lab_scope')||'all';
  makeFinalQuestions=function(length){
