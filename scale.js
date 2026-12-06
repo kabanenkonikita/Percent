@@ -57,7 +57,7 @@ lessonVisual=function(i){
 const oldMini=renderMiniVisual;
 renderMiniVisual=function(q){
  if(q.visual?.type!=='mapScale')return oldMini(q);
- return `<div class="scale-diagram"><p style="font-size:13px">Сначала переведи расстояния в одинаковые единицы. Затем реши, что нужно найти: расстояние на плане, в жизни или знаменатель масштаба.</p></div>`;
+ return `<div class="scale-diagram"><p style="font-size:13px">Подумай: что больше — расстояние на плане или в действительности? Переведи обе длины в сантиметры. Если нужна помощь, нажми «Подсказка».</p></div>`;
 };
 const prevGenerate=generate;
 generate=function(i){
