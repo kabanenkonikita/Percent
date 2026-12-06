@@ -611,17 +611,63 @@
   const done=saved.levels.filter(x=>x.attempts).length;
   return {done,pct:Math.round(done/TOPICS.length*100),solved:saved.totalQuestions};
  };
+ const MENU_CHAPTERS=[
+  {key:'percents',title:'Проценты',from:0,to:8,symbol:'%'},
+  {key:'relations',title:'Отношения',from:8,to:10,symbol:'⇄'}
+ ];
+ const MENU_STATE_KEY='mathlab_menu_chapters_v1';
+ const HOME_STATE_KEY='mathlab_home_chapters_v1';
+ function readOpenState(key){
+  try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}
+ }
+ const menuOpenState=readOpenState(MENU_STATE_KEY);
+ const homeOpenState=readOpenState(HOME_STATE_KEY);
+ function saveOpenState(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch{}}
+ function attachChapters(nav,surface){
+  nav.querySelectorAll('.nav-separator').forEach(el=>el.remove());
+  const all=[...nav.querySelectorAll('button[data-action="lesson"][data-level]')];
+  const active=view.screen==='lesson'?view.level:view.screen==='quiz'&&session?.type==='level'?session.level:-1;
+  for(const g of MENU_CHAPTERS){
+   const items=all.filter(el=>{const n=Number(el.dataset.level);return n>=g.from&&n<g.to;});
+   if(!items.length)continue;
+   const done=items.filter(el=>saved.levels[Number(el.dataset.level)]?.attempts>0).length;
+   const expanded=typeof menuOpenState[g.key]==='boolean'?menuOpenState[g.key]:(active>=g.from&&active<g.to);
+   const id='topic-list-'+surface+'-'+g.key;
+   const section=document.createElement('section');section.className='learning-chapter'+(expanded?' expanded':'');
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='chapter-toggle';
+   toggle.dataset.chapterToggle=g.key;
+   toggle.setAttribute('aria-expanded',String(expanded));
+   toggle.setAttribute('aria-controls',id);
+   toggle.innerHTML=`<span class="chapter-symbol" aria-hidden="true">${g.symbol}</span><span class="chapter-name">${g.title}<small>${done} из ${items.length} пройдено</small></span><span class="chapter-chevron" aria-hidden="true">⌄</span>`;
+   const panel=document.createElement('div');panel.id=id;panel.className='chapter-items';panel.hidden=!expanded;
+   items[0].before(section);section.append(toggle,panel);items.forEach(item=>panel.appendChild(item));
+  }
+ }
  const oldRender=render;
  render=function(){
   oldRender();
-  // В навигации разделы выделены отдельно.
-  for(const nav of document.querySelectorAll('.aside .nav-list,.mobile-drawer .drawer-scroll')){
-   const el=nav.querySelector('[data-action="lesson"][data-level="8"]');
-   if(el)el.insertAdjacentHTML('beforebegin','<div class="nav-separator">РАЗДЕЛ 2 · ОТНОШЕНИЯ</div>');
-   const first=nav.querySelector('[data-action="lesson"][data-level="0"]');
-   if(first)first.insertAdjacentHTML('beforebegin','<div class="nav-separator">РАЗДЕЛ 1 · ПРОЦЕНТЫ</div>');
-  }
+  const desktop=document.querySelector('.aside .nav-list');
+  const mobile=document.querySelector('.mobile-drawer .drawer-scroll');
+  if(desktop)attachChapters(desktop,'desktop');
+  if(mobile)attachChapters(mobile,'mobile');
+  document.querySelectorAll('details.group-intro[data-home-group]').forEach(d=>{d.open=Boolean(homeOpenState[d.dataset.homeGroup]);});
  };
+ document.addEventListener('click',event=>{
+  const toggle=event.target.closest('[data-chapter-toggle]');if(!toggle)return;
+  const panel=document.getElementById(toggle.getAttribute('aria-controls'));if(!panel)return;
+  const expanded=toggle.getAttribute('aria-expanded')!=='true';
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.closest('.learning-chapter')?.classList.toggle('expanded',expanded);
+  panel.hidden=!expanded;
+  menuOpenState[toggle.dataset.chapterToggle]=expanded;
+  saveOpenState(MENU_STATE_KEY,menuOpenState);
+ });
+ document.addEventListener('toggle',event=>{
+  const details=event.target;
+  if(!(details instanceof HTMLDetailsElement)||!details.isConnected||!details.matches('details.group-intro[data-home-group]'))return;
+  homeOpenState[details.dataset.homeGroup]=details.open;
+  saveOpenState(HOME_STATE_KEY,homeOpenState);
+ },true);
  function levelTile(t,i){
   const done=saved.levels[i].attempts>0;
   return `<button class="topic-card" data-action="lesson" data-level="${i}"><div class="card-top"><span class="step-icon ${done?'green':''}">${done?'✓':esc(t.icon)}</span><span class="pill">${i<8?'§ 2':'§ 3'}</span></div><h3>${i<8?i+1:i-7}. ${esc(t.title)}</h3><p>${esc(t.short)}</p><div class="card-bottom"><span>${done?`Лучший: ${saved.levels[i].best}/10`:'Схема · теория · 10 вопросов →'}</span><span class="minibar"><span style="width:${saved.levels[i].best*10}%"></span></span></div></button>`;
