@@ -237,6 +237,18 @@
  .chapter-toggle[aria-expanded="true"] .chapter-chevron{transform:rotate(180deg)}
  .chapter-items{padding:7px 0 6px 9px;border-left:2px solid #dce5fc;margin:4px 0 0 17px}
  .chapter-items[hidden]{display:none!important}
+ .learning-chapter{margin:5px 0}
+ .chapter-toggle{min-height:53px;padding:8px 10px}
+ .chapter-symbol{width:32px;height:32px;font-size:18px}
+ .chapter-name{font-size:14px}
+ .chapter-name small{font-size:10px;margin-top:3px}
+ .chapter-items{margin-top:3px;padding-top:4px;padding-bottom:4px}
+ .chapter-final{margin-top:8px!important;background:#e9f6f1!important;color:#137960!important;border:1px solid #c6eadd!important}
+ .chapter-final:hover{background:#d9f0e6!important}
+ .chapter-final .n{background:#d4efe3!important;color:#147c65!important}
+ .chapter-final .nav-copy small{color:#4b897a!important}
+ .drawer-scroll .learning-chapter{margin:5px 0!important}
+ .drawer-scroll .chapter-toggle{min-height:56px}
  .chapter-items .nav-btn{min-height:47px}
  .drawer-scroll .chapter-items .nav-btn{min-height:52px}
  .group-intro summary.group-head{cursor:pointer;list-style:none;user-select:none;margin-bottom:0}
@@ -617,8 +629,8 @@
   {key:'scale',title:'Масштаб',from:10,to:11,symbol:'⌖'},
   {key:'proportions',title:'Пропорции',from:11,to:15,symbol:'='}
  ];
- const MENU_STATE_KEY='mathlab_menu_chapters_v1';
- const HOME_STATE_KEY='mathlab_home_chapters_v1';
+ const MENU_STATE_KEY='mathlab_menu_chapters_v2';
+ const HOME_STATE_KEY='mathlab_home_chapters_v2';
  function readOpenState(key){
   try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}
  }
@@ -633,16 +645,27 @@
    const items=all.filter(el=>{const n=Number(el.dataset.level);return n>=g.from&&n<g.to;});
    if(!items.length)continue;
    const done=items.filter(el=>saved.levels[Number(el.dataset.level)]?.attempts>0).length;
-   const expanded=typeof menuOpenState[g.key]==='boolean'?menuOpenState[g.key]:(active>=g.from&&active<g.to);
+   // Меню при первом открытии компактное: все четыре группы свёрнуты.
+   const expanded=menuOpenState[g.key]===true;
    const id='topic-list-'+surface+'-'+g.key;
    const section=document.createElement('section');section.className='learning-chapter'+(expanded?' expanded':'');
    const toggle=document.createElement('button');toggle.type='button';toggle.className='chapter-toggle';
    toggle.dataset.chapterToggle=g.key;
    toggle.setAttribute('aria-expanded',String(expanded));
    toggle.setAttribute('aria-controls',id);
-   toggle.innerHTML=`<span class="chapter-symbol" aria-hidden="true">${g.symbol}</span><span class="chapter-name">${g.title}<small>${done} из ${items.length} пройдено</small></span><span class="chapter-chevron" aria-hidden="true">⌄</span>`;
+   toggle.innerHTML=`<span class="chapter-symbol" aria-hidden="true">${g.symbol}</span><span class="chapter-name">${g.title}<small>${done} из ${items.length} пройдено · ${items.length} ${items.length===1?'уровень':items.length<5?'уровня':'уровней'}</small></span><span class="chapter-chevron" aria-hidden="true">⌄</span>`;
    const panel=document.createElement('div');panel.id=id;panel.className='chapter-items';panel.hidden=!expanded;
-   items[0].before(section);section.append(toggle,panel);items.forEach(item=>panel.appendChild(item));
+   items[0].before(section);
+   section.append(toggle,panel);
+   items.forEach(item=>panel.appendChild(item));
+   // Итоговое закрепление присутствует ВНУТРИ каждой группы в обоих меню.
+   const finalBtn=document.createElement('button');
+   finalBtn.type='button';
+   finalBtn.className='nav-btn chapter-final';
+   finalBtn.dataset.action='open-scope';
+   finalBtn.dataset.scope=g.key;
+   finalBtn.innerHTML='<span class="n" aria-hidden="true">★</span><span class="nav-copy">Итоговый тест по теме<small>Новые практические задачи</small></span>';
+   panel.appendChild(finalBtn);
   }
  }
  const oldRender=render;
@@ -656,12 +679,18 @@
  };
  document.addEventListener('click',event=>{
   const toggle=event.target.closest('[data-chapter-toggle]');if(!toggle)return;
-  const panel=document.getElementById(toggle.getAttribute('aria-controls'));if(!panel)return;
+  const chosen=toggle.dataset.chapterToggle;
   const expanded=toggle.getAttribute('aria-expanded')!=='true';
-  toggle.setAttribute('aria-expanded',String(expanded));
-  toggle.closest('.learning-chapter')?.classList.toggle('expanded',expanded);
-  panel.hidden=!expanded;
-  menuOpenState[toggle.dataset.chapterToggle]=expanded;
+  // Раскрываем только одну группу. Остальные остаются свёрнутыми:
+  // это одинаково работает в боковом и мобильном меню.
+  for(const group of MENU_CHAPTERS)menuOpenState[group.key]=expanded&&group.key===chosen;
+  for(const btn of document.querySelectorAll('[data-chapter-toggle]')){
+   const open=menuOpenState[btn.dataset.chapterToggle]===true;
+   btn.setAttribute('aria-expanded',String(open));
+   btn.closest('.learning-chapter')?.classList.toggle('expanded',open);
+   const panel=document.getElementById(btn.getAttribute('aria-controls'));
+   if(panel)panel.hidden=!open;
+  }
   saveOpenState(MENU_STATE_KEY,menuOpenState);
  });
  document.addEventListener('toggle',event=>{
