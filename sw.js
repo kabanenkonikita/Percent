@@ -1,5 +1,5 @@
 /* Offline PWA: GitHub Pages project path, no absolute URLs. */
-const CACHE_NAME='matematika-lab-v2026-12-03-detailed-percent-steps-v7';
+const CACHE_NAME='matematika-lab-v2026-12-06-chapter-accordions-v8';
 const FILES=['./','./index.html','./relations.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith('procenty-lab-') || key.startsWith('matematika-lab-')) && key!==CACHE_NAME).map(key=>caches.delete(key)))),self.clients.claim()]));});
