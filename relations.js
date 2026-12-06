@@ -576,7 +576,7 @@
  const oldMakeFinalQuestions=makeFinalQuestions;
  let finalScope=localStorage.getItem('percent_lab_scope')||'all';
  makeFinalQuestions=function(length){
-  const groups=finalScope==='percents'?[...Array(8).keys()]:finalScope==='relations'?[8,9]:[...TOPICS.keys()];
+  const groups=finalScope==='percents'?[...Array(8).keys()]:finalScope==='relations'?[8,9]:finalScope==='scale'?[10]:finalScope==='proportions'?[11,12,13,14]:[...TOPICS.keys()];
   const groupsOrder=[];let previous=null;
   while(groupsOrder.length<length){
    let cycle=shuffle(groups);
@@ -613,7 +613,9 @@
  };
  const MENU_CHAPTERS=[
   {key:'percents',title:'Проценты',from:0,to:8,symbol:'%'},
-  {key:'relations',title:'Отношения',from:8,to:10,symbol:'⇄'}
+  {key:'relations',title:'Отношения',from:8,to:10,symbol:'⇄'},
+  {key:'scale',title:'Масштаб',from:10,to:11,symbol:'⌖'},
+  {key:'proportions',title:'Пропорции',from:11,to:15,symbol:'='}
  ];
  const MENU_STATE_KEY='mathlab_menu_chapters_v1';
  const HOME_STATE_KEY='mathlab_home_chapters_v1';
@@ -675,13 +677,13 @@
  renderHome=function(){
   const pr=overall();const groupDone=(min,max)=>saved.levels.slice(min,max).filter(x=>x.attempts).length;
   return `${session&&!session.finished?`<div class="resume-banner"><div><strong>Можно продолжить тренировку</strong><span>Вопрос ${session.index+1} из ${session.questions.length}. Предыдущие ответы сохранены.</span></div><button class="btn btn-primary" data-action="resume">Продолжить →</button></div>`:''}
-  <div class="hero"><div><div class="hero-label">✦ Математика · 6 класс · от теории к практике</div><h1>Математика понятна,<br>когда видно почему.</h1><p>Два раздела: проценты и отношения. Сначала интерактивные схемы, потом разбор примеров, 10 вопросов и итоговое закрепление.</p><button class="btn" data-action="lesson" data-level="${Math.max(0,saved.levels.findIndex(x=>!x.attempts))}">Продолжить обучение →</button></div></div>
+  <div class="hero"><div><div class="hero-label">✦ Математика · 6 класс · от теории к практике</div><h1>Математика понятна,<br>когда видно почему.</h1><p>Четыре раздела: проценты, отношения, масштаб и пропорции. Сначала интерактивные схемы, потом разбор примеров, 10 вопросов и итоговое закрепление.</p><button class="btn" data-action="lesson" data-level="${Math.max(0,saved.levels.findIndex(x=>!x.attempts))}">Продолжить обучение →</button></div></div>
   <details class="group-intro" data-home-group="percents"><summary class="group-head"><div><span class="group-tag">РАЗДЕЛ 1 · ПРОЦЕНТЫ</span><h2>Проценты</h2><p>От одной сотой до сложного процентного роста. 8 уровней. <span class="group-open-hint">Нажми, чтобы раскрыть занятия</span></p></div><span class="group-stats">${groupDone(0,8)} из 8 изучено</span></summary><div class="topics-grid">${TOPICS.slice(0,8).map(levelTile).join('')}</div><div style="margin-top:16px"><button class="btn btn-secondary" type="button" data-action="open-scope" data-scope="percents">★ Итоговый тест по процентам</button></div></details>
   <details class="group-intro rel" data-home-group="relations"><summary class="group-head"><div><span class="group-tag">РАЗДЕЛ 2 · ОТНОШЕНИЯ</span><h2>Отношения</h2><p>Частное двух чисел, обратные отношения и задачи с величинами. <span class="group-open-hint">Нажми, чтобы раскрыть занятия</span></p></div><span class="group-stats">${groupDone(8,10)} из 2 изучено</span></summary><div class="topics-grid">${TOPICS.slice(8,10).map((t,i)=>levelTile(t,i+8)).join('')}</div><div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="open-scope" data-scope="relations">★ Итоговый тест по отношениям</button></div></details>
-  <div class="home-bottom"><div class="feature"><div class="label-purple">🏆 Общая контрольная</div><h3>Сводный тест по всем темам</h3><p>Вопросы из двух разделов вперемешку. В итоговых тестах только задачи, без теоретических вопросов.</p><button class="btn btn-primary" data-action="open-scope" data-scope="all">Проверить все темы →</button></div><div class="feature"><div class="label-purple">↻ Работа над ошибками</div><h3>Повторить то, что не получилось</h3><p>Ошибки показывают темы для повторения. На новую попытку формируются другие задачи.</p><button class="btn btn-secondary" data-action="review">Потренироваться →</button></div></div>`;
+  <div class="home-bottom"><div class="feature"><div class="label-purple">🏆 Общая контрольная</div><h3>Сводный тест по всем темам</h3><p>Вопросы из четырёх разделов вперемешку. В итоговых тестах только задачи, без теоретических вопросов.</p><button class="btn btn-primary" data-action="open-scope" data-scope="all">Проверить все темы →</button></div><div class="feature"><div class="label-purple">↻ Работа над ошибками</div><h3>Повторить то, что не получилось</h3><p>Ошибки показывают темы для повторения. На новую попытку формируются другие задачи.</p><button class="btn btn-secondary" data-action="review">Потренироваться →</button></div></div>`;
  };
  renderFinalLanding=function(){
-  const scopes=[{key:'percents',title:'Проценты',detail:'8 уровней · проценты'},{key:'relations',title:'Отношения',detail:'2 уровня · отношения'},{key:'all',title:'Оба раздела',detail:'10 уровней · общий зачёт'}];
+  const scopes=[{key:'percents',title:'Проценты',detail:'8 уровней'},{key:'relations',title:'Отношения',detail:'2 уровня'},{key:'scale',title:'Масштаб',detail:'1 уровень'},{key:'proportions',title:'Пропорции',detail:'4 уровня'},{key:'all',title:'Все темы',detail:'15 уровней · общий зачёт'}];
   const f=saved.finals.find(z=>z.scope===finalScope||(!z.scope&&finalScope==='percents'));
   return `<button class="back" data-action="home">← К разделам</button><div class="eyebrow">Итоговое закрепление</div><h1 class="lesson-title">Проверка знаний</h1><p class="lesson-lead">Выбери раздел. В каждой сессии только практические задачи, новые числа и ситуации. Ответы проверяются сразу.</p><div class="white-card" style="padding:23px"><h2 style="margin:0">Что проверяем?</h2><div class="rel-scope">${scopes.map(z=>`<button type="button" data-action="open-scope" data-scope="${z.key}" aria-pressed="${z.key===finalScope}">${z.title}<small style="display:block;font-size:11px;font-weight:550;margin-top:4px">${z.detail}</small></button>`).join('')}</div><h2 style="font-size:18px">Сколько задач решить?</h2><div class="final-lengths">${[16,24,40].map(n=>`<button class="length ${finalLength===n?'active':''}" data-action="length" data-value="${n}">${n} задач</button>`).join('')}</div><button class="btn btn-primary" data-action="start-final">Начать тест: ${finalLength} задач →</button>${f?`<p class="muted" style="margin-top:15px">Последний результат раздела: ${f.good} из ${f.total} (${Math.round(f.good/f.total*100)}%).</p>`:''}</div><p class="rel-note" style="margin-top:15px">В ходе теста можно вернуться к предыдущим вопросам. После завершения — награда и разбор ошибок.</p>`;
  };
@@ -778,7 +780,7 @@
  const previousRenderLesson=renderLesson;
  renderLesson=function(level){
   const html=previousRenderLesson(level);
-  if(level<8)return html;
+  if(level<8||level>9)return html;
   const marker='<section class="theory-block">';
   const position=html.indexOf(marker);
   if(position<0)return html;
@@ -790,6 +792,6 @@
   if(session?.type==='level'&&session.level===9)html=html.replace('К сложным процентам','Ещё раз тему');
   return html;
  };
- document.title='Математика.ЛАБ · проценты и отношения · 6 класс';
+ document.title='Математика.ЛАБ · математика 6 класса';
  render();
 })();
