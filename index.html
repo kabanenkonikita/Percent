@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="description" content="Интерактивный тренажёр по эталонам Петерсон для 6 класса: проценты, отношения, наглядные схемы, 10 уровней и итоговые тесты.">
+<meta name="description" content="Математика для 6 класса: проценты и отношения, наглядные схемы, понятные объяснения, тренировки и итоговые тесты.">
 <title>Математика.ЛАБ — проценты и отношения · 6 класс</title>
 <style>
 :root{--bg:#f5f7fc;--ink:#1f2948;--muted:#717c98;--blue:#4f61dc;--blue-dark:#3749bb;--sky:#dce5ff;--purple:#855bd9;--purple-lite:#f0eaff;--mint:#14a98e;--mint-lite:#e4f8f0;--red:#d85868;--red-lite:#fff0f1;--orange:#df8c36;--card:#fff;--border:#e5e9f5;--shadow:0 12px 36px rgba(33,49,110,.07);--radius:23px}
@@ -152,14 +152,14 @@ input,textarea{font-size:16px}
 'use strict';
 /* Полностью автономный тренажёр: вычисления, теория, генерация и сохранение работают без сервера. */
 const TOPICS=[
- {icon:'▦',title:'Что такое процент',short:'Сотая часть, 0%, 50%, 100%',subtitle:'Из ста равных частей — к пониманию целого.',origin:'Эталон 15'},
- {icon:'↔',title:'Перевод процентов',short:'Проценты ↔ число',subtitle:'Делим на 100 или умножаем на 100.',origin:'Эталон 15'},
- {icon:'◔',title:'Процент от числа',short:'Известны целое и процент',subtitle:'Находим часть от известного целого.',origin:'Эталон 16'},
- {icon:'◉',title:'Число по проценту',short:'Известны часть и процент',subtitle:'Восстанавливаем целое по его части.',origin:'Эталон 17'},
- {icon:'≋',title:'Процентное отношение',short:'Сколько процентов одно от другого',subtitle:'Сравниваем часть и целое в процентах.',origin:'Эталон 18'},
- {icon:'△',title:'Три типа задач',short:'Универсальная формула',subtitle:'Учимся выбирать способ, а не угадывать формулу.',origin:'Эталон 19'},
- {icon:'↗',title:'Простой процентный рост',short:'Рост и уменьшение от исходного',subtitle:'Каждый шаг считается от первоначального значения.',origin:'Эталон 20'},
- {icon:'⤴',title:'Сложный процентный рост',short:'Рост и уменьшение от нового',subtitle:'Каждый следующий шаг — от предыдущего результата.',origin:'Эталон 21'}
+ {icon:'▦',title:'Что такое процент',short:'Сотая часть, 0%, 50%, 100%',subtitle:'Из ста равных частей — к пониманию целого.',origin:'Раздел «Проценты»'},
+ {icon:'↔',title:'Перевод процентов',short:'Проценты ↔ число',subtitle:'Делим на 100 или умножаем на 100.',origin:'Раздел «Проценты»'},
+ {icon:'◔',title:'Процент от числа',short:'Известны целое и процент',subtitle:'Находим часть от известного целого.',origin:'Раздел «Проценты»'},
+ {icon:'◉',title:'Число по проценту',short:'Известны часть и процент',subtitle:'Восстанавливаем целое по его части.',origin:'Раздел «Проценты»'},
+ {icon:'≋',title:'Процентное отношение',short:'Сколько процентов одно от другого',subtitle:'Сравниваем часть и целое в процентах.',origin:'Раздел «Проценты»'},
+ {icon:'△',title:'Три типа задач',short:'Универсальная формула',subtitle:'Учимся выбирать способ, а не угадывать формулу.',origin:'Раздел «Проценты»'},
+ {icon:'↗',title:'Простой процентный рост',short:'Рост и уменьшение от исходного',subtitle:'Каждый шаг считается от первоначального значения.',origin:'Раздел «Проценты»'},
+ {icon:'⤴',title:'Сложный процентный рост',short:'Рост и уменьшение от нового',subtitle:'Каждый следующий шаг — от предыдущего результата.',origin:'Раздел «Проценты»'}
 ];
 const STORAGE_KEY='percent_peterson6_training_v3';
 const ACTIVE_KEY='percent_peterson6_active_v1';
@@ -206,7 +206,7 @@ const THEORY=[
   ['Какое равенство верно?','1% = 0,01',['1% = 0,1','1% = 1','1% = 100'],['1 : 100 = 0,01.']],
   ['Какое равенство верно?','125% = 1,25',['125% = 0,125','125% = 12,5','125% = 125'],['Процент может быть больше 100%.','125 : 100 = 1,25.']],
   ['Где правильно перевели число в проценты?','0,075 = 7,5%',['0,075 = 0,75%','0,075 = 75%','0,075 = 750%'],['0,075 × 100 = 7,5.']],
-  ['Как превратить p% в обычное число?','p : 100',['p × 100','100 : p','p + 100'],['По эталону: p% = p/100 = 0,01p.']]
+  ['Как превратить p% в обычное число?','p : 100',['p × 100','100 : p','p + 100'],['Порядок решения: p% = p/100 = 0,01p.']]
  ],
  [
   ['Как найти p% от числа a?','a × p : 100',['a : p × 100','p : a × 100','a + p'],['Сначала узнаём одну сотую: a : 100.','Затем берём p таких частей: a : 100 × p.']],
@@ -238,7 +238,7 @@ const THEORY=[
   ['Вопрос «30 — это 15% какого числа?» относится к типу…','Число по его проценту',['Процент от числа','Процентное отношение','Простой рост'],['Знаем b = 30 и p = 15, ищем целое a.']],
   ['Вопрос «Какой процент от числа 60 составляет число 18?» относится к типу…','Процентное отношение',['Процент от числа','Число по его проценту','Сложный рост'],['Знаем часть b и основу a, ищем p.']],
   ['Вопрос «Чему равны 15% от числа 200?» относится к типу…','Процент от числа',['Число по его проценту','Процентное отношение','Сложный рост'],['Знаем a и p, ищем b.']],
-  ['Что нужно сделать до подстановки в формулу?','Определить, что дано, а что требуется найти',['В любом случае сложить числа','Сразу умножить все числа на 100','Поменять проценты местами'],['По эталону: прочитать условие → выбрать тип задачи → формулу → подставить.']]
+  ['Что нужно сделать до подстановки в формулу?','Определить, что дано, а что требуется найти',['В любом случае сложить числа','Сразу умножить все числа на 100','Поменять проценты местами'],['Порядок решения: прочитать условие → выбрать тип задачи → формулу → подставить.']]
  ],
  [
   ['При простом росте проценты каждый шаг считают…','От первоначального значения',['От результата прошлого шага','От числа процентов','От нуля'],['Каждый шаг прибавляют или вычитают одинаковую часть исходного значения.']],
@@ -614,10 +614,10 @@ function render(){const progress=overall(),active=view.screen==='lesson'?view.le
   <button class="nav-btn ${view.screen==='final'?'active':''}" data-action="final"><span class="n">★</span><span class="nav-copy">Итоговая сессия<small>Задачи из всех тем</small></span></button>
   <button class="nav-btn" data-action="review"><span class="n">↻</span><span class="nav-copy">Работа над ошибками<small>Новые похожие задания</small></span></button>
   </nav><div class="aside-foot"><div class="foot-progress"><span>Пройдено уровней</span><span>${progress.done}/${TOPICS.length}</span></div><div class="bar-sm"><span style="width:${progress.pct}%"></span></div>${saved.finals.length?`<div class="sidebar-medal">🏅 ${finalAward(Math.round(saved.finals[0].good/saved.finals[0].total*100)).title}</div>`:''}<div style="margin-top:10px">Прогресс сохраняется в этом браузере.<div style="margin-top:9px"><button class="btn-link" data-action="reset" style="font-size:11px;color:#8f99ad">Сбросить результаты</button></div></div></div>
-  </aside><main class="main fade-in"><div class="topline"><span class="eyebrow">По эталонам Петерсон · § 2 и § 3</span><span class="top-meta"><span class="pill">${TOPICS.length} уровней</span><span class="pill active">${progress.done}/${TOPICS.length} изучено</span></span></div>${view.screen==='home'?renderHome():view.screen==='lesson'?renderLesson(view.level):view.screen==='final'?renderFinalLanding():view.screen==='quiz'?renderQuiz():renderResults()}</main>`;
+  </aside><main class="main fade-in"><div class="topline"><span class="eyebrow">Математика · 6 класс · теория и практика</span><span class="top-meta"><span class="pill">${TOPICS.length} уровней</span><span class="pill active">${progress.done}/${TOPICS.length} изучено</span></span></div>${view.screen==='home'?renderHome():view.screen==='lesson'?renderLesson(view.level):view.screen==='final'?renderFinalLanding():view.screen==='quiz'?renderQuiz():renderResults()}</main>`;
  if(view.screen==='quiz')saveActive();document.body.classList.remove('drawer-visible');if(window.innerWidth>1080&&view.screen==='quiz'&&!session.answers[session.index]&&answerMode==='input'&&session.questions[session.index].numeric){let inp=$('#numeric-answer');if(inp)inp.focus({preventScroll:true});}
 }
-function renderHome(){let pr=overall();return `${session&&!session.finished?`<div class="resume-banner"><div><strong>Незавершённая тренировка сохранена</strong><span>Вопрос ${session.index+1} из ${session.questions.length}. Можно продолжить с того же места.</span></div><button class="btn btn-primary" data-action="resume">▶ Продолжить</button></div>`:''}<div class="hero"><div><div class="hero-label">✦ Наглядно → практика → уверенный результат</div><h1>Проценты можно<br>понять, а не зубрить.</h1><p>Все эталоны по порядку: понятные схемы, разобранные примеры, вопросы по теории и вычисления. Числа в задачах генерируются заново.</p><button class="btn" data-action="lesson" data-level="${Math.min(saved.levels.findIndex(x=>!x.attempts)<0?TOPICS.length-1:saved.levels.findIndex(x=>!x.attempts),TOPICS.length-1)}">${pr.done===0?'Начать с первого уровня':'Продолжить обучение'}　→</button></div></div>
+function renderHome(){let pr=overall();return `${session&&!session.finished?`<div class="resume-banner"><div><strong>Незавершённая тренировка сохранена</strong><span>Вопрос ${session.index+1} из ${session.questions.length}. Можно продолжить с того же места.</span></div><button class="btn btn-primary" data-action="resume">▶ Продолжить</button></div>`:''}<div class="hero"><div><div class="hero-label">✦ Наглядно → практика → уверенный результат</div><h1>Проценты можно<br>понять, а не зубрить.</h1><p>Все темы по порядку: понятные схемы, разобранные примеры, вопросы по теории и вычисления. Числа в задачах генерируются заново.</p><button class="btn" data-action="lesson" data-level="${Math.min(saved.levels.findIndex(x=>!x.attempts)<0?TOPICS.length-1:saved.levels.findIndex(x=>!x.attempts),TOPICS.length-1)}">${pr.done===0?'Начать с первого уровня':'Продолжить обучение'}　→</button></div></div>
   <div class="section-head"><div><h2>Маршрут из 8 уровней</h2><p>В каждом — визуальная теория, 2 разобранных примера и 10 вопросов.</p></div><span class="pill">Всего решено: ${pr.solved}</span></div>
   <div class="topics-grid">${TOPICS.map((t,i)=>`<button class="topic-card" data-action="lesson" data-level="${i}"><div class="card-top"><span class="step-icon ${saved.levels[i].attempts?'green':''}">${saved.levels[i].attempts?'✓':esc(t.icon)}</span><span class="pill">${esc(t.origin)}</span></div><h3>${i+1}. ${esc(t.title)}</h3><p>${esc(t.short)}</p><div class="card-bottom"><span>${saved.levels[i].attempts?`Лучший результат: ${saved.levels[i].best}/10`:'Изучить тему →'}</span><span class="minibar"><span style="width:${saved.levels[i].best*10}%"></span></span></div></button>`).join('')}</div>
   <div class="home-bottom"><div class="feature"><div class="label-purple">★ Проверка знаний</div><h3>Итоговая сессия</h3><p>Все темы вперемешку, только практические задачи. Проверка ответа сразу, а после — разбор и результат.</p><button class="btn btn-primary" data-action="final">Перейти к итоговой сессии →</button></div><div class="feature"><div class="label-purple">↻ На закрепление</div><h3>Разобрать ошибки</h3><p>Новые задачи по темам, где встречались ошибки. Можно тренироваться сколько угодно.</p><button class="btn btn-secondary" data-action="review">Тренировать слабые места</button></div></div>
