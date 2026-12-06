@@ -3,8 +3,8 @@
  // Блок «Отношения» встроен в существующий тренажёр, без изменения расчётов процентов.
  const GROUP_START=8;
  TOPICS.push(
-  {icon:'⇄',title:'Отношения',short:'Сравниваем числа: во сколько раз, какую часть и сколько процентов',subtitle:'Это мостик от знакомых процентов к любым сравнениям двух чисел.',origin:'Петерсон · 6 (2), § 3, п. 1'},
-  {icon:'⚖',title:'Преобразование отношений',short:'Сокращение, проверка равенства, величины с единицами',subtitle:'Используем отношения, чтобы проще считать и находить неизвестное.',origin:'Петерсон · 6 (2), § 3, п. 1'}
+  {icon:'⇄',title:'Отношения',short:'Сравниваем числа: во сколько раз, какую часть и сколько процентов',subtitle:'Это мостик от знакомых процентов к любым сравнениям двух чисел.',origin:'Раздел «Отношения»'},
+  {icon:'⚖',title:'Преобразование отношений',short:'Сокращение, проверка равенства, величины с единицами',subtitle:'Используем отношения, чтобы проще считать и находить неизвестное.',origin:'Раздел «Отношения»'}
  );
  THEORY.push(
   [
@@ -225,7 +225,29 @@
  .rel-unit-row.single{max-width:25%}
  .rel-illustration p{margin:9px 0 2px;font-size:12px;color:#687798}
   .rel-note{border-left:4px solid #11a888;padding:10px 13px;background:#edfaf7;border-radius:0 10px 10px 0;font-size:13px;color:#3c665f}
- .aside .nav-separator{padding:10px 12px 3px;font-size:10px;font-weight:950;letter-spacing:1.3px;color:#7688aa}
+ .learning-chapter{width:100%;margin:8px 0}
+ .chapter-toggle{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #e0e6f6;background:#f6f8ff;color:#34476f;border-radius:14px;padding:11px 12px;min-height:59px}
+ .chapter-toggle:hover{background:#edf2ff;border-color:#cbd6fa}
+ .chapter-toggle:focus-visible{outline:3px solid #a1b4ff;outline-offset:2px}
+ .learning-chapter.expanded>.chapter-toggle{background:#e9eeff;border-color:#bfcdf8;color:#354ec1}
+ .chapter-symbol{width:36px;height:36px;flex:none;display:grid;place-items:center;font-size:21px;font-weight:950;border-radius:10px;color:#4c61d2;background:#e2e8ff}
+ .chapter-name{min-width:0;flex:1;font-size:14px;font-weight:880;line-height:1.25}
+ .chapter-name small{display:block;color:#7885a1;font-size:11px;margin-top:4px;font-weight:600}
+ .chapter-chevron{color:#5a6db0;font-size:22px;font-weight:900;transition:transform .16s ease}
+ .chapter-toggle[aria-expanded="true"] .chapter-chevron{transform:rotate(180deg)}
+ .chapter-items{padding:7px 0 6px 9px;border-left:2px solid #dce5fc;margin:4px 0 0 17px}
+ .chapter-items[hidden]{display:none!important}
+ .chapter-items .nav-btn{min-height:47px}
+ .drawer-scroll .chapter-items .nav-btn{min-height:52px}
+ .group-intro summary.group-head{cursor:pointer;list-style:none;user-select:none;margin-bottom:0}
+ .group-intro summary.group-head::-webkit-details-marker{display:none}
+ .group-intro summary.group-head::after{content:'⌄';font-size:25px;line-height:1;font-weight:900;color:#5368d3;transition:transform .18s ease;align-self:center}
+ .group-intro[open] summary.group-head{margin-bottom:14px}
+ .group-intro[open] summary.group-head::after{transform:rotate(180deg)}
+ .group-intro .group-open-hint{font-size:11px;color:#647595;font-weight:700;display:block;margin-top:6px}
+ @media(max-width:1080px){.drawer-scroll .learning-chapter{margin:10px 0}.drawer-scroll .chapter-toggle{min-height:61px}}
+ @media(prefers-reduced-motion:reduce){.chapter-chevron,.group-intro summary.group-head::after{transition:none}}
+
  @media(max-width:620px){.group-intro{padding:17px 13px}.rel-barline{grid-template-columns:92px minmax(0,1fr);font-size:11px}.rel-step-grid{grid-template-columns:1fr}.rel-scope button{flex:1 1 125px}.group-stats{font-size:11px}}
  `;
  const st=document.createElement('style');st.textContent=relCss;document.head.appendChild(st);
@@ -607,13 +629,13 @@
  renderHome=function(){
   const pr=overall();const groupDone=(min,max)=>saved.levels.slice(min,max).filter(x=>x.attempts).length;
   return `${session&&!session.finished?`<div class="resume-banner"><div><strong>Можно продолжить тренировку</strong><span>Вопрос ${session.index+1} из ${session.questions.length}. Предыдущие ответы сохранены.</span></div><button class="btn btn-primary" data-action="resume">Продолжить →</button></div>`:''}
-  <div class="hero"><div><div class="hero-label">✦ Учимся по эталонам Петерсон · 6 класс</div><h1>Математика понятна,<br>когда видно почему.</h1><p>Два раздела: проценты и отношения. Сначала интерактивные схемы, потом разбор примеров, 10 вопросов и итоговое закрепление.</p><button class="btn" data-action="lesson" data-level="${Math.max(0,saved.levels.findIndex(x=>!x.attempts))}">Продолжить обучение →</button></div></div>
-  <section class="group-intro"><div class="group-head"><div><span class="group-tag">РАЗДЕЛ 1 · ПРОЦЕНТЫ</span><h2>Проценты</h2><p>От одной сотой до сложного процентного роста. 8 уровней.</p></div><span class="group-stats">${groupDone(0,8)} из 8 изучено</span></div><div class="topics-grid">${TOPICS.slice(0,8).map(levelTile).join('')}</div><div style="margin-top:16px"><button class="btn btn-secondary" type="button" data-action="open-scope" data-scope="percents">★ Итоговый тест по процентам</button></div></section>
-  <section class="group-intro rel"><div class="group-head"><div><span class="group-tag">РАЗДЕЛ 2 · ОТНОШЕНИЯ</span><h2>Отношения</h2><p>Частное двух чисел, взаимно обратные отношения, преобразования и сравнение величин.</p></div><span class="group-stats">${groupDone(8,10)} из 2 изучено</span></div><div class="topics-grid">${TOPICS.slice(8,10).map((t,i)=>levelTile(t,i+8)).join('')}</div><div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="open-scope" data-scope="relations">★ Итоговый тест по отношениям</button></div></section>
-  <div class="home-bottom"><div class="feature"><div class="label-purple">🏆 Общая контрольная</div><h3>Сводный тест по всем эталонам</h3><p>Вопросы из двух разделов вперемешку. В итоговых тестах только задачи, без теоретических вопросов.</p><button class="btn btn-primary" data-action="open-scope" data-scope="all">Проверить все темы →</button></div><div class="feature"><div class="label-purple">↻ Работа над ошибками</div><h3>Повторить то, что не получилось</h3><p>Ошибки показывают темы для повторения. На новую попытку формируются другие задачи.</p><button class="btn btn-secondary" data-action="review">Потренироваться →</button></div></div>`;
+  <div class="hero"><div><div class="hero-label">✦ Математика · 6 класс · от теории к практике</div><h1>Математика понятна,<br>когда видно почему.</h1><p>Два раздела: проценты и отношения. Сначала интерактивные схемы, потом разбор примеров, 10 вопросов и итоговое закрепление.</p><button class="btn" data-action="lesson" data-level="${Math.max(0,saved.levels.findIndex(x=>!x.attempts))}">Продолжить обучение →</button></div></div>
+  <details class="group-intro" data-home-group="percents"><summary class="group-head"><div><span class="group-tag">РАЗДЕЛ 1 · ПРОЦЕНТЫ</span><h2>Проценты</h2><p>От одной сотой до сложного процентного роста. 8 уровней. <span class="group-open-hint">Нажми, чтобы раскрыть занятия</span></p></div><span class="group-stats">${groupDone(0,8)} из 8 изучено</span></summary><div class="topics-grid">${TOPICS.slice(0,8).map(levelTile).join('')}</div><div style="margin-top:16px"><button class="btn btn-secondary" type="button" data-action="open-scope" data-scope="percents">★ Итоговый тест по процентам</button></div></details>
+  <details class="group-intro rel" data-home-group="relations"><summary class="group-head"><div><span class="group-tag">РАЗДЕЛ 2 · ОТНОШЕНИЯ</span><h2>Отношения</h2><p>Частное двух чисел, обратные отношения и задачи с величинами. <span class="group-open-hint">Нажми, чтобы раскрыть занятия</span></p></div><span class="group-stats">${groupDone(8,10)} из 2 изучено</span></summary><div class="topics-grid">${TOPICS.slice(8,10).map((t,i)=>levelTile(t,i+8)).join('')}</div><div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="open-scope" data-scope="relations">★ Итоговый тест по отношениям</button></div></details>
+  <div class="home-bottom"><div class="feature"><div class="label-purple">🏆 Общая контрольная</div><h3>Сводный тест по всем темам</h3><p>Вопросы из двух разделов вперемешку. В итоговых тестах только задачи, без теоретических вопросов.</p><button class="btn btn-primary" data-action="open-scope" data-scope="all">Проверить все темы →</button></div><div class="feature"><div class="label-purple">↻ Работа над ошибками</div><h3>Повторить то, что не получилось</h3><p>Ошибки показывают темы для повторения. На новую попытку формируются другие задачи.</p><button class="btn btn-secondary" data-action="review">Потренироваться →</button></div></div>`;
  };
  renderFinalLanding=function(){
-  const scopes=[{key:'percents',title:'Проценты',detail:'8 эталонов · § 2'},{key:'relations',title:'Отношения',detail:'2 новых эталона · § 3'},{key:'all',title:'Оба раздела',detail:'10 эталонов · общая контрольная'}];
+  const scopes=[{key:'percents',title:'Проценты',detail:'8 уровней · проценты'},{key:'relations',title:'Отношения',detail:'2 уровня · отношения'},{key:'all',title:'Оба раздела',detail:'10 уровней · общий зачёт'}];
   const f=saved.finals.find(z=>z.scope===finalScope||(!z.scope&&finalScope==='percents'));
   return `<button class="back" data-action="home">← К разделам</button><div class="eyebrow">Итоговое закрепление</div><h1 class="lesson-title">Проверка знаний</h1><p class="lesson-lead">Выбери раздел. В каждой сессии только практические задачи, новые числа и ситуации. Ответы проверяются сразу.</p><div class="white-card" style="padding:23px"><h2 style="margin:0">Что проверяем?</h2><div class="rel-scope">${scopes.map(z=>`<button type="button" data-action="open-scope" data-scope="${z.key}" aria-pressed="${z.key===finalScope}">${z.title}<small style="display:block;font-size:11px;font-weight:550;margin-top:4px">${z.detail}</small></button>`).join('')}</div><h2 style="font-size:18px">Сколько задач решить?</h2><div class="final-lengths">${[16,24,40].map(n=>`<button class="length ${finalLength===n?'active':''}" data-action="length" data-value="${n}">${n} задач</button>`).join('')}</div><button class="btn btn-primary" data-action="start-final">Начать тест: ${finalLength} задач →</button>${f?`<p class="muted" style="margin-top:15px">Последний результат раздела: ${f.good} из ${f.total} (${Math.round(f.good/f.total*100)}%).</p>`:''}</div><p class="rel-note" style="margin-top:15px">В ходе теста можно вернуться к предыдущим вопросам. После завершения — награда и разбор ошибок.</p>`;
  };
@@ -644,16 +666,16 @@
   const currentScope=session?.type==='final'?session.scope:(saved.finals[0]?.scope||'percents');
   if(currentScope==='relations'){
    if(pct>=90)return {...original,title:'Мастер отношений',desc:'Ты отлично освоил отношения, преобразования и задачи с величинами.'};
-   if(pct>=50)return {...original,title:'Исследователь отношений',desc:'Новые эталоны пройдены. Разбор ошибок поможет закрепить результат.'};
+   if(pct>=50)return {...original,title:'Исследователь отношений',desc:'Новые темы пройдены. Разбор ошибок поможет закрепить результат.'};
   }
   if(currentScope==='all'){
-   if(pct>=90)return {...original,title:'Мастер эталонов',desc:'Проценты и отношения — уверенно! Ты освоил оба раздела.'};
+   if(pct>=90)return {...original,title:'Мастер математики',desc:'Проценты и отношения — уверенно! Ты освоил оба раздела.'};
    if(pct>=50)return {...original,title:'Исследователь математики',desc:'Ты прошёл сводный тест двух разделов. Продолжай закрепление.'};
   }
   return original;
  };
 
- // Мотивация каждого нового эталона: смысл до формулы, пример до теста.
+ // Мотивация каждой новой темы: смысл до формулы, пример до теста.
  function relationGuide(i){
   if(i===8){
    const dot=(n,color)=>Array.from({length:n},()=>'<i class="rel-dot '+(color==='blue'?'blue':'')+'"></i>').join('');
