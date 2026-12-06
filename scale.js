@@ -57,7 +57,7 @@ lessonVisual=function(i){
 const oldMini=renderMiniVisual;
 renderMiniVisual=function(q){
  if(q.visual?.type!=='mapScale')return oldMini(q);
- return `<div class="scale-diagram"><p style="font-size:13px">Подумай: что больше — расстояние на плане или в действительности? Переведи обе длины в сантиметры. Если нужна помощь, нажми «Подсказка».</p></div>`;
+ return `<div class="scale-diagram"><p style="font-size:13px">Нарисуй в уме два отрезка: на плане и в жизни. Что известно и что нужно найти? Для вычисления сравни длины в одинаковых единицах.</p></div>`;
 };
 const prevGenerate=generate;
 generate=function(i){
@@ -80,7 +80,7 @@ generate=function(i){
    `Делим ${actual} см : ${c} = ${a} см.`,
    `Проверка: ${a} × ${c} = ${actual} см.`,
    `Ответ: ${a} см.`],v,'см','Реальную длину вырази в сантиметрах и раздели на c.');
- if(mode<=7)return makeNum(i,`На плане ${a} см, в действительности ${metres} м. Определи число c в записи масштаба 1 : c.`,c,[c/10,c*10,metres,a+c],[
+ if(mode<=7)return makeNum(i,`На плане ${a} см, а в действительности ${metres} м. Во сколько раз реальное расстояние больше? Найди число c для масштаба 1 : c.`,c,[c/10,c*10,metres,a+c],[
   `Переводим ${metres} м = ${actual} см.`,
   `Знаменатель масштаба — отношение реальной длины к длине изображения.`,
   `c = ${actual} : ${a} = ${c}.`,
