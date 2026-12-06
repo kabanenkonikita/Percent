@@ -607,7 +607,7 @@ function resetProgress(){if(confirm('Удалить все результаты 
 function overall(){let done=saved.levels.filter(x=>x.attempts).length;return {done,pct:Math.round(done/8*100),solved:saved.totalQuestions};}
 function render(){const progress=overall(),active=view.screen==='lesson'?view.level:view.screen==='quiz'&&session?.type==='level'?session.level:-1;
  $('#app').innerHTML=`${renderMobileChrome(active)}<aside class="aside" aria-label="Навигация по тренажёру">
-  <div class="brand"><div class="brand-logo">%</div><div><div class="brand-name">Математика.ЛАБ</div><div class="brand-sub">6 класс · проценты и отношения</div></div></div>
+  <div class="brand"><div class="brand-logo">%</div><div><div class="brand-name">Математика.ЛАБ</div><div class="brand-sub">6 класс · 4 раздела</div></div></div>
   <div class="aside-title">Обучение</div><nav class="nav-list">
   <button class="nav-btn ${view.screen==='home'?'active':''}" data-action="home"><span class="n">⌂</span><span class="nav-copy">Главная<small>Маршрут обучения</small></span></button>
   ${TOPICS.map((t,i)=>`<button class="nav-btn ${active===i?'active':''} ${saved.levels[i].attempts?'done':''}" data-action="lesson" data-level="${i}" ${active===i?'aria-current="page"':''}><span class="n">${saved.levels[i].attempts?'✓':i+1}</span><span class="nav-copy">${esc(t.title)}<small>${saved.levels[i].attempts?'Лучший: '+saved.levels[i].best+'/10':'Теория · 10 вопросов'}</small></span></button>`).join('')}
@@ -906,8 +906,8 @@ document.addEventListener('keydown',e=>{if(view.screen!=='quiz'||!session)return
 render();
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
-<script src="./relations.js"></script>
-<script src="./scale.js"></script>
-<script src="./proportions.js"></script>
+<script src="./relations.js?v=20261206-menu11"></script>
+<script src="./scale.js?v=20261206-menu11"></script>
+<script src="./proportions.js?v=20261206-menu11"></script>
 </body>
 </html>
