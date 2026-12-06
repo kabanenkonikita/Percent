@@ -57,7 +57,7 @@ lessonVisual=function(i){
 const oldMini=renderMiniVisual;
 renderMiniVisual=function(q){
  if(q.visual?.type!=='mapScale')return oldMini(q);
- return `<div class="scale-diagram"><b>Масштаб 1 : ${q.visual.c}</b><p style="font-size:13px">1 см плана = ${q.visual.c} см = ${q.visual.c/100} м в жизни. Проверь единицы перед вычислением.</p></div>`;
+ return `<div class="scale-diagram"><p style="font-size:13px">Сначала переведи расстояния в одинаковые единицы. Затем реши, что нужно найти: расстояние на плане, в жизни или знаменатель масштаба.</p></div>`;
 };
 const prevGenerate=generate;
 generate=function(i){
@@ -80,7 +80,7 @@ generate=function(i){
    `Делим ${actual} см : ${c} = ${a} см.`,
    `Проверка: ${a} × ${c} = ${actual} см.`,
    `Ответ: ${a} см.`],v,'см','Реальную длину вырази в сантиметрах и раздели на c.');
- if(mode<=7)return makeNum(i,`На плане ${a} см, в жизни ${metres} м. Найди c в масштабе 1 : c.`,c,[c/10,c*10,metres,a+c],[
+ if(mode<=7)return makeNum(i,`На плане ${a} см, в действительности ${metres} м. Определи число c в записи масштаба 1 : c.`,c,[c/10,c*10,metres,a+c],[
   `Переводим ${metres} м = ${actual} см.`,
   `Знаменатель масштаба — отношение реальной длины к длине изображения.`,
   `c = ${actual} : ${a} = ${c}.`,
