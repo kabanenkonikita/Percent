@@ -110,6 +110,22 @@ const css=`
 .prop-group{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .prop-group>div{padding:13px;border:1px solid #e4e8f4;border-radius:11px}
 .prop-group h4{margin:0 0 10px;color:#3c54a0;font-size:14px}
+
+.prop-terms-card{border:2px solid #d3e0f6;background:white;padding:15px 11px 12px;border-radius:15px;margin:14px 0}
+.prop-terms-title{font-size:14px;font-weight:850;color:#344b8c;margin:0 0 11px}
+.prop-positions{display:grid;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr) 19px minmax(0,1fr) 15px minmax(0,1fr);gap:2px;align-items:center}
+.prop-term{border:2px solid #cbd5f1;border-radius:12px;padding:9px 2px;text-align:center;background:#f2f5ff;min-width:0}
+.prop-term.middle{background:#e3f8f1;border-color:#77c7b2}
+.prop-term.extreme{background:#edf1ff;border-color:#b1bfea}
+.prop-term b{font-size:clamp(21px,4.8vw,29px);display:block;line-height:1.1;color:#334daa}
+.prop-term.middle b{color:#117d65}
+.prop-term small{display:block;font-size:10px;color:#526482;margin-top:5px;line-height:1.3;white-space:normal}
+.prop-term .role{font-weight:900;margin-top:5px;color:#4a63b0;font-size:10px}
+.prop-term.middle .role{color:#117d65}
+.prop-op{font-size:21px;text-align:center;font-weight:850;color:#56698d}
+.prop-term-note{font-size:13px;line-height:1.6;color:#546784;padding:10px 9px 0}
+.prop-term-note strong{color:#226b83}
+@media(max-width:500px){.prop-term{padding:9px 0}.prop-terms-card{padding:12px 7px}.prop-positions{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 14px minmax(0,1fr) 10px minmax(0,1fr);gap:1px}.prop-term small{font-size:9px}.prop-term .role{font-size:9px}}
 .prop-formula{font-size:clamp(18px,3vw,23px);color:#4056ba;font-weight:850;padding:10px;background:#fff;border-radius:12px;margin:12px 0;line-height:1.5}
 @media(max-width:620px){.prop-group{grid-template-columns:1fr}.prop-stone{width:19px;height:19px}}
 `;
@@ -118,16 +134,28 @@ function stones(r,b){
  return `<div class="prop-stones">${Array.from({length:r},()=>'<i class="prop-stone r"></i>').join('')}</div><div class="prop-stones" style="margin-top:7px">${Array.from({length:b},()=>'<i class="prop-stone"></i>').join('')}</div><p style="font-size:12px;margin:6px 0 0">Красных ${r}, синих ${b}</p>`;
 }
 function stage(h,body){return `<div class="prop-step"><strong>${h}</strong><span>${body}</span></div>`}
+function showProportionPositions(){
+ return `<div class="prop-terms-card" aria-label="В записи 2 к 3 равно 4 к 6 четыре числа: крайние 2 и 6, средние 3 и 4.">
+ <div class="prop-terms-title">Прочитай запись слева направо: четыре числа, четыре места</div>
+ <div class="prop-positions">
+ <div class="prop-term extreme"><b>2</b><small>1-е число</small><small class="role">крайнее</small></div><span class="prop-op">:</span>
+ <div class="prop-term middle"><b>3</b><small>2-е число</small><small class="role">среднее</small></div><span class="prop-op">=</span>
+ <div class="prop-term middle"><b>4</b><small>3-е число</small><small class="role">среднее</small></div><span class="prop-op">:</span>
+ <div class="prop-term extreme"><b>6</b><small>4-е число</small><small class="role">крайнее</small></div>
+ </div><p class="prop-term-note"><strong>Почему «средние»?</strong> Числа 3 и 4 — второе и третье в записи, они стоят по обе стороны от знака «=». Числа 2 и 6 — первое и последнее, то есть по краям. Это только <strong>названия мест</strong>, а не среднее арифметическое.</p>
+ <p class="prop-term-note"><strong>Зачем знать места?</strong> Для проверки пропорции: умножаем два крайних 2 × 6 = 12, а затем два средних 3 × 4 = 12. Произведения равны — значит, равенство отношений подтверждено.</p></div>`;
+}
 function propGuide(i){
  if(i===11)return `<section class="prop-intro"><h2>Одинаковый рецепт — разные количества</h2><p>Первый напиток: 2 стакана сиропа и 3 воды. Второй: 4 сиропа и 6 воды. Во втором каждого ингредиента вдвое больше, но вкус и соотношение одинаковые.</p><div class="prop-group prop-figures"><div><h4>Первый напиток</h4>${stones(2,3)}</div><div><h4>Второй напиток</h4>${stones(4,6)}</div></div><div class="prop-steps">
  ${stage('1. Составим отношения','В первом рецепте сироп : вода = 2 : 3. Во втором 4 : 6.')}
  ${stage('2. Проверим делением','Первая дробь — 2/3. Вторую 4/6 сокращаем на 2 и получаем 2/3. Значит, обе дроби равны.')}
- ${stage('3. Запишем пропорцию','2 : 3 = 4 : 6. Это равенство двух отношений. Первое и последнее числа (2 и 6) — крайние; два средних (3 и 4) — средние.')}
- ${stage('4. Зачем это нужно','Чтобы не менять вкус рецепта при увеличении порций. Можно находить неизвестное количество любого ингредиента.')}
+ ${stage('3. Запишем пропорцию','Первый рецепт даёт отношение 2 : 3, второй — 4 : 6. Значения равны, поэтому пишем 2 : 3 = 4 : 6. Это пропорция — верное равенство двух отношений. В записи участвуют четыре числа. Прочитаем их по порядку на схеме ниже.')}
+ ${showProportionPositions()}
+ ${stage('4. Зачем нужны эти названия?','Понятия «крайние» и «средние» помогают запомнить проверку: крайние числа умножаем друг на друга, средние — друг на друга. Здесь 2 × 6 = 3 × 4 = 12. Так же позже найдём неизвестное количество сиропа или воды.')}
  </div><div class="prop-formula">2 : 3 = 4 : 6 — пропорция</div></section>`;
- if(i===12)return `<section class="prop-intro"><h2>Что значит «умножить накрест»?</h2><p>Вспомним верную пропорцию <b>2/3 = 4/6</b>. Мы можем сравнить произведения крайних и средних членов.</p><div class="prop-figures"><svg viewBox="0 0 430 150" role="img" aria-label="Перемножаем 2 и 6, затем 3 и 4"><text x="38" y="60" font-size="30" font-weight="bold" fill="#3d56af">2</text><text x="38" y="123" font-size="30" font-weight="bold" fill="#3d56af">3</text><text x="350" y="60" font-size="30" font-weight="bold" fill="#3d56af">4</text><text x="350" y="123" font-size="30" font-weight="bold" fill="#3d56af">6</text><path d="M90 48 L323 116" stroke="#e47b89" stroke-width="6"/><path d="M90 116 L323 48" stroke="#22a88e" stroke-width="6"/><text x="209" y="23" font-size="16" text-anchor="middle" fill="#354c94">2 × 6 = 3 × 4 = 12</text></svg></div><div class="prop-steps">
- ${stage('1. Крайние члены','В 2 : 3 = 4 : 6 крайние — 2 и 6. Их произведение 2 × 6 = 12.')}
- ${stage('2. Средние члены','Средние — 3 и 4. Их произведение 3 × 4 = 12.')}
+ if(i===12)return `<section class="prop-intro"><h2>Что значит «умножить накрест»?</h2><p>В записи <b>2 : 3 = 4 : 6</b> четыре числа. По краям стоят <b>2 и 6</b>, внутри, по сторонам знака «=», стоят <b>3 и 4</b>. Их положение показано на схеме. После этого проверим равенство произведений.</p>${showProportionPositions()}<div class="prop-figures"><svg viewBox="0 0 430 150" role="img" aria-label="Перемножаем 2 и 6, затем 3 и 4"><text x="38" y="60" font-size="30" font-weight="bold" fill="#3d56af">2</text><text x="38" y="123" font-size="30" font-weight="bold" fill="#3d56af">3</text><text x="350" y="60" font-size="30" font-weight="bold" fill="#3d56af">4</text><text x="350" y="123" font-size="30" font-weight="bold" fill="#3d56af">6</text><path d="M90 48 L323 116" stroke="#e47b89" stroke-width="6"/><path d="M90 116 L323 48" stroke="#22a88e" stroke-width="6"/><text x="209" y="23" font-size="16" text-anchor="middle" fill="#354c94">2 × 6 = 3 × 4 = 12</text></svg></div><div class="prop-steps">
+ ${stage('1. Найдём два числа по краям','В 2 : 3 = 4 : 6 самое первое число 2, последнее 6. Эти два члена называют крайними. Перемножаем: 2 × 6 = 12.')}
+ ${stage('2. Найдём два числа внутри','Между крайними стоят 3 (второе число) и 4 (третье число). Их называют средними членами — только из-за положения в записи. Перемножаем: 3 × 4 = 12.')}
  ${stage('3. Теперь вместо 2 стоит x','В равенстве x : 3 = 4 : 6 имеем x × 6 = 3 × 4 = 12.')}
  ${stage('4. Находим x','12 : 6 = 2. Проверка: 2/3 = 4/6.')}
  </div><div class="prop-formula">Если a/b = c/d, то a × d = b × c.</div></section>`;
@@ -136,7 +164,7 @@ function propGuide(i){
  ${stage('2. Взяли обратные дроби','3/2 = 6/4. Слева 1,5, справа 1,5: по-прежнему одинаково.')}
  ${stage('3. Поменяли средние члены','2/4 = 3/6. Слева 0,5, справа 0,5.')}
  ${stage('4. Поменяли крайние члены','6/3 = 4/2. Слева 2, справа 2.')}
- ${stage('5. Проверяем любое преобразование','Умножь крайние и средние — произведения должны совпасть. Стороны равенства также можно поменять местами, получив восемь стандартных записей.')}
+ ${stage('5. Проверяем новое равенство','В каждом новом равенстве заново находим четыре позиции: первое и последнее числа — крайние; второе и третье — средние. Умножаем каждую пару и сравниваем результаты. Переставлять числа наугад нельзя.')}
  </div><p><b>Вот все восемь записей.</b> Здесь нет восьми разных законов: они получаются из одного равенства правильными перестановками.</p>
  <div class="prop-group prop-figures">
  <div><h4>1–4 · Основные и обратные</h4><p>2/3 = 4/6</p><p>4/6 = 2/3</p><p>3/2 = 6/4</p><p>6/4 = 3/2</p></div>
